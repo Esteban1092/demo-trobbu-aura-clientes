@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>TROBBU · Servicio a villa</title>
+<title>TROBBU Intelligent Experience · Servicio a villa</title>
 <meta name="description" content="TROBBU: servicio a villa, carta, cuarto y Wallet en un solo lugar.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -299,7 +299,7 @@ canvas#sign{width:100%;height:190px;border-radius:18px;background:rgba(255,252,2
 }
 
 
-/* Apartados + navegación fluida + Wallet real de prueba */
+/* Apartados + navegación fluida + Wallet */
 section{scroll-margin-top:96px}
 .sec-head .eyebrow,.trend-head .eyebrow{display:inline-flex;align-items:center;gap:9px}
 .sec-head .eyebrow:before,.trend-head .eyebrow:before{content:"";width:26px;height:2px;border-radius:99px;background:linear-gradient(90deg,var(--gold),transparent)}
@@ -381,11 +381,67 @@ section{margin-top:34px}
 footer{display:none}
 .orb-wrap{width:130px;height:130px}
 nav.bottom{background:rgba(255,250,240,.96);backdrop-filter:none;-webkit-backdrop-filter:none}
+
+/* ===== Premium separated views + hogar conectado (2026-12-24) ===== */
+body{background:radial-gradient(1000px 560px at 88% -8%,rgba(198,154,75,.32),transparent 62%),radial-gradient(760px 560px at -12% 22%,rgba(18,53,40,.18),transparent 60%),linear-gradient(180deg,#f8f1e2,#f0e5cd 58%,#e9dcbf)}
+.glass{background:linear-gradient(160deg,rgba(255,252,245,.94),rgba(250,243,227,.86));border:1px solid rgba(255,255,255,.75);box-shadow:0 22px 54px rgba(11,36,26,.13),inset 0 1px 0 rgba(255,255,255,.9)}
+.hero{background:linear-gradient(180deg,rgba(7,26,18,.02),rgba(7,26,18,.5)),radial-gradient(720px 430px at 84% 6%,rgba(231,201,135,.55),transparent 60%),radial-gradient(520px 520px at 6% 98%,rgba(185,106,68,.48),transparent 62%),linear-gradient(140deg,#1e4d37,#0b241a 58%,#06170f)}
+main>.hero.view-on,main>section.view-on{animation:viewIn .55s cubic-bezier(.22,1,.36,1) both}
+.view-on .sec-head,.view-on .trend-head{animation:rise .6s cubic-bezier(.22,1,.36,1) both}
+nav.bottom{box-shadow:0 26px 60px rgba(11,36,26,.3),inset 0 1px 0 rgba(255,255,255,.9)}
+nav.bottom .nav-indicator{background:linear-gradient(150deg,#2e9e62,#17613c);border-radius:999px;box-shadow:0 14px 30px rgba(23,97,60,.42),inset 0 1px 0 rgba(255,255,255,.35)}
+.services{padding:clamp(22px,4vw,38px);margin-top:18px;border-radius:32px;color:#f8f1de;background:linear-gradient(150deg,rgba(255,252,245,.1),rgba(255,252,245,.04));border:1px solid rgba(231,201,135,.32)}
+.services h2{font-size:clamp(28px,4vw,42px);margin:10px 0 6px}.services>p{color:rgba(248,241,222,.82);line-height:1.65;margin:0 0 20px}
+.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.service-card{text-align:left;padding:20px;border-radius:24px;color:#f8f1de;background:rgba(7,26,18,.42);border:1px solid rgba(255,255,255,.16);transition:transform .35s cubic-bezier(.22,1,.36,1),background .35s,border-color .35s}
+.service-card:hover{transform:translateY(-4px);background:rgba(7,26,18,.62);border-color:rgba(231,201,135,.55)}
+.service-card .svc-ic{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(150deg,#efd29a,var(--gold));color:#2c1f08;margin-bottom:14px;box-shadow:0 14px 30px rgba(198,154,75,.35)}
+.service-card b{font-family:Fraunces,serif;font-size:23px;font-weight:500;display:block}
+.service-card span{display:block;color:rgba(248,241,222,.76);font-size:13px;line-height:1.55;margin-top:6px}
+.service-card em{display:block;font-style:normal;color:var(--gold2);font-weight:900;font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin-top:14px}
+.eco{margin-top:18px;padding:clamp(22px,4vw,36px)}
+.eco-head{display:flex;justify-content:space-between;align-items:end;gap:18px;flex-wrap:wrap}
+.eco-head h3{font-size:clamp(28px,4vw,40px);margin:10px 0 6px}.eco-head p{color:var(--muted);line-height:1.65;margin:0;max-width:640px}
+.eco-platforms{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.eco-card{padding:22px;border-radius:26px;background:linear-gradient(160deg,#fffdf7,#f4ead2);border:1px solid var(--line);box-shadow:0 18px 42px rgba(11,36,26,.1);transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.eco-card:hover{transform:translateY(-3px)}
+.eco-card .eco-top{display:flex;align-items:center;gap:14px}
+.eco-logo{width:54px;height:54px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;font-family:Fraunces,serif;font-size:22px;color:#fff;box-shadow:0 16px 34px rgba(11,36,26,.24)}
+.eco-logo.g{background:conic-gradient(from 210deg,#4285f4,#34a853,#fbbc05,#ea4335,#4285f4)}
+.eco-logo.st{background:linear-gradient(150deg,#2f6bff,#123a9e)}
+.eco-card h4{font-family:Fraunces,serif;font-size:25px;font-weight:500;margin:0}
+.eco-card p{color:var(--muted);font-size:13.5px;line-height:1.6;margin:12px 0 16px}
+.eco-status{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:999px;background:rgba(23,35,29,.07);font-size:11px;font-weight:900;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.eco-status i{width:9px;height:9px;border-radius:50%;background:#b7a98c}
+.eco-status.on{background:rgba(46,158,98,.14);color:#17613c}.eco-status.on i{background:#2e9e62;box-shadow:0 0 0 0 rgba(46,158,98,.5);animation:dotPulse 1.8s infinite}
+.eco-status.wait{background:rgba(198,154,75,.18);color:#8a6425}.eco-status.wait i{background:var(--gold);animation:dotPulse 1.2s infinite}
+.eco-pair{display:none;margin-top:16px;padding:20px;border-radius:22px;background:linear-gradient(150deg,#17402e,#0b241a);color:#f8f1de;animation:rise .45s both}
+.eco-pair.open{display:block}
+.eco-pair h4{font-family:Fraunces,serif;font-size:25px;font-weight:500;margin:0 0 14px}
+.eco-steps{display:grid;gap:10px;margin:0 0 18px;padding:0;list-style:none}
+.eco-steps li{display:flex;gap:12px;align-items:flex-start;line-height:1.55;color:rgba(248,241,222,.88);font-size:14px}
+.eco-steps b{flex:0 0 auto;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(150deg,#efd29a,var(--gold));color:#2c1f08;font-size:13px}
+.eco-devices{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.device{padding:18px;border-radius:22px;background:rgba(255,252,245,.8);border:1px solid var(--line);transition:transform .3s,border-color .3s,opacity .3s}
+.device:hover{transform:translateY(-3px)}
+.device.locked{opacity:.62}
+.device .dev-top{display:flex;justify-content:space-between;align-items:start;gap:10px}
+.device .dev-ic{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--jungle);color:#f7ecd2}
+.device h4{font-family:Fraunces,serif;font-size:21px;font-weight:500;margin:14px 0 4px}
+.device p{color:var(--muted);font-size:12.5px;line-height:1.55;margin:0 0 14px;min-height:38px}
+.device .dev-tag{font-size:10px;font-weight:900;letter-spacing:.11em;text-transform:uppercase;color:#8a6425}
+.device button{width:100%;padding:12px;border-radius:999px;background:rgba(23,35,29,.08);font-weight:900;font-size:13px;transition:.3s}
+.device button.on{background:linear-gradient(150deg,#2e9e62,#17613c);color:#fff;box-shadow:0 12px 26px rgba(23,97,60,.32)}
+.eco-scenes{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+.eco-scenes button{padding:13px 19px;border-radius:999px;background:rgba(255,252,245,.8);border:1px solid var(--line);font-weight:900;font-size:13px;transition:.3s}
+.eco-scenes button:hover{transform:translateY(-2px);background:var(--jungle);color:#f7ecd2}
+@media(max-width:960px){.service-grid,.eco-devices{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.service-grid,.eco-platforms,.eco-devices{grid-template-columns:1fr}.services{padding:20px}.eco{padding:20px}}
 </style>
 </head>
 <body>
 <header class="wrap"><div class="head glass">
-  <a class="brand" href="#inicio"><span class="mark">T</span><span><b>TROBBU</b><small>Boutique Collection</small></span></a>
+  <a class="brand" href="#inicio"><span class="mark">T</span><span><b>TROBBU</b><small>Intelligent Experience</small></span></a>
   <button class="pill" onclick="tapNFC(true)">Acercar NFC</button>
 </div></header>
 
@@ -411,7 +467,21 @@ nav.bottom{background:rgba(255,250,240,.96);backdrop-filter:none;-webkit-backdro
     </div>
     <div class="phone"><div class="phone-screen"><div class="mini-orb"></div><b>TROBBU IA</b><p id="phoneText">Acerque su teléfono al punto NFC de su villa.</p></div></div>
   </div>
-</div></div>
+
+  <div class="services" aria-label="Servicios de su villa">
+    <div class="eyebrow" style="color:var(--gold2)">Servicios</div>
+    <h2>¿Qué necesita?</h2>
+    <p>Toque un servicio. Cada apartado se abre solo, sin buscar entre todo.</p>
+    <div class="service-grid">
+      <button class="service-card" onclick="go('carta')"><span class="svc-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 3v8M4.5 3v4a2.5 2.5 0 0 0 5 0V3M7 11v10M17 3c-2 2-2.6 5-2.6 7.2 0 1.8 1 2.8 2.6 2.8V21" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></span><b>Comer y beber</b><span>Carta completa, vinos por marca y chef en su villa.</span><em>Ver la carta</em></button>
+      <button class="service-card" onclick="go('tendencia')"><span class="svc-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 3 2.5 5.4L20 9.2l-4 3.9 1 5.9-5-2.8-5 2.8 1-5.9-4-3.9 5.5-.8L12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><b>Lo más pedido</b><span>Lo favorito de esta villa, primero.</span><em>Ver favoritos</em></button>
+      <button class="service-card" onclick="go('aura')"><span class="svc-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3a4 4 0 0 1 4 4v4a4 4 0 0 1-8 0V7a4 4 0 0 1 4-4ZM5 11a7 7 0 0 0 14 0M12 18v3" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></span><b>Hablar con la IA</b><span>Pida hablando. Ella se encarga.</span><em>Hablarle</em></button>
+      <button class="service-card" onclick="go('cuarto')"><span class="svc-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 11 12 4l8 7M6.5 9.5V20h11V9.5M10 20v-5h4v5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>Su hogar</b><span>Televisión, luces, clima, cortinas y cerradura.</span><em>Controlar</em></button>
+      <button class="service-card" onclick="go('acceso')"><span class="svc-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 5a8 8 0 0 1 0 14M10.5 8a5 5 0 0 1 0 8M14 10.6a2.4 2.4 0 0 1 0 2.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><b>Entrar con NFC</b><span>Su pase y su villa, reconocidos al toque.</span><em>Mi acceso</em></button>
+      <button class="service-card" onclick="go('wallet')"><span class="svc-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3" stroke="currentColor" stroke-width="1.9"/><path d="M3 10h18M7 15h4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></span><b>Su Wallet</b><span>Saldo y tarjeta del banco asociado.</span><em>Ver saldo</em></button>
+    </div>
+  </div>
+</div>
 
 
 <!-- TRENDING FIRST -->
@@ -612,8 +682,8 @@ nav.bottom{background:rgba(255,250,240,.96);backdrop-filter:none;-webkit-backdro
 
 <!-- SMART ROOM -->
 <section id="cuarto" class="reveal">
-  <div class="sec-head"><div class="eyebrow">Cuarto inteligente</div><h2>Su cuarto</h2>
-  <p>Luces, clima, cortinas y televisión, por voz o con un toque.</p></div>
+  <div class="sec-head"><div class="eyebrow">Hogar inteligente</div><h2>Su hogar</h2>
+  <p>Google Home y Samsung SmartThings, en un solo lugar.</p></div>
   <div class="room">
     <div class="room-scene curtains-open" id="roomScene" aria-label="Vista animada de su villa">
       <div class="room-window"><div class="room-curtain left"></div><div class="room-curtain right"></div></div>
@@ -655,12 +725,49 @@ nav.bottom{background:rgba(255,250,240,.96);backdrop-filter:none;-webkit-backdro
       </div>
     </div>
   </div>
+
+  <div class="eco glass" aria-label="Google Home y Samsung SmartThings">
+    <div class="eco-head">
+      <div><div class="eyebrow">Ecosistema completo</div><h3 class="serif">Conecte su villa</h3>
+      <p>Una sola pantalla para su televisión, luces, clima, cortinas, cerradura y bocina.</p></div>
+      <span class="eco-status" id="ecoSummary"><i></i>Sin conectar</span>
+    </div>
+    <div class="eco-platforms">
+      <div class="eco-card">
+        <div class="eco-top"><span class="eco-logo g" aria-hidden="true">G</span><div><h4>Google Home</h4><span class="eco-status" id="googleStatus"><i></i>Sin conectar</span></div></div>
+        <p>Televisión Roku, luces, clima y cortinas de su villa.</p>
+        <button class="btn btn-dark" id="googleBtn" onclick="startPairing('google')">Conectar Google Home</button>
+      </div>
+      <div class="eco-card">
+        <div class="eco-top"><span class="eco-logo st" aria-hidden="true">S</span><div><h4>Samsung SmartThings</h4><span class="eco-status" id="samsungStatus"><i></i>Sin conectar</span></div></div>
+        <p>Cerradura, bocina y dispositivos Samsung de su villa.</p>
+        <button class="btn btn-dark" id="samsungBtn" onclick="startPairing('samsung')">Conectar SmartThings</button>
+      </div>
+    </div>
+    <div class="eco-pair" id="ecoPair" role="dialog" aria-label="Conectar su villa">
+      <h4 id="ecoPairTitle">Conectar</h4>
+      <ol class="eco-steps" id="ecoPairSteps"></ol>
+      <div class="wallet-actions" style="margin-top:0">
+        <button class="btn btn-gold" id="ecoPairGo" onclick="finishPairing()">Autorizar y conectar</button>
+        <button class="btn btn-ghost" onclick="closePairing()">Cancelar</button>
+      </div>
+    </div>
+    <div class="eco-devices" id="ecoDevices"></div>
+    <div class="eyebrow" style="margin-top:22px">Escenas</div>
+    <div class="eco-scenes">
+      <button onclick="ecoScene('llegada')">Llegada</button>
+      <button onclick="setRoomMode('cine')">Cine</button>
+      <button onclick="setRoomMode('noche')">Noche</button>
+      <button onclick="ecoScene('salida')">Salida</button>
+    </div>
+    <p class="note" id="ecoNote"></p>
+  </div>
 </section>
 
 <!-- CATALOG -->
 <section id="carta" class="reveal">
   <div class="sec-head"><div class="eyebrow">Carta</div><h2>Servicio a villa</h2>
-  </div>
+  <div class="cta" style="margin-top:14px"><button class="btn btn-dark" onclick="vozHumana('carta')">Escuchar la carta</button></div></div>
   <label class="catalog-search" for="catalogSearch">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2.4"/><path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
     <input id="catalogSearch" type="search" placeholder="Busque vino, una marca, toallas…" autocomplete="off" oninput="setCatalogSearch(this.value)">
@@ -752,7 +859,7 @@ nav.bottom{background:rgba(255,250,240,.96);backdrop-filter:none;-webkit-backdro
 </footer>
 
 <nav class="bottom" id="bottomNav" aria-label="Apartados"><span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
-  <a href="#inicio">Inicio</a><a href="#tendencia">Top</a><a href="#acceso">NFC</a><a href="#aura">IA</a><a href="#aprende">Aprende</a><a href="#cuarto">Cuarto</a><a href="#carta">Carta</a><a href="#cuenta">Cuenta</a><a href="#wallet">Wallet</a>
+  <a href="#inicio">Servicios</a><a href="#tendencia">Top</a><a href="#acceso">NFC</a><a href="#aura">IA</a><a href="#aprende">Aprende</a><a href="#cuarto">Hogar</a><a href="#carta">Carta</a><a href="#cuenta">Cuenta</a><a href="#wallet">Wallet</a>
 </nav>
 
 <div class="modal" id="signModal" role="dialog" aria-modal="true" aria-labelledby="signTitle">
@@ -778,16 +885,18 @@ const VOZ_HUMANA={"saludo": "data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAAD
 let vozAudio=null;
 function vozHumana(k){try{if(vozAudio)vozAudio.pause();vozAudio=new Audio(VOZ_HUMANA[k]);vozAudio.play()}catch(e){}}
 const VISTAS=['inicio','tendencia','acceso','aura','aprende','cuarto','carta','cuenta','wallet'];
+const VIEW_TITLES={inicio:'Servicios',tendencia:'Lo más pedido',acceso:'Su acceso',aura:'TROBBU IA',aprende:'Habla como usted',cuarto:'Su hogar',carta:'Carta',cuenta:'Su pedido',wallet:'Su Wallet TROBBU'};
 function showView(id){
   if(!VISTAS.includes(id))id='inicio';
-  VISTAS.forEach(v=>{const el=document.getElementById(v);if(el)el.classList.toggle('view-on',v===id)});
-  document.querySelectorAll('#bottomNav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id));
+  VISTAS.forEach(v=>{const el=document.getElementById(v);if(!el)return;const on=v===id;el.classList.toggle('view-on',on);el.setAttribute('aria-hidden',on?'false':'true');if('inert' in el)el.inert=!on});
+  document.querySelectorAll('#bottomNav a').forEach(a=>{const on=a.getAttribute('href')==='#'+id;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   const on=document.querySelector('#bottomNav a.on');
-  if(on&&typeof moveNavIndicator==='function')requestAnimationFrame(()=>moveNavIndicator(on));
-  if(on)on.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});
-  history.replaceState(null,'','#'+id);
-  window.scrollTo({top:0,behavior:'instant'});
+  if(on)requestAnimationFrame(()=>{if(typeof moveNavIndicator==='function')moveNavIndicator(on);on.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})});
+  document.title='TROBBU Intelligent Experience · '+(VIEW_TITLES[id]||'Servicio a villa');
+  if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);
+  window.scrollTo(0,0);
 }
+window.addEventListener('hashchange',()=>showView((location.hash||'#inicio').slice(1)));
 document.addEventListener('click',e=>{
   const a=e.target.closest('a[href^="#"]');if(!a)return;
   const id=a.getAttribute('href').slice(1);
@@ -919,12 +1028,12 @@ async function addToWallet(){
     });
     const d=await r.json().catch(()=>({}));
     if(!r.ok||!d.ok||!d.wallet_url)throw new Error(d.estado||'sin pase');
-    walletPass={added:true,real:true,prueba:true,hotel:hotel().name,villa:villa(),guest:guest(),person:person(),codigo:d.codigo||'',when:new Date().toLocaleString('es-MX')};
+    walletPass={added:true,real:true,hotel:hotel().name,villa:villa(),guest:guest(),person:person(),codigo:d.codigo||'',when:new Date().toLocaleString('es-MX')};
     try{localStorage.setItem('trobbu_wallet_v1',JSON.stringify(walletPass))}catch(e){}
     const card=$('#walletPass');card.classList.remove('presenting');void card.offsetWidth;card.classList.add('presenting');
     setTimeout(()=>card.classList.remove('presenting'),900);
     renderWalletFlow();
-    toast('Abriendo Google Wallet: guarde su pase TROBBU de prueba de '+villa()+'.');
+    toast('Abriendo Google Wallet: guarde su pase TROBBU de '+villa()+'.');
     auraSay('Su pase de <b>'+villa()+'</b> quedó guardado.');vozHumana('wallet');
     location.href=d.wallet_url;
   }catch(e){
@@ -936,7 +1045,7 @@ async function addToWallet(){
 }
 function presentWallet(){
   if(!(walletPass&&walletPass.added)){
-    toast('Primero toque «Agregar a Google Wallet» y guarde su pase real de prueba.');
+    toast('Primero toque «Agregar a Google Wallet» y guarde su pase TROBBU.');
     go('acceso');return;
   }
   const card=$('#walletPass');card.classList.add('presenting');
@@ -960,13 +1069,6 @@ const msgs=$('#msgs');
 function addMsg(html,me=false){const d=document.createElement('div');d.className='msg '+(me?'me':'aura-m');d.innerHTML=html;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d}
 function auraSay(html){addMsg(html)}
 auraSay('Hola, bienvenido a su villa. Pídame lo que se le antoje, o dígame cómo quiere su cuarto.');
-function consumptionSummary(){
-  const total=orders.reduce((a,o)=>a+o.total,0);
-  if(!orders.length)return 'Todavía no lleva pedidos en esta visita.';
-  const counts={};orders.forEach(o=>o.items.forEach(i=>counts[i.n]=(counts[i.n]||0)+i.qty));
-  const top=Object.entries(counts).sort((a,b)=>b[1]-a[1])[0];
-  return 'Lleva <b>'+mxn(total)+'</b> en <b>'+orders.length+' pedido(s)</b> firmado(s). Lo que más ha pedido: <b>'+top[0]+'</b> ('+top[1]+'). Puede verlo en su cuenta.';
-}
 function addByKeyword(q){
   const map=[[/tinto|vino rojo/,'tinto-madero'],[/blanco/,'blanco-madero'],[/espumoso|champagne|prosecco/,'espumoso'],[/mezcal/,'mezcal'],[/ceviche|marisco/,'ceviche'],[/pizza|foggata/,'pizza'],[/chef|cena|cena privada/,'chef'],[/desayuno/,'desayuno'],[/sin alcohol|mocktail|agua fresca/,'sin-alcohol'],[/cata/,'cata'],[/masaje|spa/,'masaje']];
   const qty=/\b(dos|2)\b/.test(q)?2:/\b(tres|3)\b/.test(q)?3:/\b(cuatro|4)\b/.test(q)?4:1;
@@ -995,6 +1097,7 @@ function renderRoom(){
   setSwitch('#tvSwitch',room.tv||room.music);setSwitch('#dndSwitch',room.dnd);
   $$('.room-modes button').forEach(b=>b.classList.toggle('on',b.dataset.mode===room.mode));
   saveRoom();
+  if(typeof renderHogar==='function')renderHogar();
 }
 function roomConfirm(text){
   $('#roomStatus').textContent=text;
@@ -1159,7 +1262,7 @@ if('speechSynthesis' in window){
 function auraReply(raw){
   const roomReply=roomCommand(raw);if(roomReply)return roomReply;
   const q=raw.toLowerCase(),h=hotel();
-  if(/consum|cuánto llevo|cuanto llevo|mi cuenta|historial/.test(q))return consumptionSummary();
+  if(/mi cuenta|cuánto llevo|cuanto llevo/.test(q)){setTimeout(()=>go('cuenta'),350);return 'Le abro <b>su cuenta</b>: ahí firma y ve su pedido en camino.'}
   if(/tendencia|trending|\btop\b/.test(q))return 'En <b>'+h.name+'</b> lo primero que le recomiendo es: <b>'+h.top.map(t=>t[0]+' '+t[1]).join('</b>, <b>')+'</b>. Están en «Top», para pedirlos con un toque.';
   if(/más pedido|mas pedido|recomienda/.test(q))return 'Le recomiendo empezar con un <b>vino tinto Casa Madero 3V</b> o cenar en la villa con chef privado. Dígame qué se le antoja y se lo agrego.';
   if(/cambiar.*voz|otra voz|tu voz|como hablas|cómo hablas/.test(q)){
@@ -1352,103 +1455,73 @@ function confirmOrder(){
   auraSay('Pedido firmado'+(order.paidWallet?' y <b>pagado con su Wallet del banco asociado</b>':'')+', <b>'+mxn(order.total)+'</b> a '+order.villa+'. Va en camino y ya quedó registrado: '+order.items.map(i=>i.qty+' × '+i.n).join(', ')+', para <b>'+order.person.toLowerCase()+'</b>.');
 }
 
-/* ---------- consumption ---------- */
-function aggregate(keyFn){
-  const map={};
-  orders.forEach(o=>o.items.forEach(i=>{
-    const k=keyFn(o,i);map[k]=(map[k]||0)+i.p*i.qty;
-  }));
-  return Object.entries(map).sort((a,b)=>b[1]-a[1]);
-}
-function bars(el,rows,empty){
-  if(!rows.length){el.innerHTML='<p class="note">'+empty+'</p>';return}
-  const max=rows[0][1];
-  el.innerHTML=rows.map(([k,v])=>`<div class="bar-row"><span>${k}</span><div class="track"><div class="fill" style="width:${Math.max(6,Math.round(v/max*100))}%"></div></div><b>${mxn(v)}</b></div>`).join('');
-}
-function renderConsumption(){
-  const total=orders.reduce((a,o)=>a+o.total,0);
-  $('#kTotal').textContent=mxn(total);
-  $('#kOrders').textContent=orders.length;
-  const byProduct={},byBrand={};
-  orders.forEach(o=>o.items.forEach(i=>{
-    byProduct[i.n]=(byProduct[i.n]||0)+i.qty;
-    byBrand[i.brand]=(byBrand[i.brand]||0)+i.qty;
-  }));
-  const topP=Object.entries(byProduct).sort((a,b)=>b[1]-a[1])[0];
-  const topB=Object.entries(byBrand).sort((a,b)=>b[1]-a[1])[0];
-  $('#kTop').textContent=topP?topP[0]:'—';
-  $('#kBrand').textContent=topB?topB[0]:'—';
-  bars($('#personBars'),aggregate(o=>o.person),'Firme un pedido y aquí verá cuánto consume cada persona de la villa.');
-  bars($('#catBars'),aggregate((o,i)=>i.cat),'Firme un pedido y aquí verá el consumo por categoría.');
-  $('#history').innerHTML=orders.length?orders.slice(0,8).map(o=>`
-    <div class="order-card"><b>${o.id} · ${mxn(o.total)}</b> — venta ${mxn(o.sale)} · propina ${mxn(o.tip)}
-    <small>${o.when} · ${o.hotel} · ${o.villa} · ${o.person} (${o.guest})</small>
-    <small>${o.items.map(i=>i.qty+' × '+i.n+' · '+i.brand).join(' &nbsp;|&nbsp; ')}</small></div>`).join('')
-    :'';
-}
 
-
-
-let iaProfile={learn:true,style:'auto',detected:'cercano',callName:'',likes:[]};
+/* ---------- La IA aprende el lenguaje de cada cliente ---------- */
+let iaProfile={learn:true,style:'auto',detected:'cercano',callName:'',likes:[],temp:23};
 try{iaProfile={...iaProfile,...JSON.parse(localStorage.getItem('trobbu_ia_perfil_v1')||'{}')}}catch(e){}
+const STYLE_LABEL={auto:'Aprende sola de cómo habla usted',formal:'Formal · de usted',cercano:'Cercano y cálido',casual:'Casual, como amigos',directo:'Directo y corto'};
 function saveIaProfile(){try{localStorage.setItem('trobbu_ia_perfil_v1',JSON.stringify(iaProfile))}catch(e){}}
-const STYLE_LABEL={formal:'Formal · de usted',cercano:'Cercano y cálido',casual:'Casual, como amigos',directo:'Directo y corto'};
-function effectiveStyle(){return iaProfile.style==='auto'?iaProfile.detected:iaProfile.style}
-function detectStyle(raw){
-  const q=normalizeQ(raw);
-  if(/\b(bro|porfa|orale|que onda|va que va|jaja|fresquita|traeme|mandame)\b/.test(q))return'casual';
-  if(/podria|por favor|buenas tardes|buenos dias|disculpe|usted|quisiera|le agradezco/.test(q))return'formal';
-  if(q.trim().split(/\s+/).length<=4)return'directo';
-  return'cercano';
-}
+function effectiveStyle(){return iaProfile.style==='auto'?(iaProfile.detected||'cercano'):iaProfile.style}
 function learnFrom(raw){
   if(!iaProfile.learn)return;
-  iaProfile.detected=detectStyle(raw);
-  const m=raw.match(/(?:ll[aá]mame|dime|me dicen)\s+([A-Za-zÁÉÍÓÚÑáéíóúñ]{2,20})/i);
-  if(m)iaProfile.callName=m[1];
-  const likes=[[/tinto/,'vino tinto'],[/blanco/,'vino blanco'],[/mezcal/,'mezcal'],[/ceviche/,'ceviche'],[/chef|cena/,'cena en la villa'],[/sin alcohol/,'sin alcohol'],[/masaje|spa/,'spa'],[/fresquita|tengo calor/,'villa fresquita']];
-  const q=normalizeQ(raw);
-  likes.forEach(([re,label])=>{if(re.test(q)&&!iaProfile.likes.includes(label))iaProfile.likes.unshift(label)});
+  const q=String(raw||'').toLowerCase();
+  if(/\b(bro|porfa|órale|orale|va que va|ándale|andale)\b/.test(q))iaProfile.detected='casual';
+  else if(/podría|podria|buenas tardes|buenas noches,|por favor|usted|disculpe/.test(q))iaProfile.detected='formal';
+  else if(q.trim().split(/\s+/).filter(Boolean).length<=3)iaProfile.detected='directo';
+  else iaProfile.detected='cercano';
+  const m=q.match(/ll[aá]mame\s+([a-záéíóúñ]+)/);if(m)iaProfile.callName=m[1];
+  if(/fresquit|más frío|mas frio/.test(q))iaProfile.temp=21;
+  const t=q.match(/\b([12][0-9]|30)\s*grados/);if(t)iaProfile.temp=+t[1];
+  [['vino tinto',/tinto|vino rojo/],['mezcal',/mezcal/],['ceviche',/ceviche/],['chef privado',/chef|cena en la villa/],['sin alcohol',/sin alcohol|mocktail/]].forEach(([label,re])=>{
+    if(re.test(q)&&!iaProfile.likes.includes(label))iaProfile.likes.unshift(label);
+  });
   iaProfile.likes=iaProfile.likes.slice(0,4);
   saveIaProfile();renderIaProfile();
 }
 function adaptReply(html){
-  const st=effectiveStyle(),name=iaProfile.callName;
-  const hi=name?(' <b>'+name+'</b>'):'';
-  if(st==='casual')return 'Va'+hi+', hecho. '+html+' ¿Algo más?';
-  if(st==='directo')return '<b>Listo.</b> '+html;
-  if(st==='formal')return (name?'Con gusto, <b>'+name+'</b>. ':'Con gusto. ')+html;
-  return html;
+  const style=effectiveStyle(),name=iaProfile.callName?iaProfile.callName.charAt(0).toUpperCase()+iaProfile.callName.slice(1):'';
+  let out=String(html||'');
+  if(style==='casual'){
+    out=out.replace(/^Listo[,.]?\s*/,'Va, hecho. ').replace(/su pedido/g,'tu pedido').replace(/Revíselo/g,'Revísalo').replace(/se lo mando/g,'te lo mando');
+    if(name&&!/^Va/.test(out))out='Va, '+name+'. '+out;
+  }else if(style==='directo'){
+    out=out.replace(/^Claro\.\s*/,'').replace(/^Perfecto\.\s*/,'Listo. ');
+  }else if(style==='formal'&&name){
+    out='Con gusto, '+name+'. '+out;
+  }
+  return out;
 }
 function renderIaProfile(){
   if(!$('#learnStyle'))return;
-  $$('#styleChips button').forEach(b=>b.classList.toggle('on',b.dataset.style===iaProfile.style));
-  $('#learnStyle').textContent=(STYLE_LABEL[effectiveStyle()]||'Cercano y cálido')+(iaProfile.style==='auto'?' · aprendido de usted':' · elegido por usted');
+  $('#learnStyle').textContent=STYLE_LABEL[effectiveStyle()]||STYLE_LABEL.cercano;
   $('#learnName').textContent=iaProfile.callName||'Por su nombre de huésped';
-  if($('#callName')&&document.activeElement!==$('#callName'))$('#callName').value=iaProfile.callName||'';
-  $('#learnLikes').textContent=iaProfile.likes.length?iaProfile.likes.join(', '):'Todavía conociéndole';
-  $('#learnRoom').textContent='Clima '+room.temp+'°'+(room.dnd?' · no molestar':'');
+  $('#learnLikes').textContent=iaProfile.likes&&iaProfile.likes.length?iaProfile.likes.join(', '):'Todavía conociéndole';
+  $('#learnRoom').textContent='Clima '+(iaProfile.temp||room.temp)+'°';
+  const preset=(typeof VOICE_PRESETS!=='undefined'&&VOICE_PRESETS[voicePrefs.preset])||null;
   $('#learnVoice').textContent={calida:'Voz cálida',serena:'Voz serena',grave:'Voz grave'}[voicePrefs.preset]||'Voz cálida';
-  $('#learnState').textContent=iaProfile.learn?'Activo · aprende de su lenguaje':'En pausa · no aprende nada nuevo';
-  $('#learnToggle').textContent=iaProfile.learn?'Pausar aprendizaje':'Activar aprendizaje';
+  $('#learnState').textContent=iaProfile.learn?'Activo':'En pausa';
+  $('#learnToggle').textContent=iaProfile.learn?'Pausar aprendizaje':'Reanudar aprendizaje';
+  $$('#styleChips button').forEach(b=>b.classList.toggle('on',b.dataset.style===iaProfile.style));
+  const input=$('#callName');if(input&&document.activeElement!==input)input.value=iaProfile.callName||'';
+  $('#learnNote').textContent=iaProfile.learn?'Se acomoda a cómo habla usted. Usted manda: puede pausarlo o borrarlo cuando quiera.':'Aprendizaje en pausa. No guardará gustos nuevos.';
 }
 function setIaStyle(style){
   iaProfile.style=style;saveIaProfile();renderIaProfile();
-  const label=style==='auto'?'Aprendo sola de cómo habla usted':STYLE_LABEL[style];
+  const label=STYLE_LABEL[style]||style;
   toast('Trato de la IA: '+label+'.');
   auraSay(style==='casual'?'Va, así nos hablamos entonces, como amigos. Pídame lo que se le antoje.'
     :style==='formal'?'Perfecto. Le atenderé de usted, con todo respeto. ¿En qué puedo servirle?'
-    :style==='directo'?'Entendido. Corto y al grano. ¿Qué necesita?'
-    :style==='auto'?'Listo: me acomodo sola a su forma de hablar. Hábleme como usted habla y yo sigo su tono.'
-    :'Claro, cercano y cálido, como en casa. ¿Qué se le antoja?');
+    :style==='directo'?'Listo. Directo y corto.'
+    :style==='auto'?'Aprendo sola de cómo habla usted. Hábleme como usted habla.'
+    :'Claro, cercano y cálido. ¿Qué se le antoja?');
 }
-function saveCallName(v){iaProfile.callName=(v||'').trim().slice(0,24);saveIaProfile();renderIaProfile()}
+function saveCallName(v){iaProfile.callName=String(v||'').trim().slice(0,40);saveIaProfile();renderIaProfile()}
 function toggleLearn(){
   iaProfile.learn=!iaProfile.learn;saveIaProfile();renderIaProfile();
-  toast(iaProfile.learn?'Aprendizaje activado: la IA se acomoda a su lenguaje.':'Aprendizaje en pausa: la IA no guarda nada nuevo.');
+  toast(iaProfile.learn?'Aprendizaje activo: la IA se acomoda a usted.':'Aprendizaje en pausa.');
 }
 function clearIaProfile(){
-  iaProfile={learn:true,style:'auto',detected:'cercano',callName:'',likes:[]};
+  iaProfile={learn:true,style:'auto',detected:'cercano',callName:'',likes:[],temp:23};
   saveIaProfile();renderIaProfile();
   toast('Lo aprendido quedó borrado. La IA empieza de cero con usted.');
   auraSay('Borré lo que había aprendido de usted. Empezamos de cero: hábleme como usted habla y me acomodo.');
@@ -1502,6 +1575,90 @@ function toggleBankLink(){
   toast(bankWallet.linked?'Banco asociado vinculado: ya puede pagar con su Wallet TROBBU.':'Banco desvinculado. Su saldo queda guardado; vincúlelo para volver a pagar.');
 }
 
+
+/* ---------- Hogar conectado: Google Home + Samsung SmartThings ----------
+   Producción (no visible en pantalla): Google Home exige autorización OAuth del
+   dueño de la casa y la API de Google Home / Matter; SmartThings exige OAuth de
+   Samsung y tokens guardados en servidor, nunca en el navegador. La televisión
+   Roku de Esteban se controla en su misma red Wi-Fi (ECP) o vía Google Home si
+   está vinculada a su cuenta. Aquí el estado se guarda en este teléfono para que
+   la experiencia se vea completa; al conectar cuentas reales, estos mismos
+   botones llaman al servidor y los dispositivos responden de verdad. */
+let hogar={google:false,samsung:false,lock:true,speaker:false};
+try{hogar={...hogar,...JSON.parse(localStorage.getItem('trobbu_hogar_v1')||'{}')}}catch(e){}
+let pairingPlatform='';
+function saveHogar(){try{localStorage.setItem('trobbu_hogar_v1',JSON.stringify(hogar))}catch(e){}}
+const ECO_DEVICES=[
+ {id:'tv',name:'Televisión Roku',platform:'google',tag:'Google Home',desc:()=>'Sala de su villa · '+(room.tv?'encendida':room.music?'música sonando':'apagada'),on:()=>!!(room.tv||room.music),label:()=>room.tv||room.music?'Apagar':'Encender'},
+ {id:'lights',name:'Luces',platform:'google',tag:'Google Home',desc:()=>room.lights?'Encendidas · intensidad '+room.brightness+'%':'Apagadas',on:()=>!!room.lights,label:()=>room.lights?'Apagar':'Encender'},
+ {id:'clima',name:'Clima',platform:'google',tag:'Google Home',desc:()=>'Su villa a '+room.temp+' grados',on:()=>true,label:()=>'Ajustar a 21°'},
+ {id:'curtains',name:'Cortinas',platform:'google',tag:'Google Home',desc:()=>room.curtains?'Abiertas · vista de su villa':'Cerradas · privacidad total',on:()=>!!room.curtains,label:()=>room.curtains?'Cerrar':'Abrir'},
+ {id:'lock',name:'Cerradura',platform:'samsung',tag:'SmartThings',desc:()=>hogar.lock?'Puerta asegurada':'Puerta abierta',on:()=>!!hogar.lock,label:()=>hogar.lock?'Abrir puerta':'Asegurar puerta'},
+ {id:'speaker',name:'Bocina',platform:'samsung',tag:'SmartThings',desc:()=>hogar.speaker?'Música tranquila sonando':'En silencio',on:()=>!!hogar.speaker,label:()=>hogar.speaker?'Silenciar':'Poner música'}
+];
+const ECO_ICONS={
+ tv:'<svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2" stroke="currentColor" stroke-width="1.9"/><path d="M9 21h6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>',
+ lights:'<svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 1 3.5 10.9c-.7.5-1 1.2-1 2.1h-5c0-.9-.3-1.6-1-2.1A6 6 0 0 1 12 3Z" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ clima:'<svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v10.5M12 3a2 2 0 0 1 2 2v8.5a4.5 4.5 0 1 1-4 0V5a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>',
+ curtains:'<svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 3h16M6 3v18M18 3v18M6 8c3 2 3 6 0 9M18 8c-3 2-3 6 0 9" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>',
+ lock:'<svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" stroke="currentColor" stroke-width="1.9"/><path d="M8 11V8a4 4 0 0 1 8 0v3M12 15v2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>',
+ speaker:'<svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 10v4h3l5 4V6l-5 4H5ZM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
+function ecoPlatformName(k){return k==='google'?'Google Home':'Samsung SmartThings'}
+function renderHogar(){
+  const box=$('#ecoDevices');if(!box)return;
+  [['google','#googleStatus','#googleBtn'],['samsung','#samsungStatus','#samsungBtn']].forEach(([k,st,btn])=>{
+    const on=!!hogar[k],el=$(st),b=$(btn);
+    if(el){el.className='eco-status'+(on?' on':'');el.innerHTML='<i></i>'+(on?'Conectado':'Sin conectar')}
+    if(b)b.textContent=on?'Desconectar '+ecoPlatformName(k):'Conectar '+ecoPlatformName(k);
+  });
+  const n=(hogar.google?1:0)+(hogar.samsung?1:0),sum=$('#ecoSummary');
+  if(sum){sum.className='eco-status'+(n?' on':'');sum.innerHTML='<i></i>'+(n===2?'Todo conectado':n===1?'1 de 2 conectado':'Sin conectar')}
+  box.innerHTML=ECO_DEVICES.map(d=>{
+    const ready=!!hogar[d.platform];
+    return '<div class="device'+(ready?'':' locked')+'"><div class="dev-top"><span class="dev-ic">'+ECO_ICONS[d.id]+'</span><span class="dev-tag">'+d.tag+'</span></div>'
+      +'<h4>'+d.name+'</h4><p>'+(ready?d.desc():'Conecte '+ecoPlatformName(d.platform)+' para controlarlo.')+'</p>'
+      +'<button class="'+(ready&&d.on()?'on':'')+'" onclick="ecoToggle(\''+d.id+'\')">'+(ready?d.label():'Conectar primero')+'</button></div>';
+  }).join('');
+}
+function startPairing(k){
+  if(hogar[k]){hogar[k]=false;saveHogar();renderHogar();$('#ecoNote').textContent=ecoPlatformName(k)+' desconectado de su villa.';toast(ecoPlatformName(k)+' desconectado.');return}
+  pairingPlatform=k;
+  $('#ecoPairTitle').textContent='Conectar '+ecoPlatformName(k);
+  const steps=k==='google'
+    ?['Toque «Autorizar y conectar» e inicie sesión con la cuenta de Google de su casa.','Elija su casa y su villa, y autorice televisión, luces, clima y cortinas.','Listo: controle todo desde aquí o hablando con la IA.']
+    :['Toque «Autorizar y conectar» e inicie sesión con su cuenta Samsung.','Elija su ubicación y autorice cerradura y bocina de su villa.','Listo: controle todo desde aquí o hablando con la IA.'];
+  $('#ecoPairSteps').innerHTML=steps.map((t,i)=>'<li><b>'+(i+1)+'</b><span>'+t+'</span></li>').join('');
+  $('#ecoPair').classList.add('open');
+  $('#ecoPair').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function closePairing(){pairingPlatform='';$('#ecoPair').classList.remove('open')}
+function finishPairing(){
+  if(!pairingPlatform)return;
+  const k=pairingPlatform,btn=$('#ecoPairGo'),st=$(k==='google'?'#googleStatus':'#samsungStatus');
+  btn.disabled=true;btn.textContent='Conectando…';
+  if(st){st.className='eco-status wait';st.innerHTML='<i></i>Conectando'}
+  setTimeout(()=>{
+    hogar[k]=true;saveHogar();closePairing();renderHogar();
+    btn.disabled=false;btn.textContent='Autorizar y conectar';
+    $('#ecoNote').textContent=ecoPlatformName(k)+' conectado. Ya puede controlar su villa desde aquí.';
+    toast(ecoPlatformName(k)+' conectado a su villa.');
+  },1100);
+}
+function ecoToggle(id){
+  const d=ECO_DEVICES.find(x=>x.id===id);if(!d)return;
+  if(!hogar[d.platform]){startPairing(d.platform);return}
+  if(id==='tv')toggleRoom('tv');
+  else if(id==='lights')toggleRoom('lights');
+  else if(id==='curtains')toggleRoom('curtains');
+  else if(id==='clima'){room.temp=21;room.mode='manual';renderRoom();roomConfirm('Clima a 21 grados.')}
+  else if(id==='lock'){hogar.lock=!hogar.lock;saveHogar();renderHogar();toast(hogar.lock?'Puerta asegurada.':'Puerta abierta. Bienvenido.')}
+  else if(id==='speaker'){hogar.speaker=!hogar.speaker;room.music=hogar.speaker;if(hogar.speaker)room.tv=false;room.mode='manual';renderRoom();toast(hogar.speaker?'Música tranquila sonando en su villa.':'Bocina en silencio.')}
+}
+function ecoScene(name){
+  if(name==='llegada'){room={...room,lights:true,brightness:85,temp:23,curtains:true,tv:false,music:false,dnd:false,mode:'manual'};hogar.lock=false;saveHogar();renderRoom();roomConfirm('Bienvenido a su villa. Luces cálidas, cortinas abiertas y clima a 23 grados.')}
+  else{room={...room,lights:false,tv:false,music:false,dnd:true,mode:'manual'};hogar.lock=true;hogar.speaker=false;saveHogar();renderRoom();roomConfirm('Villa asegurada. Luces apagadas y puerta cerrada.')}
+}
+
 /* ---------- nav + reveal ---------- */
 const navLinks=$$('#bottomNav a');
 const NAV_SECTIONS=['inicio','tendencia','acceso','aura','aprende','cuarto','carta','cuenta','wallet'];
@@ -1509,7 +1666,7 @@ let navCurrent='';
 function moveNavIndicator(link){
   const ind=$('#navIndicator');if(!ind||!link)return;
   ind.style.width=link.offsetWidth+'px';
-  ind.style.transform='translateX('+(link.offsetLeft-6)+'px)';
+  ind.style.transform='translateX('+link.offsetLeft+'px)';
 }
 function setNav(id){
   if(id===navCurrent)return;navCurrent=id;
@@ -1523,7 +1680,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.targe
 $$('.reveal').forEach(el=>io.observe(el));
 
 showView((location.hash||'#inicio').slice(1));
-fillHotels();renderTrending();renderFilters();renderCatalog();renderCart();renderRoom();syncIdentity(false);loadVoiceOptions();renderVoiceUI();renderWalletFlow();renderIaProfile();renderBankWallet();
+renderHogar();fillHotels();renderTrending();renderFilters();renderCatalog();renderCart();renderRoom();syncIdentity(false);loadVoiceOptions();renderVoiceUI();renderWalletFlow();renderIaProfile();renderBankWallet();
 (function abrirDesdeWallet(){
   try{
     const q=new URLSearchParams(location.search);
@@ -1541,6 +1698,8 @@ fillHotels();renderTrending();renderFilters();renderCatalog();renderCart();rende
     setTimeout(()=>go('aura'),450);
   }catch(e){}
 })();
+window.addEventListener('resize',()=>{const a=document.querySelector('#bottomNav a.on');if(a)moveNavIndicator(a)});
+window.addEventListener('load',()=>{const a=document.querySelector('#bottomNav a.on');if(a)moveNavIndicator(a)});
 </script>
 </body>
 </html>
