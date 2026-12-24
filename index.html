@@ -185,6 +185,67 @@ canvas#sign{width:100%;height:190px;border-radius:18px;background:rgba(255,252,2
  #toast{bottom:calc(82px + env(safe-area-inset-bottom))}
  .reveal{opacity:1;transform:none}
 }
+
+/* Aura smart room */
+.room{display:grid;grid-template-columns:1.05fr .95fr;gap:16px;align-items:stretch}
+.room-scene{position:relative;min-height:430px;border-radius:30px;overflow:hidden;color:#f8f1de;background:linear-gradient(180deg,#f3dfae 0%,#d9b978 34%,#6d5636 68%,#2b2118 100%);box-shadow:var(--shadow);transition:filter 1s ease}
+.room-scene:before{content:"";position:absolute;inset:0;background:radial-gradient(520px 300px at 78% 18%,rgba(255,244,205,.95),transparent 62%),linear-gradient(180deg,transparent 58%,rgba(20,14,8,.55));opacity:var(--roomGlow,1);transition:opacity 1s ease}
+.room-scene:after{content:"";position:absolute;left:0;right:0;bottom:0;height:24%;background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(0,0,0,.42));transform:perspective(300px) rotateX(38deg);transform-origin:bottom}
+.room-window{position:absolute;top:34px;left:34px;right:34px;height:52%;border-radius:24px;border:1px solid rgba(255,255,255,.55);background:linear-gradient(180deg,#bfe0d8,#f6d99b 62%,#7b9b78);overflow:hidden;box-shadow:inset 0 0 0 10px rgba(255,252,245,.18)}
+.room-window:before{content:"";position:absolute;inset:auto -10% 12% -10%;height:42%;border-radius:50%;background:rgba(18,53,40,.55)}
+.room-curtain{position:absolute;top:0;bottom:0;width:54%;background:repeating-linear-gradient(90deg,rgba(246,240,228,.96) 0 14px,rgba(215,198,164,.96) 14px 28px);transition:transform 1.2s cubic-bezier(.2,.8,.2,1);z-index:2}
+.room-curtain.left{left:0;border-radius:0 0 28px 0}.room-curtain.right{right:0;border-radius:0 0 0 28px}
+.room-scene.curtains-open .room-curtain.left{transform:translateX(-88%)}
+.room-scene.curtains-open .room-curtain.right{transform:translateX(88%)}
+.room-lamp{position:absolute;right:44px;bottom:118px;width:74px;height:118px;z-index:3}
+.room-lamp:before{content:"";position:absolute;left:8px;right:8px;top:0;height:58px;border-radius:50% 50% 18px 18px;background:linear-gradient(180deg,#fff3cf,#e7c987);box-shadow:0 0 70px 28px rgba(255,220,150,.75);transition:.8s}
+.room-lamp:after{content:"";position:absolute;left:35px;top:54px;width:4px;height:64px;background:#3a2c1c;border-radius:99px}
+.room-scene.lights-off{filter:brightness(.48) saturate(.75)}
+.room-scene.lights-off .room-lamp:before{box-shadow:none;background:#8d7a5c}
+.room-bed{position:absolute;left:34px;right:130px;bottom:42px;height:86px;border-radius:26px 26px 18px 18px;background:linear-gradient(180deg,#fffaf0,#d9c7a5);z-index:3;box-shadow:0 24px 44px rgba(0,0,0,.3)}
+.room-bed:before,.room-bed:after{content:"";position:absolute;top:14px;width:92px;height:38px;border-radius:16px;background:#fffdf7;box-shadow:inset 0 -8px 18px rgba(198,154,75,.25)}
+.room-bed:before{left:18px}.room-bed:after{left:124px}
+.room-tv{position:absolute;right:34px;top:58%;width:150px;height:88px;border-radius:16px;background:#101613;border:1px solid rgba(255,255,255,.25);z-index:3;display:grid;place-items:center;color:rgba(248,241,222,.45);font-family:Fraunces,serif;letter-spacing:.18em;transition:.8s}
+.room-scene.tv-on .room-tv{background:radial-gradient(160px 100px at 50% 40%,#e7c987,#315f4b 55%,#0b241a);color:#fff8ea;box-shadow:0 0 54px rgba(231,201,135,.5)}
+.room-badge{position:absolute;left:22px;top:22px;z-index:5;padding:12px 16px;border-radius:999px;background:rgba(11,36,26,.62);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(14px);font-weight:900;font-size:13px}
+.room-temp{position:absolute;right:22px;top:22px;z-index:5;text-align:center;padding:12px 18px;border-radius:22px;background:rgba(255,252,245,.78);color:var(--ink);backdrop-filter:blur(14px)}
+.room-temp b{font-family:Fraunces,serif;font-size:34px;display:block;line-height:1}.room-temp span{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.room-controls{display:grid;gap:12px}
+.room-control{padding:20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.room-control h3{font-size:23px;margin:0 0 4px}.room-control p{margin:0;color:var(--muted);font-size:13px;line-height:1.55}
+.switch{flex:0 0 auto;width:68px;height:40px;border-radius:999px;background:rgba(23,35,29,.16);position:relative;transition:.35s}
+.switch i{position:absolute;top:4px;left:4px;width:32px;height:32px;border-radius:50%;background:#fffdf7;box-shadow:0 6px 16px rgba(0,0,0,.2);transition:.35s cubic-bezier(.2,.9,.25,1.25)}
+.switch.on{background:var(--jungle)}.switch.on i{left:32px;background:linear-gradient(150deg,#efd29a,var(--gold))}
+.temp-control{display:flex;align-items:center;gap:12px}.temp-control button{width:44px;height:44px;border-radius:50%;background:rgba(255,252,245,.85);border:1px solid var(--line);font-size:22px;font-weight:900}.temp-control b{font-family:Fraunces,serif;font-size:34px;min-width:76px;text-align:center}
+.room-modes{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.room-modes button{padding:16px 8px;border-radius:20px;background:rgba(255,252,245,.68);border:1px solid var(--line);font-weight:900;font-size:13px;transition:.3s}
+.room-modes button.on{background:var(--jungle);color:#f7ecd2;transform:translateY(-2px)}
+.room-voice{padding:22px}
+.room-voice .chips{margin:14px 0 0}
+@media(max-width:960px){.room{grid-template-columns:1fr}}
+@media(max-width:620px){.room-scene{min-height:360px}.room-window{left:18px;right:18px;top:24px}.room-bed{left:18px;right:96px}.room-tv{right:18px;width:118px;height:72px}.room-lamp{right:22px;bottom:104px;transform:scale(.86)}.room-modes{grid-template-columns:1fr 1fr}.room-control{padding:17px}}
+
+/* Trending first */
+.trending{margin-top:34px}
+.trend-head{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:18px}
+.trend-head h2{font-size:clamp(32px,4.6vw,52px);line-height:1.05;margin:10px 0 8px}
+.trend-head p{color:var(--muted);line-height:1.65;margin:0;max-width:620px}
+.trend-live{flex:0 0 auto;display:inline-flex;align-items:center;gap:9px;padding:11px 16px;border-radius:999px;background:var(--jungle);color:#f7ecd2;font-size:12px;font-weight:900;letter-spacing:.1em;text-transform:uppercase}
+.trend-row{display:flex;gap:16px;overflow-x:auto;padding:6px 2px 18px;scroll-snap-type:x mandatory;scrollbar-width:none;touch-action:pan-x;-webkit-overflow-scrolling:touch}
+.trend-row::-webkit-scrollbar{display:none}
+.trend-card{flex:0 0 min(290px,82vw);scroll-snap-align:start;padding:20px;position:relative;overflow:hidden;animation:rise .65s both}
+.trend-card:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.5) 48%,transparent 62%);transform:translateX(-120%);animation:trendShine 4.8s ease-in-out infinite;pointer-events:none}
+@keyframes trendShine{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+.trend-art{height:128px;border-radius:20px;position:relative;overflow:hidden;margin-bottom:16px}
+.trend-art:after{content:"";position:absolute;inset:auto -18% -70% -18%;height:82%;border-radius:50%;background:rgba(255,252,245,.22);animation:breathe 5s ease-in-out infinite}
+.trend-rank{position:absolute;z-index:2;left:14px;top:14px;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(150deg,#efd29a,var(--gold));color:#2c1f08;font-family:Fraunces,serif;font-size:20px;box-shadow:0 12px 28px rgba(0,0,0,.28);animation:dotPulse 2.4s infinite}
+.trend-badge{position:absolute;z-index:2;right:14px;top:14px;padding:8px 11px;border-radius:999px;background:rgba(11,36,26,.68);color:#f7ecd2;border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(12px);font-size:10px;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
+.trend-card .brandline{font-size:11px;letter-spacing:.15em;text-transform:uppercase;font-weight:900;color:#8a6425}
+.trend-card h3{font-size:25px;line-height:1.12;margin:7px 0 9px}
+.trend-card p{color:var(--muted);font-size:13.5px;line-height:1.6;margin:0 0 16px;min-height:44px}
+.trend-meta{display:flex;justify-content:space-between;align-items:center;gap:12px}
+@media(max-width:620px){.trending{margin-top:26px}.trend-head{align-items:start;flex-direction:column;gap:12px}.trend-head h2{font-size:34px}.trend-card{flex-basis:80vw;padding:17px}.trend-art{height:112px}nav.bottom a{font-size:10.5px;padding:10px 2px}}
+
 </style>
 </head>
 <body>
@@ -221,10 +282,24 @@ canvas#sign{width:100%;height:190px;border-radius:18px;background:rgba(255,252,2
   </div>
 </div></div>
 
+
+<!-- TRENDING FIRST -->
+<section id="tendencia" class="trending reveal">
+  <div class="trend-head">
+    <div>
+      <div class="eyebrow">Tendencia en su destino</div>
+      <h2>Lo que más se pide aquí, primero</h2>
+      <p id="trendSub">Aura le muestra primero los favoritos de este destino. Toque uno y se lo agrega a su pedido, sin buscar en toda la carta.</p>
+    </div>
+    <span class="trend-live"><span class="dot"></span><span id="trendHotel">Tulum</span></span>
+  </div>
+  <div class="trend-row" id="trendRow" aria-label="Productos en tendencia en este destino"></div>
+</section>
+
 <!-- FLOW -->
 <section class="reveal">
   <div class="sec-head"><div class="eyebrow">Así funciona</div><h2>Del toque a la entrega, todo digital</h2>
-  <p>Cada hotel, comunidad y villa tiene su propio punto NFC y su propio registro. El dueño o encargado ve solo lo de su propiedad; el cliente solo toca y pide.</p></div>
+  <p>Cada hotel, comunidad y villa tiene su propio punto NFC y su propio registro. Usted solo toca, habla y Aura se encarga.</p></div>
   <div class="grid4">
     <article class="card glass"><div class="num">01 · NFC</div><h3>Acerque</h3><p>Teléfono, tarjeta o pulsera al punto NFC de la villa, la mesa o el bar. QR y Wallet quedan como respaldo.</p></article>
     <article class="card glass"><div class="num">02 · AURA</div><h3>Aura saluda</h3><p>Aura reconoce hotel, villa y persona. Le habla por su nombre y le recomienda según ese destino.</p></article>
@@ -275,8 +350,8 @@ canvas#sign{width:100%;height:190px;border-radius:18px;background:rgba(255,252,2
           <div>Cuenta: <b id="idAccount">Sin identificar</b></div>
         </div>
       </div>
-      <p class="note">Cada punto NFC pertenece a una villa o sección. Por eso administración puede saber, por ejemplo, que en Tulum lo más pedido es un vino tinto de una marca y en otro hotel es otra cosa completamente distinta.</p>
-      <div class="cta"><a class="btn btn-dark" href="#aura">Hablar con Aura</a><a class="btn btn-soft" href="#consumo">Ver mi consumo</a></div>
+      <p class="note">Cada punto NFC pertenece a su villa o mesa. Aura usa esa ubicación para atenderle en el lugar correcto y cargar todo a su cuenta.</p>
+      <div class="cta"><a class="btn btn-dark" href="#aura">Hablar con Aura</a><a class="btn btn-soft" href="#cuarto">Controlar mi cuarto</a></div>
     </div>
   </div>
 </section>
@@ -284,7 +359,7 @@ canvas#sign{width:100%;height:190px;border-radius:18px;background:rgba(255,252,2
 <!-- AURA -->
 <section id="aura" class="reveal">
   <div class="sec-head"><div class="eyebrow">Aura · Servicio a villa</div><h2>Aura habla. Usted decide.</h2>
-  <p>Pida hablando, escribiendo o tocando la carta. Aura entiende el destino, recomienda lo que ahí sí gusta y deja todo registrado.</p></div>
+  <p>Pida hablando, escribiendo o tocando la carta. Aura también controla su cuarto: luces, clima, cortinas, televisión, música y privacidad.</p></div>
   <div class="aura">
     <div class="aura-card glass" id="auraCard">
       <div class="orb-wrap"><div class="ring ring2"></div><div class="ring"></div><div class="orb"></div></div>
@@ -300,16 +375,66 @@ canvas#sign{width:100%;height:190px;border-radius:18px;background:rgba(255,252,2
       <div class="msgs" id="msgs"></div>
       <div class="chips">
         <button onclick="askAura('Quiero un vino tinto para la villa')">Un vino tinto</button>
-        <button onclick="askAura('¿Qué es lo más pedido aquí?')">Lo más pedido aquí</button>
+        <button onclick="askAura('Aura, modo noche')">Modo noche</button>
+        <button onclick="askAura('Aura, pon el clima a 21 grados')">Clima 21°</button>
+        <button onclick="askAura('Aura, cierra las cortinas')">Cerrar cortinas</button>
         <button onclick="askAura('Quiero cenar en la villa')">Cenar en la villa</button>
         <button onclick="askAura('Algo sin alcohol, por favor')">Sin alcohol</button>
-        <button onclick="askAura('¿Cuánto llevo consumido?')">Mi consumo</button>
+        <button onclick="askAura('Aura, apaga las luces')">Apagar luces</button>
       </div>
       <form class="ask" onsubmit="submitAsk(event)">
-        <input id="askInput" placeholder="Pídale a Aura… ej. dos copas de tinto" autocomplete="off">
+        <input id="askInput" placeholder="Pídale a Aura… ej. modo noche o dos tintos" autocomplete="off">
         <button type="button" class="mic" onclick="listenAura()" aria-label="Hablar con Aura">Voz</button>
         <button type="submit">Enviar</button>
       </form>
+    </div>
+  </div>
+</section>
+
+
+<!-- SMART ROOM -->
+<section id="cuarto" class="reveal">
+  <div class="sec-head"><div class="eyebrow">Aura · Cuarto inteligente</div><h2>Háblele. Su villa obedece.</h2>
+  <p>Sin levantarse y sin buscar interruptores. Diga «Aura, modo noche», «pon el clima a 21 grados» o «cierra las cortinas». También puede tocar cada control.</p></div>
+  <div class="room">
+    <div class="room-scene curtains-open" id="roomScene" aria-label="Vista animada de su villa">
+      <div class="room-window"><div class="room-curtain left"></div><div class="room-curtain right"></div></div>
+      <div class="room-badge" id="roomBadge">Aura en su villa</div>
+      <div class="room-temp"><b id="roomTempBig">23°</b><span>clima</span></div>
+      <div class="room-tv" id="roomTv">TROBBU</div>
+      <div class="room-lamp"></div><div class="room-bed"></div>
+    </div>
+    <div>
+      <div class="room-modes" role="group" aria-label="Modos de la villa">
+        <button data-mode="manana" onclick="setRoomMode('manana')">Mañana</button>
+        <button data-mode="relax" onclick="setRoomMode('relax')">Relax</button>
+        <button data-mode="cine" onclick="setRoomMode('cine')">Cine</button>
+        <button data-mode="noche" onclick="setRoomMode('noche')">Noche</button>
+      </div>
+      <div class="room-controls" style="margin-top:12px">
+        <div class="room-control glass"><div><h3>Luces</h3><p id="lightsText">Encendidas · intensidad cálida</p></div>
+          <button class="switch on" id="lightsSwitch" aria-label="Luces" aria-pressed="true" onclick="toggleRoom('lights')"><i></i></button></div>
+        <div class="room-control glass"><div><h3>Clima</h3><p>Aura ajusta la temperatura de su villa.</p></div>
+          <div class="temp-control"><button onclick="changeTemp(-1)" aria-label="Bajar temperatura">−</button><b id="roomTemp">23°</b><button onclick="changeTemp(1)" aria-label="Subir temperatura">+</button></div></div>
+        <div class="room-control glass"><div><h3>Cortinas</h3><p id="curtainsText">Abiertas · vista de su villa</p></div>
+          <button class="switch on" id="curtainsSwitch" aria-label="Cortinas" aria-pressed="true" onclick="toggleRoom('curtains')"><i></i></button></div>
+        <div class="room-control glass"><div><h3>Televisión y música</h3><p id="tvText">Apagada</p></div>
+          <button class="switch" id="tvSwitch" aria-label="Televisión y música" aria-pressed="false" onclick="toggleRoom('tv')"><i></i></button></div>
+        <div class="room-control glass"><div><h3>No molestar</h3><p id="dndText">Desactivado · el equipo puede atenderle</p></div>
+          <button class="switch" id="dndSwitch" aria-label="No molestar" aria-pressed="false" onclick="toggleRoom('dnd')"><i></i></button></div>
+      </div>
+      <div class="room-voice glass" style="margin-top:12px">
+        <div class="eyebrow">Pruébelo por voz</div>
+        <div class="chips">
+          <button onclick="askAura('Aura, modo noche')">Modo noche</button>
+          <button onclick="askAura('Aura, abre las cortinas')">Abre cortinas</button>
+          <button onclick="askAura('Aura, tengo calor, baja el clima')">Tengo calor</button>
+          <button onclick="askAura('Aura, pon música tranquila')">Música tranquila</button>
+          <button onclick="askAura('Aura, no molestar')">No molestar</button>
+          <button onclick="listenAura()">Hablarle a Aura</button>
+        </div>
+        <p class="note" id="roomStatus">Aura confirma cada cambio en pantalla y por voz. En producción se conecta al control real de cada villa.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -354,53 +479,11 @@ canvas#sign{width:100%;height:190px;border-radius:18px;background:rgba(255,252,2
         <div class="step"><i>1</i>Recibido</div><div class="step"><i>2</i>Preparando</div>
         <div class="step"><i>3</i>En camino</div><div class="step"><i>4</i>En su villa</div>
       </div>
-      <div class="insight" id="orderInsight"><b>Aura registra todo:</b> hotel, villa, persona, producto, marca, cantidad, hora y firma. Así el dueño o encargado sabe exactamente qué se consume en su propiedad.</div>
-      <div class="cta">
-        <a class="btn btn-dark" href="../demo-trobbu-aura-premium/#estadisticas">Estadísticas por hotel</a>
-        <a class="btn btn-soft" href="../demo-trobbu-aura-contaduria/">Contaduría conectada</a>
-      </div>
+      <div class="insight" id="orderInsight"><b>Aura registra todo:</b> hotel, villa, persona, producto, marca, cantidad, hora y firma. Todo queda en su cuenta de villa.</div>
     </div>
   </div>
 </section>
 
-<!-- CONSUMPTION -->
-<section id="consumo" class="reveal">
-  <div class="sec-head"><div class="eyebrow">Mi consumo registrado</div><h2>Qué pidió, cuánto y quién</h2>
-  <p>Esto es lo que la base de datos guarda de cada persona. En producción vive en el servidor de TROBBU; en este demo se guarda en este navegador para que pueda probarlo.</p></div>
-  <div class="kpis">
-    <div class="kpi"><b id="kTotal">$0</b><span>consumo registrado en el demo</span></div>
-    <div class="kpi"><b id="kOrders">0</b><span>pedidos firmados</span></div>
-    <div class="kpi"><b id="kTop">—</b><span>producto favorito</span></div>
-    <div class="kpi"><b id="kBrand">—</b><span>marca líder</span></div>
-  </div>
-  <div class="grid2">
-    <div class="panel glass"><h3 class="serif" style="font-size:29px;margin:0">Consumo por persona</h3><div class="bars" id="personBars"></div></div>
-    <div class="panel glass"><h3 class="serif" style="font-size:29px;margin:0">Consumo por categoría</h3><div class="bars" id="catBars"></div></div>
-  </div>
-  <div class="panel glass" style="margin-top:16px">
-    <div style="display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap">
-      <h3 class="serif" style="font-size:29px;margin:0">Historial firmado</h3>
-      <button class="btn btn-soft" onclick="resetDemo()">Reiniciar demo</button>
-    </div>
-    <div class="history" id="history"></div>
-  </div>
-</section>
-
-<!-- OWNER -->
-<section id="encargado" class="reveal">
-  <div class="sec-head"><div class="eyebrow">Vista del dueño / encargado</div><h2>Cada hotel consume distinto. Aura lo sabe.</h2>
-  <p>El cliente pide por NFC; el dueño o encargado de cada hotel o villa ve su propio panel: lo más pedido, marcas, cantidades, horarios y tendencia. Datos de ejemplo del demo.</p></div>
-  <div class="panel glass">
-    <div class="hotel-tabs" id="hotelTabs"></div>
-    <div id="ownerDetail"></div>
-    <div class="compare"><table>
-      <thead><tr><th>Hotel / comunidad</th><th>Lo más pedido</th><th>Marca líder</th><th>Pedidos / mes</th><th>Ticket promedio</th><th>Tendencia</th></tr></thead>
-      <tbody id="compareBody"></tbody>
-    </table></div>
-    <div class="insight" id="ownerInsight"></div>
-    <p class="note">En producción, cada pedido firmado por NFC alimenta estas estadísticas separado por hotel, comunidad, villa y sección. Los pedidos que firme en este demo también se suman a «Mi consumo».</p>
-  </div>
-</section>
 </main>
 
 <footer>
@@ -409,8 +492,7 @@ canvas#sign{width:100%;height:190px;border-radius:18px;background:rgba(255,252,2
 </footer>
 
 <nav class="bottom" id="bottomNav">
-  <a href="#inicio">Inicio</a><a href="#acceso">NFC</a><a href="#aura">Aura</a><a href="#carta">Carta</a>
-  <a href="#cuenta">Cuenta</a><a href="#consumo">Mi consumo</a><a href="#encargado">Encargado</a>
+  <a href="#inicio">Inicio</a><a href="#tendencia">Top</a><a href="#acceso">NFC</a><a href="#aura">Aura</a><a href="#cuarto">Cuarto</a><a href="#carta">Carta</a><a href="#cuenta">Cuenta</a>
 </nav>
 
 <div class="modal" id="signModal" role="dialog" aria-modal="true" aria-labelledby="signTitle">
@@ -471,7 +553,7 @@ const person=()=>$('#personSel').value;
 /* ---------- access / NFC ---------- */
 function fillHotels(){
   $('#hotelSel').innerHTML=HOTELS.map(h=>`<option value="${h.id}">${h.name}</option>`).join('');
-  fillVillas();renderOwnerTabs();renderOwner();
+  fillVillas();
 }
 function fillVillas(){
   $('#villaSel').innerHTML=hotel().villas.map(v=>`<option>${v}</option>`).join('');
@@ -524,7 +606,7 @@ $('#qr').innerHTML=Array.from({length:81},(_,i)=>{
   const corner=(i<27&&i%9<3)||(i<27&&i%9>5)||(i>53&&i%9<3);
   return `<i class="${corner||((i*7+13)%5<2)?'':'off'}"></i>`;
 }).join('');
-$('#hotelSel').addEventListener('change',e=>{state.hotel=e.target.value;state.ownerHotel=e.target.value;fillVillas();renderOwnerTabs();renderOwner();if(state.identified)tapNFC(false)});
+$('#hotelSel').addEventListener('change',e=>{state.hotel=e.target.value;fillVillas();renderTrending();if(state.identified)tapNFC(false)});
 $('#villaSel').addEventListener('change',()=>syncIdentity(true));
 $('#personSel').addEventListener('change',()=>syncIdentity(true));
 $('#guestName').addEventListener('input',()=>syncIdentity(false));
@@ -533,13 +615,13 @@ $('#guestName').addEventListener('input',()=>syncIdentity(false));
 const msgs=$('#msgs');
 function addMsg(html,me=false){const d=document.createElement('div');d.className='msg '+(me?'me':'aura-m');d.innerHTML=html;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d}
 function auraSay(html){addMsg(html)}
-auraSay('Hola, soy <b>Aura</b>, su servicio a villa en TROBBU. Acerque su teléfono al <b>NFC</b> de su villa o pídame algo: un vino tinto, cenar en la villa o lo más pedido en este destino.');
+auraSay('Hola, soy <b>Aura</b>. Puedo traerle lo que se le antoje y controlar su villa: diga <b>«modo noche»</b>, <b>«clima a 21 grados»</b> o <b>«cierra las cortinas»</b>.');
 function consumptionSummary(){
   const total=orders.reduce((a,o)=>a+o.total,0);
   if(!orders.length)return 'Todavía no lleva consumo registrado en este demo. Firme un pedido y aquí le digo qué pidió, cuánto y quién lo pidió.';
   const counts={};orders.forEach(o=>o.items.forEach(i=>counts[i.n]=(counts[i.n]||0)+i.qty));
   const top=Object.entries(counts).sort((a,b)=>b[1]-a[1])[0];
-  return 'Lleva <b>'+mxn(total)+'</b> en <b>'+orders.length+' pedido(s)</b> firmado(s). Lo que más ha pedido: <b>'+top[0]+'</b> ('+top[1]+'). El detalle por persona está en «Mi consumo».';
+  return 'Lleva <b>'+mxn(total)+'</b> en <b>'+orders.length+' pedido(s)</b> firmado(s). Lo que más ha pedido: <b>'+top[0]+'</b> ('+top[1]+'). Puede verlo en su cuenta.';
 }
 function addByKeyword(q){
   const map=[[/tinto|vino rojo/,'tinto-madero'],[/blanco/,'blanco-madero'],[/espumoso|champagne|prosecco/,'espumoso'],[/mezcal/,'mezcal'],[/ceviche|marisco/,'ceviche'],[/pizza|foggata/,'pizza'],[/chef|cena|cena privada/,'chef'],[/desayuno/,'desayuno'],[/sin alcohol|mocktail|agua fresca/,'sin-alcohol'],[/cata/,'cata'],[/masaje|spa/,'masaje']];
@@ -547,11 +629,119 @@ function addByKeyword(q){
   for(const[re,id]of map){if(re.test(q)){const it=ITEMS.find(i=>i.id===id);for(let k=0;k<qty;k++)addToCart(id,false);return{...it,qty}}}
   return null;
 }
+
+/* ---------- Aura smart room ---------- */
+let room={lights:true,brightness:80,temp:23,curtains:true,tv:false,music:false,dnd:false,mode:'relax',wake:''};
+try{room={...room,...JSON.parse(localStorage.getItem('trobbu_aura_room_v1')||'{}')}}catch(e){}
+function saveRoom(){try{localStorage.setItem('trobbu_aura_room_v1',JSON.stringify(room))}catch(e){}}
+function setSwitch(id,on){const el=$(id);if(!el)return;el.classList.toggle('on',!!on);el.setAttribute('aria-pressed',on?'true':'false')}
+function renderRoom(){
+  const scene=$('#roomScene');if(!scene)return;
+  scene.classList.toggle('lights-off',!room.lights);
+  scene.classList.toggle('curtains-open',!!room.curtains);
+  scene.classList.toggle('tv-on',!!(room.tv||room.music));
+  scene.style.setProperty('--roomGlow',room.lights?String(.35+room.brightness/130):'.12');
+  $('#roomTemp').textContent=room.temp+'°';$('#roomTempBig').textContent=room.temp+'°';
+  $('#lightsText').textContent=room.lights?('Encendidas · intensidad '+room.brightness+'%'):'Apagadas';
+  $('#curtainsText').textContent=room.curtains?'Abiertas · vista de su villa':'Cerradas · privacidad total';
+  $('#tvText').textContent=room.music?'Música tranquila sonando':room.tv?'Televisión encendida':'Apagada';
+  $('#dndText').textContent=room.dnd?'Activado · nadie tocará su puerta':'Desactivado · el equipo puede atenderle';
+  $('#roomBadge').textContent=room.dnd?'No molestar · Aura cuida su villa':'Aura en su villa';
+  setSwitch('#lightsSwitch',room.lights);setSwitch('#curtainsSwitch',room.curtains);
+  setSwitch('#tvSwitch',room.tv||room.music);setSwitch('#dndSwitch',room.dnd);
+  $$('.room-modes button').forEach(b=>b.classList.toggle('on',b.dataset.mode===room.mode));
+  saveRoom();
+}
+function roomConfirm(text){
+  $('#roomStatus').textContent=text;
+  toast(text);
+  speakText(text.replace(/<[^>]+>/g,''));
+  return '<b>'+text+'</b>';
+}
+function toggleRoom(key){
+  if(key==='lights'){room.lights=!room.lights;if(room.lights&&room.brightness<20)room.brightness=80}
+  if(key==='curtains')room.curtains=!room.curtains;
+  if(key==='tv'){const on=!(room.tv||room.music);room.tv=on;room.music=false}
+  if(key==='dnd')room.dnd=!room.dnd;
+  room.mode='manual';renderRoom();
+  const labels={lights:room.lights?'Luces encendidas.':'Luces apagadas.',curtains:room.curtains?'Cortinas abiertas.':'Cortinas cerradas.',tv:room.tv?'Televisión encendida.':'Televisión apagada.',dnd:room.dnd?'No molestar activado.':'No molestar desactivado.'};
+  roomConfirm(labels[key]);
+}
+function changeTemp(d){room.temp=Math.max(16,Math.min(30,room.temp+d));room.mode='manual';renderRoom();roomConfirm('Clima a '+room.temp+' grados.')}
+function setRoomMode(mode){
+  const modes={
+    manana:{lights:true,brightness:100,temp:23,curtains:true,tv:false,music:false,dnd:false,label:'Modo mañana: cortinas abiertas, luz natural y clima a 23 grados.'},
+    relax:{lights:true,brightness:65,temp:23,curtains:true,tv:false,music:true,dnd:false,label:'Modo relax: luz cálida, música tranquila y clima a 23 grados.'},
+    cine:{lights:true,brightness:15,temp:22,curtains:false,tv:true,music:false,dnd:true,label:'Modo cine: cortinas cerradas, luz baja y televisión encendida.'},
+    noche:{lights:false,brightness:10,temp:21,curtains:false,tv:false,music:false,dnd:true,label:'Modo noche: luces apagadas, cortinas cerradas, clima a 21 grados y no molestar.'}
+  };
+  const m=modes[mode];if(!m)return;
+  room={...room,...m,mode};renderRoom();roomConfirm(m.label);
+}
+function normalizeQ(q){return q.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+function roomCommand(raw){
+  const q=normalizeQ(raw);
+  const mode=q.match(/modo (noche|cine|relax|manana)/);
+  if(mode){setRoomMode(mode[1]);return 'Listo. Ya dejé su villa en <b>modo '+mode[1]+'</b>. Puede ver el cambio en «Cuarto».'}
+  if(/buenas noches|a dormir|voy a dormir/.test(q)){setRoomMode('noche');return 'Buenas noches. Dejé su villa en <b>modo noche</b>: luces apagadas, cortinas cerradas y no molestar.'}
+  if(/buenos dias|despierta la villa|modo manana/.test(q)){setRoomMode('manana');return 'Buenos días. Abrí las cortinas y dejé la villa lista.'}
+  const temp=q.match(/(?:clima|aire|temperatura)[^0-9]{0,24}([12][0-9]|30)\s*(?:grados|°)?/)||q.match(/\ba\s+([12][0-9]|30)\s+grados/);
+  if(temp){room.temp=+temp[1];room.mode='manual';renderRoom();roomConfirm('Clima a '+room.temp+' grados.');return 'Listo, clima a <b>'+room.temp+' grados</b>.'}
+  if(/tengo calor|mas frio|baja (el )?(clima|aire|temperatura)/.test(q)){room.temp=Math.max(16,room.temp-2);room.mode='manual';renderRoom();roomConfirm('Clima a '+room.temp+' grados.');return 'Bajé el clima a <b>'+room.temp+' grados</b>.'}
+  if(/tengo frio|mas calor|sube (el )?(clima|aire|temperatura)/.test(q)){room.temp=Math.min(30,room.temp+2);room.mode='manual';renderRoom();roomConfirm('Clima a '+room.temp+' grados.');return 'Subí el clima a <b>'+room.temp+' grados</b>.'}
+  if(/cortina/.test(q)){
+    room.curtains=/abre|abrir|sube/.test(q);room.mode='manual';renderRoom();
+    roomConfirm(room.curtains?'Cortinas abiertas.':'Cortinas cerradas.');
+    return room.curtains?'Cortinas <b>abiertas</b>.':'Cortinas <b>cerradas</b>. Privacidad total.';
+  }
+  if(/luz|luces|iluminacion/.test(q)){
+    const pct=q.match(/([0-9]{1,3})\s*(%|por ciento)/);
+    if(pct){room.brightness=Math.max(0,Math.min(100,+pct[1]));room.lights=room.brightness>0}
+    else if(/apaga|apagar|quita/.test(q))room.lights=false;
+    else if(/baja|atenua|tenue/.test(q)){room.lights=true;room.brightness=Math.max(10,room.brightness-30)}
+    else if(/sube|mas luz/.test(q)){room.lights=true;room.brightness=Math.min(100,room.brightness+30)}
+    else{room.lights=true;if(room.brightness<20)room.brightness=80}
+    room.mode='manual';renderRoom();
+    roomConfirm(room.lights?'Luces al '+room.brightness+' por ciento.':'Luces apagadas.');
+    return room.lights?'Luces encendidas al <b>'+room.brightness+'%</b>.':'Luces <b>apagadas</b>.';
+  }
+  if(/musica/.test(q)){
+    room.music=!/apaga|quita|para|deten/.test(q);if(room.music)room.tv=false;room.mode='manual';renderRoom();
+    roomConfirm(room.music?'Música tranquila sonando en su villa.':'Música apagada.');
+    return room.music?'Puse <b>música tranquila</b> en su villa.':'Música apagada.';
+  }
+  if(/\btv\b|television|tele\b|pelicula/.test(q)){
+    room.tv=!/apaga|quita/.test(q);if(room.tv)room.music=false;room.mode='manual';renderRoom();
+    roomConfirm(room.tv?'Televisión encendida.':'Televisión apagada.');
+    return room.tv?'Televisión <b>encendida</b>.':'Televisión apagada.';
+  }
+  if(/no molestar|privacidad|que nadie (entre|toque)/.test(q)){
+    room.dnd=!/quita|desactiva|apaga/.test(q);room.mode='manual';renderRoom();
+    roomConfirm(room.dnd?'No molestar activado. Nadie tocará su puerta.':'No molestar desactivado.');
+    return room.dnd?'<b>No molestar activado.</b> Nadie tocará su puerta.':'No molestar desactivado.';
+  }
+  const wake=q.match(/despiertame a las?\s+([0-9]{1,2})(?::([0-9]{2}))?/);
+  if(wake){room.wake=wake[1]+':'+(wake[2]||'00');renderRoom();roomConfirm('Despertador a las '+room.wake+'.');return 'Le despierto a las <b>'+room.wake+'</b> con luz suave y cortinas abiertas.'}
+  if(/toalla|limpieza|almohada|amenidades/.test(q)){
+    const what=/toalla/.test(q)?'toallas nuevas':/almohada/.test(q)?'una almohada extra':'limpieza de su villa';
+    roomConfirm('Pedido enviado: '+what+'.');
+    return 'Ya pedí <b>'+what+'</b> para '+villa()+'. El equipo lo trae sin que usted llame a recepción.';
+  }
+  if(/como esta (el|mi) (cuarto|villa)|estado del cuarto/.test(q)){
+    return 'Su villa está así: luces <b>'+(room.lights?room.brightness+'%':'apagadas')+'</b>, clima <b>'+room.temp+'°</b>, cortinas <b>'+(room.curtains?'abiertas':'cerradas')+'</b>, '+(room.music?'música sonando':room.tv?'televisión encendida':'televisión apagada')+(room.dnd?' y <b>no molestar</b> activado':'')+'.';
+  }
+  return null;
+}
+function speakText(t){
+  try{const u=new SpeechSynthesisUtterance(t);u.lang='es-MX';u.rate=.98;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}
+}
+
 function auraReply(raw){
+  const roomReply=roomCommand(raw);if(roomReply)return roomReply;
   const q=raw.toLowerCase(),h=hotel();
   if(/consum|cuánto llevo|cuanto llevo|mi cuenta|historial/.test(q))return consumptionSummary();
-  if(/más pedido|mas pedido|favorito|recomienda|qué piden|que piden/.test(q))
-    return 'En <b>'+h.name+'</b> lo más pedido es <b>'+h.top[0][0]+' '+h.top[0][1]+'</b> ('+h.top[0][2]+'% del consumo), seguido de '+h.top[1][0].toLowerCase()+' '+h.top[1][1]+'. En otro hotel es distinto; por eso cada propiedad tiene su propio registro.';
+  if(/tendencia|trending|\btop\b/.test(q))return 'En <b>'+h.name+'</b> lo primero que le recomiendo es: <b>'+h.top.map(t=>t[0]+' '+t[1]).join('</b>, <b>')+'</b>. Están arriba, en «Tendencia», para pedirlos con un toque.';
+  if(/más pedido|mas pedido|recomienda/.test(q))return 'Le recomiendo empezar con un <b>vino tinto Casa Madero 3V</b> o cenar en la villa con chef privado. Dígame qué se le antoja y se lo agrego.';
   if(/nfc|wallet|qr|tarjeta|pulsera/.test(q))
     return 'El acceso principal es <b>NFC</b>: acerque su teléfono, tarjeta o pulsera al punto de su villa. Si su teléfono no tiene NFC, su pase de <b>Wallet</b> o el <b>QR</b> de la villa lo traen conmigo igual de identificado.';
   if(/agotad|gran reserva|localiza|no hay/.test(q))
@@ -574,7 +764,7 @@ function think(q){
 function askAura(q){go('aura');addMsg(q,true);think(q)}
 function submitAsk(e){e.preventDefault();const v=$('#askInput').value.trim();if(!v)return;$('#askInput').value='';addMsg(v,true);think(v)}
 function speakAura(){
-  const t='Hola, soy Aura, su servicio a villa en Trobbu. Acerque su teléfono al NFC de su villa y pídame lo que se le antoje. Yo lo registro y se lo mando.';
+  const t='Hola, soy Aura. Puedo traerle lo que se le antoje y controlar su villa. Diga modo noche, pon el clima a 21 grados, o cierra las cortinas.';
   try{const u=new SpeechSynthesisUtterance(t);u.lang='es-MX';u.rate=.96;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}
   toast('Aura le saluda. Si el dispositivo no permite voz, lea su mensaje en el chat.');
 }
@@ -586,6 +776,40 @@ function listenAura(){
   r.onresult=e=>{const t=e.results[0][0].transcript;addMsg(t,true);think(t)};
   r.onerror=()=>toast('No pude escucharle. Inténtelo de nuevo o escríbale a Aura.');
   r.start();
+}
+
+
+/* ---------- trending first (client view: recommendations only, no statistics) ---------- */
+const TREND_ITEMS={
+  tulum:['tinto-madero','mezcal','ceviche','chef'],
+  sanmiguel:['tinto-xanic','chef',null,'cata'],
+  merida:['blanco-madero',null,null,'sin-alcohol'],
+  mahahual:['espumoso',null,'mezcal','sin-alcohol'],
+  cabos:[null,'gran-reserva','chef','cata']
+};
+const TREND_GRADIENTS=['linear-gradient(150deg,#5e2432,#2a0f16)','linear-gradient(150deg,#17402e,#0b241a)','linear-gradient(150deg,#b96a44,#5e2f1a)','linear-gradient(150deg,#c69a4b,#6e4f16)'];
+function renderTrending(){
+  const row=$('#trendRow');if(!row)return;
+  const h=hotel();
+  $('#trendHotel').textContent=h.name;
+  $('#trendSub').textContent='Aura le muestra primero los favoritos de '+h.name+'. Toque uno y se lo agrega a su pedido, sin buscar en toda la carta.';
+  row.innerHTML=h.top.map((t,i)=>{
+    const item=ITEMS.find(x=>x.id===(TREND_ITEMS[h.id]||[])[i]);
+    const name=item?item.n:(t[0]+' '+t[1]);
+    const desc=item?item.d:'Favorito de los huéspedes en '+h.name+'. Pídaselo a Aura y se lo trae a su villa.';
+    const grad=item?item.g:TREND_GRADIENTS[i%TREND_GRADIENTS.length];
+    const action=item&&item.ok
+      ?`<span class="price">${mxn(item.p)}</span><button class="mini" onclick="addToCart('${item.id}')">Agregar</button>`
+      :item
+        ?`<span class="price">${mxn(item.p)}</span><button class="mini" onclick="askAura('Localiza la Gran Reserva')">Localizar</button>`
+        :`<span class="price">A su villa</span><button class="mini" onclick="askAura('Quiero ${name.replace(/'/g,'')}')">Pedir a Aura</button>`;
+    return `<article class="trend-card glass" style="animation-delay:${i*90}ms">
+      <div class="trend-art" style="background:${grad}"><span class="trend-rank">${i+1}</span><span class="trend-badge">Tendencia</span></div>
+      <div class="brandline">${h.name} · ${t[1]}</div>
+      <h3>${name}</h3><p>${desc}</p>
+      <div class="trend-meta">${action}</div>
+    </article>`;
+  }).join('');
 }
 
 /* ---------- catalog + cart ---------- */
@@ -686,7 +910,7 @@ function confirmOrder(){
     closes.unshift({t:t.total,sale:t.sale,tip:t.tip,when:order.when,hotel:order.hotel,villa:order.villa,person:order.person});
     localStorage.setItem('trobbu_aura_closes',JSON.stringify(closes.slice(0,20)));
   }catch(e){}
-  cart.clear();renderCart();renderConsumption();closeSign();go('cuenta');
+  cart.clear();renderCart();closeSign();go('cuenta');
   $('#orderStatusText').textContent='Pedido '+order.id+' firmado para '+order.person.toLowerCase()+' en '+order.villa+'. Aura ya lo mandó a cocina y cava.';
   $('#orderInsight').innerHTML='<b>Registrado por Aura:</b> '+order.items.map(i=>i.qty+' × '+i.n+' ('+i.brand+')').join(', ')+' · '+mxn(order.total)+' · '+order.hotel+' · '+order.when+'.';
   setTimeline(1);
@@ -733,40 +957,16 @@ function renderConsumption(){
 function resetDemo(){
   orders=[];cart.clear();
   try{localStorage.removeItem('trobbu_clientes_pedidos_v1')}catch(e){}
-  renderCart();renderConsumption();setTimeline(0);
+  renderCart();setTimeline(0);
   $('#orderStatusText').textContent='Cuando firme, aquí verá el avance en vivo hasta que llegue a su villa.';
   toast('Demo reiniciado. El registro de consumo quedó en cero.');
-}
-
-/* ---------- owner view ---------- */
-function renderOwnerTabs(){
-  $('#hotelTabs').innerHTML=HOTELS.map(h=>`<button class="${state.ownerHotel===h.id?'on':''}" onclick="setOwnerHotel('${h.id}')">${h.name}</button>`).join('');
-}
-function setOwnerHotel(id){state.ownerHotel=id;renderOwnerTabs();renderOwner()}
-function renderOwner(){
-  const h=HOTELS.find(x=>x.id===state.ownerHotel);
-  const local=orders.filter(o=>o.hotelId===h.id);
-  $('#ownerDetail').innerHTML=`
-    <div class="eyebrow">${h.sub}</div>
-    <h3 class="serif" style="font-size:34px;margin:8px 0 4px">${h.name}: lo que más se pide</h3>
-    <p style="color:var(--muted);line-height:1.7;margin:0">${h.orders.toLocaleString('es-MX')} pedidos al mes · ticket promedio ${mxn(h.ticket)} · hora fuerte ${h.peak} · tendencia ${h.trend}${local.length?' · '+local.length+' pedido(s) firmado(s) en este demo':''}</p>
-    <div class="bars">${h.top.map(([n,b,p])=>`
-      <div class="bar-row"><span><b>${n}</b><br><small style="color:var(--muted)">${b}</small></span>
-      <div class="track"><div class="fill" style="width:${p*2.2}%"></div></div><b>${p}%</b></div>`).join('')}
-    </div>`;
-  $('#compareBody').innerHTML=HOTELS.map(x=>`
-    <tr data-hotel="${x.id}" class="${x.id===state.ownerHotel?'on':''}" onclick="setOwnerHotel('${x.id}')">
-      <td><b>${x.name}</b><br><small style="color:var(--muted)">${x.sub}</small></td>
-      <td>${x.top[0][0]}</td><td>${x.top[0][1]}</td>
-      <td>${x.orders.toLocaleString('es-MX')}</td><td>${mxn(x.ticket)}</td><td><b>${x.trend}</b></td></tr>`).join('');
-  $('#ownerInsight').innerHTML='<b>Aura recomienda en '+h.name+':</b> '+h.insight;
 }
 
 /* ---------- nav + reveal ---------- */
 const navLinks=$$('#bottomNav a');
 addEventListener('scroll',()=>{
   let current='inicio';
-  ['inicio','acceso','aura','carta','cuenta','consumo','encargado'].forEach(id=>{
+  ['inicio','acceso','aura','cuarto','carta','cuenta'].forEach(id=>{
     const el=document.getElementById(id);
     if(el&&el.getBoundingClientRect().top<innerHeight*.45)current=id;
   });
@@ -779,7 +979,7 @@ addEventListener('scroll',()=>{
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.08});
 $$('.reveal').forEach(el=>io.observe(el));
 
-fillHotels();renderFilters();renderCatalog();renderCart();renderConsumption();syncIdentity(false);
+fillHotels();renderTrending();renderFilters();renderCatalog();renderCart();renderRoom();syncIdentity(false);
 </script>
 </body>
 </html>
