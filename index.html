@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>TROBBU · Aura Clientes NFC — Servicio a villa</title>
-<meta name="description" content="Aura para clientes TROBBU: acerque su teléfono al NFC de su villa, pida hablando o manualmente y todo queda registrado por persona, villa y hotel.">
+<title>TROBBU Intelligent Experience · Clientes NFC — Servicio a villa</title>
+<meta name="description" content="TROBBU Intelligent Experience para clientes: acerque su teléfono al NFC de su villa, pida hablando o manualmente y todo queda registrado por persona, villa y hotel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -78,7 +78,7 @@ section{margin-top:64px;scroll-margin-top:110px}
 .qr i{background:#17231d;border-radius:2px}.qr i.off{background:transparent}
 .pass h3{font-size:28px;margin:4px 0}.pass p{color:var(--muted);line-height:1.6;margin:0}
 .note{font-size:12.5px;line-height:1.65;color:var(--muted);margin-top:16px}
-/* Aura */
+/* la IA */
 .aura{display:grid;grid-template-columns:.9fr 1.1fr;gap:16px;align-items:stretch}
 .aura-card{padding:clamp(26px,4vw,40px);text-align:center;position:relative;overflow:hidden}
 .orb-wrap{position:relative;width:190px;height:190px;margin:8px auto 20px}
@@ -186,7 +186,7 @@ canvas#sign{width:100%;height:190px;border-radius:18px;background:rgba(255,252,2
  .reveal{opacity:1;transform:none}
 }
 
-/* Aura smart room */
+/* la IA smart room */
 .room{display:grid;grid-template-columns:1.05fr .95fr;gap:16px;align-items:stretch}
 .room-scene{position:relative;min-height:430px;border-radius:30px;overflow:hidden;color:#f8f1de;background:linear-gradient(180deg,#f3dfae 0%,#d9b978 34%,#6d5636 68%,#2b2118 100%);box-shadow:var(--shadow);transition:filter 1s ease}
 .room-scene:before{content:"";position:absolute;inset:0;background:radial-gradient(520px 300px at 78% 18%,rgba(255,244,205,.95),transparent 62%),linear-gradient(180deg,transparent 58%,rgba(20,14,8,.55));opacity:var(--roomGlow,1);transition:opacity 1s ease}
@@ -342,11 +342,36 @@ nav.bottom .nav-indicator{top:10px;height:calc(100% - 20px);border-radius:999px}
  .catalog-search input{font-size:15px}
  .catalog-search button{width:46px;height:46px}
 }
+
+/* TROBBU Intelligent Experience: IA que aprende + Wallet banco asociado */
+nav.bottom{overflow-x:auto;justify-content:flex-start}
+.learn-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:16px;align-items:stretch}
+.style-chips{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0}
+.style-chips button{border:1px solid var(--line);background:rgba(255,252,245,.72);color:var(--ink);font:inherit;font-weight:850;font-size:13.5px;padding:13px 17px;border-radius:999px;cursor:pointer;transition:.35s cubic-bezier(.22,1,.36,1);-webkit-tap-highlight-color:transparent}
+.style-chips button:hover{transform:translateY(-2px)}
+.style-chips button.on{background:var(--jungle);color:#f7ecd2;border-color:var(--jungle);box-shadow:0 14px 30px rgba(11,36,26,.28)}
+.learned{display:grid;gap:10px;margin-top:16px}
+.learned div{display:flex;justify-content:space-between;gap:16px;padding:14px 16px;border-radius:18px;background:rgba(255,252,245,.62);border:1px solid var(--line)}
+.learned span{color:var(--muted);font-size:13px;font-weight:750}
+.learned b{text-align:right}
+.bank-card{position:relative;overflow:hidden;padding:clamp(24px,4vw,38px);border-radius:30px;color:#f8f1de;background:linear-gradient(145deg,#1c4633,#0b241a 60%,#071a12);border:1px solid rgba(231,201,135,.5);box-shadow:0 30px 70px rgba(11,36,26,.36)}
+.bank-card:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.2) 48%,transparent 62%);transform:translateX(-120%);animation:trendShine 4.6s ease-in-out infinite;pointer-events:none}
+.bank-card>*{position:relative;z-index:2}
+.bank-balance{font-family:Fraunces,serif;font-size:clamp(42px,7vw,64px);line-height:1;margin:22px 0 6px}
+.bank-meta{color:rgba(248,241,222,.82);line-height:1.7;font-size:14px}
+.bank-moves{display:grid;gap:10px;margin-top:16px}
+.bank-move{display:flex;justify-content:space-between;gap:14px;padding:14px 16px;border-radius:18px;background:rgba(255,252,245,.62);border:1px solid var(--line)}
+.bank-move small{display:block;color:var(--muted);margin-top:3px;line-height:1.45}
+.bank-move b{white-space:nowrap}
+.split-flow{display:grid;gap:10px;margin-top:16px}
+.split-flow div{padding:15px 17px;border-radius:18px;background:rgba(255,252,245,.62);border:1px solid var(--line);line-height:1.55}
+@media(max-width:960px){.learn-grid{grid-template-columns:1fr}}
+@media(max-width:620px){nav.bottom a{flex:0 0 auto;padding:17px 15px;font-size:12.5px}.learned div{flex-direction:column;gap:4px}.learned b{text-align:left}}
 </style>
 </head>
 <body>
 <header class="wrap"><div class="head glass">
-  <a class="brand" href="#inicio"><span class="mark">T</span><span><b>TROBBU</b><small>Boutique Collection · Aura Clientes</small></span></a>
+  <a class="brand" href="#inicio"><span class="mark">T</span><span><b>TROBBU</b><small>Boutique Collection · Intelligent Experience</small></span></a>
   <button class="pill" onclick="tapNFC(true)">Acercar NFC</button>
 </div></header>
 
@@ -354,27 +379,27 @@ nav.bottom .nav-indicator{top:10px;height:calc(100% - 20px);border-radius:999px}
 <!-- HERO -->
 <div class="hero" id="inicio"><div class="hero-grid">
   <div>
-    <div class="eyebrow">Servicio a villa · NFC · Aura</div>
-    <h1>Acerque su teléfono.<br><em>Aura ya sabe dónde está.</em></h1>
-    <p>Sin pedir manual, sin llamar a recepción y sin otra aplicación. El NFC de su villa o mesa lo identifica, Aura le habla, usted pide por voz o manualmente, firma en pantalla y cada consumo queda registrado por persona, villa y hotel.</p>
+    <div class="eyebrow">Servicio a villa · NFC · TROBBU Intelligent Experience</div>
+    <h1>Acerque su teléfono.<br><em>La IA ya sabe dónde está.</em></h1>
+    <p>Sin pedir manual, sin llamar a recepción y sin otra aplicación. El NFC de su villa o mesa lo identifica, la IA le habla <b>como usted habla</b> —aprende su lenguaje, sus gustos y cómo le gusta su villa—, usted pide por voz o manualmente, firma en pantalla y paga con su <b>Wallet TROBBU del banco asociado</b>. Cada consumo queda registrado por persona, villa y hotel.</p>
     <div class="cta">
       <button class="btn btn-gold" onclick="tapNFC(true)">Simular toque NFC</button>
       <a class="btn btn-ghost" href="#carta">Ver servicio a villa</a>
     </div>
     <div class="hero-stats">
       <div class="hstat"><b>NFC</b><span>tarjeta, pulsera o punto en villa</span></div>
-      <div class="hstat"><b>Aura habla</b><span>voz o elección manual</span></div>
-      <div class="hstat"><b>Registrado</b><span>qué, cuánto y quién lo pidió</span></div>
+      <div class="hstat"><b>IA que aprende</b><span>habla como usted habla</span></div>
+      <div class="hstat"><b>Wallet TROBBU</b><span>pago con banco asociado</span></div>
     </div>
   </div>
-  <div class="nfc-stage" id="nfcStage" aria-label="Tarjeta NFC TROBBU y teléfono con Aura">
+  <div class="nfc-stage" id="nfcStage" aria-label="Tarjeta NFC TROBBU y teléfono con TROBBU Intelligent Experience">
     <div class="tap-ring"></div>
     <div class="nfc-card">
       <div class="top"><div><span class="logo">TROBBU</span><small>Boutique Collection</small></div><div class="waves-nfc"><i></i><i></i><i></i></div></div>
       <div class="villa-name" id="cardVilla">Villa Ceiba</div>
       <div class="code" id="cardCode">TULUM · VILLA 3 · NFC</div>
     </div>
-    <div class="phone"><div class="phone-screen"><div class="mini-orb"></div><b>Aura</b><p id="phoneText">Acerque su teléfono al punto NFC de su villa.</p></div></div>
+    <div class="phone"><div class="phone-screen"><div class="mini-orb"></div><b>TROBBU IA</b><p id="phoneText">Acerque su teléfono al punto NFC de su villa.</p></div></div>
   </div>
 </div></div>
 
@@ -385,7 +410,7 @@ nav.bottom .nav-indicator{top:10px;height:calc(100% - 20px);border-radius:999px}
     <div>
       <div class="eyebrow">Apartado 01 · Tendencia en su destino</div>
       <h2>Lo que más se pide aquí, primero</h2>
-      <p id="trendSub">Aura le muestra primero los favoritos de este destino. Toque uno y se lo agrega a su pedido, sin buscar en toda la carta.</p>
+      <p id="trendSub">La IA le muestra primero los favoritos de este destino. Toque uno y se lo agrega a su pedido, sin buscar en toda la carta.</p>
     </div>
     <span class="trend-live"><span class="dot"></span><span id="trendHotel">Tulum</span></span>
   </div>
@@ -395,12 +420,12 @@ nav.bottom .nav-indicator{top:10px;height:calc(100% - 20px);border-radius:999px}
 <!-- FLOW -->
 <section class="reveal">
   <div class="sec-head"><div class="eyebrow">Apartado 02 · Así funciona</div><h2>Del toque a la entrega, todo digital</h2>
-  <p>Cada hotel, comunidad y villa tiene su propio punto NFC y su propio registro. Usted solo toca, habla y Aura se encarga.</p></div>
+  <p>Cada hotel, comunidad y villa tiene su propio punto NFC y su propio registro. Usted solo toca, habla y la IA se encarga.</p></div>
   <div class="grid4">
     <article class="card glass"><div class="num">01 · NFC</div><h3>Acerque</h3><p>Teléfono, tarjeta o pulsera al punto NFC de la villa, la mesa o el bar. QR y Wallet quedan como respaldo.</p></article>
-    <article class="card glass"><div class="num">02 · AURA</div><h3>Aura saluda</h3><p>Aura reconoce hotel, villa y persona. Le habla por su nombre y le recomienda según ese destino.</p></article>
-    <article class="card glass"><div class="num">03 · PEDIDO</div><h3>Hable o toque</h3><p>Pida hablando con Aura o elija manualmente en la carta. Cantidades claras antes de confirmar.</p></article>
-    <article class="card glass"><div class="num">04 · REGISTRO</div><h3>Firme y listo</h3><p>Firma táctil, cargo a la villa y registro en base de datos: producto, marca, cantidad, persona y hora.</p></article>
+    <article class="card glass"><div class="num">02 · IA QUE APRENDE</div><h3>Le habla como usted</h3><p>Reconoce hotel, villa y persona, y se acomoda a su lenguaje: formal, cercano, casual o directo. Recuerda sus gustos para la próxima visita.</p></article>
+    <article class="card glass"><div class="num">03 · PEDIDO</div><h3>Hable o toque</h3><p>Pida hablando con la IA o elija manualmente en la carta. Cantidades claras antes de confirmar.</p></article>
+    <article class="card glass"><div class="num">04 · WALLET</div><h3>Firme y pague</h3><p>Firma táctil y pago con la Wallet TROBBU del banco asociado a Elías. Venta y propina se reparten solas a su cuenta.</p></article>
   </div>
 </section>
 
@@ -428,12 +453,12 @@ nav.bottom .nav-indicator{top:10px;height:calc(100% - 20px);border-radius:999px}
       <div class="wallet-flow" id="walletFlow">
         <div class="eyebrow">Google Wallet real · Solo prueba</div>
         <h4>Su pase TROBBU, siempre en su teléfono</h4>
-        <p>Primero guarde su pase real de Google Wallet. Dice <b>solo prueba</b>, pero sí se guarda en su teléfono: trae su hotel, su villa y su persona, y su código abre Aura ya identificada. Al llegar, acerque el teléfono al punto NFC o presente el pase.</p><span class="wallet-real"><i></i>Pase real de Google Wallet · Solo prueba</span>
+        <p>Primero guarde su pase real de Google Wallet. Dice <b>solo prueba</b>, pero sí se guarda en su teléfono: trae su hotel, su villa y su persona, y su código abre la IA ya identificada. Al llegar, acerque el teléfono al punto NFC o presente el pase.</p><span class="wallet-real"><i></i>Pase real de Google Wallet · Solo prueba</span>
         <div class="flow-track" aria-hidden="true"><div class="flow-fill" id="flowFill"></div></div>
         <div class="flow-steps" id="flowSteps">
           <div class="flow-step"><i>1</i>Guardar pase real en Google Wallet</div>
           <div class="flow-step"><i>2</i>Acercar NFC o presentar pase</div>
-          <div class="flow-step"><i>3</i>Aura identifica villa y persona</div>
+          <div class="flow-step"><i>3</i>La IA identifica villa y persona</div>
           <div class="flow-step"><i>4</i>Pedir, firmar y listo</div>
         </div>
         <div class="wallet-pass" id="walletPass" aria-label="Pase TROBBU de Wallet">
@@ -447,23 +472,23 @@ nav.bottom .nav-indicator{top:10px;height:calc(100% - 20px);border-radius:999px}
           <button class="btn btn-dark" onclick="presentWallet()">Presentar pase · Tocar NFC</button>
           <button class="btn btn-soft" onclick="togglePass()">Ver QR de respaldo</button>
         </div>
-        <p class="note">Este pase sí es real y se guarda en Google Wallet; solo dice «prueba» porque todavía no es el pase oficial de TROBBU. Si cambia de hotel, villa o persona, vuelva a tocar el botón y se emite el pase de esa villa. Apple Wallet se conecta en la versión oficial.</p>
+        <p class="note">Este pase sí es real y se guarda en Google Wallet; solo dice «prueba» porque todavía no es el pase oficial de TROBBU. Ojo: este pase es para <b>identificarse y entrar</b>; para <b>pagar</b> está su Wallet TROBBU del banco asociado, en el Apartado 09. Si cambia de hotel, villa o persona, vuelva a tocar el botón y se emite el pase de esa villa. Apple Wallet se conecta en la versión oficial.</p>
       </div>
       <div class="pass" id="pass">
         <div class="qr" id="qr" aria-label="Código de respaldo de ejemplo"></div>
         <div><div class="eyebrow">Respaldo</div><h3>QR del pase TROBBU</h3>
-        <p>Si el teléfono no tiene NFC, el cliente presenta su pase de Wallet o escanea el QR de la villa. Llega al mismo Aura y al mismo registro.</p>
+        <p>Si el teléfono no tiene NFC, el cliente presenta su pase de Wallet o escanea el QR de la villa. Llega al mismo la IA y al mismo registro.</p>
         <p style="margin-top:10px"><b id="passCode">TROBBU · TULUM · VILLA 3</b></p>
         <div class="wallet-actions"><button class="btn btn-dark" onclick="presentQR()">Presentar QR</button></div></div>
       </div>
       <p class="note">La lectura NFC real usa Web NFC cuando el navegador y el teléfono lo permiten. En este demo, «Simular toque NFC» muestra la experiencia completa sin hardware.</p>
     </div>
     <div class="panel glass">
-      <div class="eyebrow">Lo que Aura reconoce</div>
+      <div class="eyebrow">Lo que la IA reconoce</div>
       <div class="identity">
         <span class="status"><span class="dot"></span><span id="idStatus">Esperando toque NFC</span></span>
         <h3 class="serif" style="font-size:34px;margin:18px 0 8px" id="idTitle">Acerque su teléfono</h3>
-        <p id="idText" style="margin:0;color:rgba(248,241,222,.86)">Aura identificará hotel, villa y persona para cargar el pedido a la cuenta correcta y registrar el consumo de quien lo pidió.</p>
+        <p id="idText" style="margin:0;color:rgba(248,241,222,.86)">La IA identificará hotel, villa y persona para cargar el pedido a la cuenta correcta y registrar el consumo de quien lo pidió.</p>
         <div style="display:grid;gap:10px;margin-top:20px">
           <div>Hotel / comunidad: <b id="idHotel">—</b></div>
           <div>Villa / mesa: <b id="idVilla">—</b></div>
@@ -471,34 +496,34 @@ nav.bottom .nav-indicator{top:10px;height:calc(100% - 20px);border-radius:999px}
           <div>Cuenta: <b id="idAccount">Sin identificar</b></div>
         </div>
       </div>
-      <p class="note">Cada punto NFC pertenece a su villa o mesa. Aura usa esa ubicación para atenderle en el lugar correcto y cargar todo a su cuenta.</p>
-      <div class="cta"><a class="btn btn-dark" href="#aura">Hablar con Aura</a><a class="btn btn-soft" href="#cuarto">Controlar mi cuarto</a></div>
+      <p class="note">Cada punto NFC pertenece a su villa o mesa. la IA usa esa ubicación para atenderle en el lugar correcto y cargar todo a su cuenta.</p>
+      <div class="cta"><a class="btn btn-dark" href="#aura">Hablar con la IA</a><a class="btn btn-soft" href="#cuarto">Controlar mi cuarto</a></div>
     </div>
   </div>
 </section>
 
-<!-- AURA -->
+<!-- IA -->
 <section id="aura" class="reveal">
-  <div class="sec-head"><div class="eyebrow">Apartado 04 · Aura · Servicio a villa</div><h2>Aura habla. Usted decide.</h2>
-  <p>Pida hablando, escribiendo o tocando la carta. Aura también controla su cuarto: luces, clima, cortinas, televisión, música y privacidad.</p></div>
+  <div class="sec-head"><div class="eyebrow">Apartado 04 · TROBBU Intelligent Experience</div><h2>La IA habla. Usted decide.</h2>
+  <p>Pida hablando, escribiendo o tocando la carta. la IA también controla su cuarto: luces, clima, cortinas, televisión, música y privacidad.</p></div>
   <div class="aura">
     <div class="aura-card glass" id="auraCard">
       <div class="orb-wrap"><div class="ring ring2"></div><div class="ring"></div><div class="orb"></div></div>
-      <h3 class="serif" style="font-size:36px;margin:0 0 6px">Aura</h3>
+      <h3 class="serif" style="font-size:32px;margin:0 0 6px">TROBBU IA</h3>
       <p style="color:var(--muted);line-height:1.7;margin:0 auto;max-width:360px" id="auraStatus">Despierta en su villa. Toque el NFC o pregúnteme qué se le antoja.</p>
       <div class="voice-waves" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
       <div class="cta" style="justify-content:center">
-        <button class="btn btn-dark" onclick="speakAura()">Escuchar a Aura</button>
+        <button class="btn btn-dark" onclick="speakAura()">Escuchar a la IA</button>
         <button class="btn btn-soft" onclick="listenAura()">Hablarle</button>
       </div>
       <div class="voice-box" id="voiceBox">
         <div class="eyebrow">Selector de voz</div>
-        <h4>Así le habla Aura</h4>
+        <h4>Así le habla la IA</h4>
         <p>Elija el tono que más le guste. Queda guardado en este teléfono para su próxima visita.</p>
-        <div class="voice-grid" role="group" aria-label="Tono de voz de Aura">
-          <button class="voice-card" data-voice-preset="calida" onclick="setVoicePreset('calida',true)"><span class="voice-bars"><i></i><i></i><i></i><i></i></span><b>Aura cálida</b><span>Natural y cercana, la de siempre.</span></button>
-          <button class="voice-card" data-voice-preset="serena" onclick="setVoicePreset('serena',true)"><span class="voice-bars"><i></i><i></i><i></i><i></i></span><b>Aura serena</b><span>Más pausada, ideal de noche.</span></button>
-          <button class="voice-card" data-voice-preset="grave" onclick="setVoicePreset('grave',true)"><span class="voice-bars"><i></i><i></i><i></i><i></i></span><b>Aura grave</b><span>Tono bajo y seguro.</span></button>
+        <div class="voice-grid" role="group" aria-label="Tono de voz de la IA">
+          <button class="voice-card" data-voice-preset="calida" onclick="setVoicePreset('calida',true)"><span class="voice-bars"><i></i><i></i><i></i><i></i></span><b>Voz cálida</b><span>Natural y cercana, la de siempre.</span></button>
+          <button class="voice-card" data-voice-preset="serena" onclick="setVoicePreset('serena',true)"><span class="voice-bars"><i></i><i></i><i></i><i></i></span><b>Voz serena</b><span>Más pausada, ideal de noche.</span></button>
+          <button class="voice-card" data-voice-preset="grave" onclick="setVoicePreset('grave',true)"><span class="voice-bars"><i></i><i></i><i></i><i></i></span><b>Voz grave</b><span>Tono bajo y seguro.</span></button>
         </div>
         <div class="voice-field">
           <label for="voiceSel">Voz del teléfono</label>
@@ -514,24 +539,24 @@ nav.bottom .nav-indicator{top:10px;height:calc(100% - 20px);border-radius:999px}
           <button class="btn btn-gold" onclick="previewVoice()">Probar esta voz</button>
           <button class="btn btn-soft" onclick="stopVoice()">Silenciar</button>
         </div>
-        <p class="note" id="voiceNote">Las voces disponibles dependen de su teléfono. Aura elige automáticamente una en español.</p>
+        <p class="note" id="voiceNote">Las voces disponibles dependen de su teléfono. la IA elige automáticamente una en español.</p>
       </div>
     </div>
     <div class="chat glass">
       <div class="msgs" id="msgs"></div>
       <div class="chips">
         <button onclick="askAura('Quiero un vino tinto para la villa')">Un vino tinto</button>
-        <button onclick="askAura('Aura, modo noche')">Modo noche</button>
-        <button onclick="askAura('Aura, pon el clima a 21 grados')">Clima 21°</button>
-        <button onclick="askAura('Aura, cierra las cortinas')">Cerrar cortinas</button>
+        <button onclick="askAura('modo noche')">Modo noche</button>
+        <button onclick="askAura('pon el clima a 21 grados')">Clima 21°</button>
+        <button onclick="askAura('cierra las cortinas')">Cerrar cortinas</button>
         <button onclick="askAura('Quiero cenar en la villa')">Cenar en la villa</button>
         <button onclick="askAura('Algo sin alcohol, por favor')">Sin alcohol</button>
-        <button onclick="askAura('Aura, apaga las luces')">Apagar luces</button>
+        <button onclick="askAura('apaga las luces')">Apagar luces</button>
         <button onclick="openVoiceSelector()">Cambiar tu voz</button>
       </div>
       <form class="ask" onsubmit="submitAsk(event)">
-        <input id="askInput" placeholder="Pídale a Aura… ej. modo noche o dos tintos" autocomplete="off">
-        <button type="button" class="mic" onclick="listenAura()" aria-label="Hablar con Aura">Voz</button>
+        <input id="askInput" placeholder="Pídale a la IA… ej. modo noche o dos tintos" autocomplete="off">
+        <button type="button" class="mic" onclick="listenAura()" aria-label="Hablar con la IA">Voz</button>
         <button type="submit">Enviar</button>
       </form>
     </div>
@@ -539,14 +564,61 @@ nav.bottom .nav-indicator{top:10px;height:calc(100% - 20px);border-radius:999px}
 </section>
 
 
+
+<!-- IA APRENDE -->
+<section id="aprende" class="reveal">
+  <div class="sec-head"><div class="eyebrow">Apartado 05 · La IA aprende de usted</div><h2>Se acomoda a cómo habla usted</h2>
+  <p>Como una persona que ya lo conoce: si usted habla formal, le responde formal; si habla casual, se relaja con usted; si es directo, va al grano. Aprende su lenguaje, cómo decirle y sus gustos, y lo recuerda en su próxima visita. Usted manda: puede pausarlo o borrarlo cuando quiera.</p></div>
+  <div class="learn-grid">
+    <div class="panel glass">
+      <div class="eyebrow">Pruébelo hablando como usted habla</div>
+      <h3 class="serif" style="font-size:30px;margin:10px 0 0">Dígale algo, a su manera</h3>
+      <div class="chips" style="margin-top:16px">
+        <button onclick="askAura('Bro, tráeme dos tintos porfa')">Bro, tráeme dos tintos porfa</button>
+        <button onclick="askAura('Buenas tardes, ¿podría traerme un vino tinto, por favor?')">Buenas tardes, ¿podría traerme un vino tinto?</button>
+        <button onclick="askAura('Dos tintos. Gracias.')">Dos tintos. Gracias.</button>
+        <button onclick="askAura('Llámame como quieras, pero que la villa esté fresquita')">Que la villa esté fresquita</button>
+      </div>
+      <div class="eyebrow" style="margin-top:22px">O elija usted el trato</div>
+      <div class="style-chips" id="styleChips" role="group" aria-label="Forma de hablar de la IA">
+        <button data-style="auto" onclick="setIaStyle('auto')">Aprende sola de mí</button>
+        <button data-style="formal" onclick="setIaStyle('formal')">Formal · de usted</button>
+        <button data-style="cercano" onclick="setIaStyle('cercano')">Cercano y cálido</button>
+        <button data-style="casual" onclick="setIaStyle('casual')">Casual, como amigos</button>
+        <button data-style="directo" onclick="setIaStyle('directo')">Directo y corto</button>
+      </div>
+      <div class="field"><label for="callName">¿Cómo quiere que le diga?</label>
+        <input id="callName" placeholder="Ej. su nombre o apodo" autocomplete="off" oninput="saveCallName(this.value)"></div>
+      <div class="cta">
+        <button class="btn btn-dark" id="learnToggle" onclick="toggleLearn()">Pausar aprendizaje</button>
+        <button class="btn btn-soft" onclick="clearIaProfile()">Borrar lo aprendido</button>
+      </div>
+      <p class="note">Solo aprende preferencias para atenderle mejor: su forma de hablar, cómo decirle, la voz que eligió, su temperatura y sus gustos. Las estadísticas de consumo no se muestran aquí; van solo a administración.</p>
+    </div>
+    <div class="panel glass">
+      <div class="eyebrow">Lo que ya aprendió de usted</div>
+      <h3 class="serif" style="font-size:30px;margin:10px 0 0">Su perfil, en sus palabras</h3>
+      <div class="learned">
+        <div><span>Forma de hablarle</span><b id="learnStyle">Cercano y cálido</b></div>
+        <div><span>Cómo le dice</span><b id="learnName">Por su nombre de huésped</b></div>
+        <div><span>Sus gustos</span><b id="learnLikes">Todavía conociéndole</b></div>
+        <div><span>Su villa como le gusta</span><b id="learnRoom">Clima 23°</b></div>
+        <div><span>Voz que eligió</span><b id="learnVoice">Voz cálida</b></div>
+        <div><span>Aprendizaje</span><b id="learnState">Activo</b></div>
+      </div>
+      <p class="note" id="learnNote">Cada vez que le hable, la IA afina su trato. En producción este perfil vive en su cuenta de socio y viaja con usted a cualquier destino TROBBU.</p>
+    </div>
+  </div>
+</section>
+
 <!-- SMART ROOM -->
 <section id="cuarto" class="reveal">
-  <div class="sec-head"><div class="eyebrow">Apartado 05 · Aura · Cuarto inteligente</div><h2>Háblele. Su villa obedece.</h2>
-  <p>Sin levantarse y sin buscar interruptores. Diga «Aura, modo noche», «pon el clima a 21 grados» o «cierra las cortinas». También puede tocar cada control.</p></div>
+  <div class="sec-head"><div class="eyebrow">Apartado 06 · Cuarto inteligente</div><h2>Háblele. Su villa obedece.</h2>
+  <p>Sin levantarse y sin buscar interruptores. Diga «modo noche», «pon el clima a 21 grados» o «cierra las cortinas». También puede tocar cada control.</p></div>
   <div class="room">
     <div class="room-scene curtains-open" id="roomScene" aria-label="Vista animada de su villa">
       <div class="room-window"><div class="room-curtain left"></div><div class="room-curtain right"></div></div>
-      <div class="room-badge" id="roomBadge">Aura en su villa</div>
+      <div class="room-badge" id="roomBadge">La IA en su villa</div>
       <div class="room-temp"><b id="roomTempBig">23°</b><span>clima</span></div>
       <div class="room-tv" id="roomTv">TROBBU</div>
       <div class="room-lamp"></div><div class="room-bed"></div>
@@ -561,7 +633,7 @@ nav.bottom .nav-indicator{top:10px;height:calc(100% - 20px);border-radius:999px}
       <div class="room-controls" style="margin-top:12px">
         <div class="room-control glass"><div><h3>Luces</h3><p id="lightsText">Encendidas · intensidad cálida</p></div>
           <button class="switch on" id="lightsSwitch" aria-label="Luces" aria-pressed="true" onclick="toggleRoom('lights')"><i></i></button></div>
-        <div class="room-control glass"><div><h3>Clima</h3><p>Aura ajusta la temperatura de su villa.</p></div>
+        <div class="room-control glass"><div><h3>Clima</h3><p>La IA ajusta la temperatura de su villa.</p></div>
           <div class="temp-control"><button onclick="changeTemp(-1)" aria-label="Bajar temperatura">−</button><b id="roomTemp">23°</b><button onclick="changeTemp(1)" aria-label="Subir temperatura">+</button></div></div>
         <div class="room-control glass"><div><h3>Cortinas</h3><p id="curtainsText">Abiertas · vista de su villa</p></div>
           <button class="switch on" id="curtainsSwitch" aria-label="Cortinas" aria-pressed="true" onclick="toggleRoom('curtains')"><i></i></button></div>
@@ -573,14 +645,14 @@ nav.bottom .nav-indicator{top:10px;height:calc(100% - 20px);border-radius:999px}
       <div class="room-voice glass" style="margin-top:12px">
         <div class="eyebrow">Pruébelo por voz</div>
         <div class="chips">
-          <button onclick="askAura('Aura, modo noche')">Modo noche</button>
-          <button onclick="askAura('Aura, abre las cortinas')">Abre cortinas</button>
-          <button onclick="askAura('Aura, tengo calor, baja el clima')">Tengo calor</button>
-          <button onclick="askAura('Aura, pon música tranquila')">Música tranquila</button>
-          <button onclick="askAura('Aura, no molestar')">No molestar</button>
-          <button onclick="listenAura()">Hablarle a Aura</button>
+          <button onclick="askAura('modo noche')">Modo noche</button>
+          <button onclick="askAura('abre las cortinas')">Abre cortinas</button>
+          <button onclick="askAura('tengo calor, baja el clima')">Tengo calor</button>
+          <button onclick="askAura('pon música tranquila')">Música tranquila</button>
+          <button onclick="askAura('no molestar')">No molestar</button>
+          <button onclick="listenAura()">Hablarle a la IA</button>
         </div>
-        <p class="note" id="roomStatus">Aura confirma cada cambio en pantalla y por voz. En producción se conecta al control real de cada villa.</p>
+        <p class="note" id="roomStatus">La IA confirma cada cambio en pantalla y por voz. En producción se conecta al control real de cada villa.</p>
       </div>
     </div>
   </div>
@@ -588,7 +660,7 @@ nav.bottom .nav-indicator{top:10px;height:calc(100% - 20px);border-radius:999px}
 
 <!-- CATALOG -->
 <section id="carta" class="reveal">
-  <div class="sec-head"><div class="eyebrow">Apartado 06 · Carta digital · Room service</div><h2>Pida manualmente, sin esperar a nadie</h2>
+  <div class="sec-head"><div class="eyebrow">Apartado 07 · Carta digital · Room service</div><h2>Pida manualmente, sin esperar a nadie</h2>
   <p>Precios de ejemplo del demo. Cada producto lleva marca y cantidad para que el registro de consumo sea exacto por persona y por hotel.</p></div>
   <label class="catalog-search" for="catalogSearch">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2.4"/><path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
@@ -601,8 +673,8 @@ nav.bottom .nav-indicator{top:10px;height:calc(100% - 20px);border-radius:999px}
 
 <!-- CART -->
 <section id="cuenta" class="reveal">
-  <div class="sec-head"><div class="eyebrow">Apartado 07 · Su pedido y su cuenta</div><h2>Confirme, firme y Aura lo manda</h2>
-  <p>El cargo va a la villa identificada por NFC. Al cerrar, Aura separa venta y propina para contaduría, sin mostrar porcentajes internos al cliente.</p></div>
+  <div class="sec-head"><div class="eyebrow">Apartado 08 · Su pedido y su cuenta</div><h2>Confirme, firme y pague con su Wallet</h2>
+  <p>El cargo va a la villa identificada por NFC y se paga con su <b>Wallet TROBBU del banco asociado a Elías</b>. Al cerrar, venta y propina se reparten solas a cada cuenta, sin mostrar porcentajes internos al cliente.</p></div>
   <div class="grid2">
     <div class="panel glass">
       <h3 class="serif" style="font-size:30px;margin:0">Pedido actual</h3>
@@ -631,7 +703,45 @@ nav.bottom .nav-indicator{top:10px;height:calc(100% - 20px);border-radius:999px}
         <div class="step"><i>1</i>Recibido</div><div class="step"><i>2</i>Preparando</div>
         <div class="step"><i>3</i>En camino</div><div class="step"><i>4</i>En su villa</div>
       </div>
-      <div class="insight" id="orderInsight"><b>Aura registra todo:</b> hotel, villa, persona, producto, marca, cantidad, hora y firma. Todo queda en su cuenta de villa.</div>
+      <div class="insight" id="orderInsight"><b>La IA registra todo:</b> hotel, villa, persona, producto, marca, cantidad, hora y firma. Todo queda en su cuenta de villa.</div>
+    </div>
+  </div>
+</section>
+
+
+<!-- WALLET BANCO ASOCIADO -->
+<section id="wallet" class="reveal">
+  <div class="sec-head"><div class="eyebrow">Apartado 09 · Wallet TROBBU · Banco asociado</div><h2>Pague con el banco asociado a Elías</h2>
+  <p>Su Wallet TROBBU vive en el banco asociado a TROBBU: saldo y tarjeta vinculada en un solo lugar. Firma su pedido y el pago sale de aquí, sin sacar tarjeta ni esperar la cuenta. El pase de Google Wallet del Apartado 03 es para identificarse; esta Wallet es para pagar.</p></div>
+  <div class="grid2">
+    <div class="bank-card">
+      <div style="display:flex;justify-content:space-between;gap:14px;align-items:start">
+        <div><span style="letter-spacing:.3em;font-weight:900">TROBBU WALLET</span>
+        <small style="display:block;letter-spacing:.16em;text-transform:uppercase;color:rgba(248,241,222,.68);font-size:9px;margin-top:5px">Banco asociado a TROBBU · Elías</small></div>
+        <span class="wallet-state" id="bankState" style="margin-top:0">Banco vinculado</span>
+      </div>
+      <div class="bank-balance" id="bankBalance">$25,000</div>
+      <div class="bank-meta">Saldo disponible · ejemplo del demo<br>
+      Titular: <b id="bankHolder">Familia invitada</b> · <span id="bankVilla">Villa Ceiba · Tulum</span><br>
+      Tarjeta vinculada del banco asociado: •••• 4021</div>
+      <div class="wallet-actions">
+        <button class="btn btn-gold" onclick="payBankWallet()">Pagar mi cuenta con Wallet</button>
+        <button class="btn btn-soft" onclick="rechargeBankWallet()">Recargar $1,000</button>
+        <button class="btn btn-soft" id="bankLinkBtn" onclick="toggleBankLink()">Desvincular banco</button>
+      </div>
+      <p class="note" style="color:rgba(248,241,222,.75)">En producción el cargo es real al banco asociado, con su autorización y firma, proveedor de pagos autorizado y conciliación automática. En este demo no se cobra dinero real.</p>
+    </div>
+    <div class="panel glass">
+      <div class="eyebrow">Así se reparte cada pago, solo</div>
+      <h3 class="serif" style="font-size:30px;margin:10px 0 0">Usted firma. La Wallet reparte.</h3>
+      <div class="split-flow">
+        <div><b>1 · Firma en pantalla</b> — confirma el consumo de su villa y su persona.</div>
+        <div><b>2 · La Wallet cobra</b> — el total sale de su saldo o tarjeta del banco asociado.</div>
+        <div><b>3 · Venta a TROBBU</b> — la venta va a la cuenta del destino y la villa.</div>
+        <div><b>4 · Propina al equipo</b> — la propina va directa a la cuenta del equipo que le atendió.</div>
+      </div>
+      <div class="eyebrow" style="margin-top:22px">Movimientos de su Wallet</div>
+      <div class="bank-moves" id="bankMoves"></div>
     </div>
   </div>
 </section>
@@ -639,12 +749,12 @@ nav.bottom .nav-indicator{top:10px;height:calc(100% - 20px);border-radius:999px}
 </main>
 
 <footer>
-  <b style="letter-spacing:.28em;color:var(--ink)">TROBBU</b> · Boutique Collection · Aura Clientes NFC<br>
+  <b style="letter-spacing:.28em;color:var(--ink)">TROBBU</b> · Boutique Collection · TROBBU Intelligent Experience<br>
   Demo de servicio a villa — precios y consumos de ejemplo. Sin cobro real.
 </footer>
 
-<nav class="bottom" id="bottomNav" aria-label="Apartados de Aura"><span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
-  <a href="#inicio">Inicio</a><a href="#tendencia">Top</a><a href="#acceso">NFC</a><a href="#aura">Aura</a><a href="#cuarto">Cuarto</a><a href="#carta">Carta</a><a href="#cuenta">Cuenta</a>
+<nav class="bottom" id="bottomNav" aria-label="Apartados de TROBBU Intelligent Experience"><span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
+  <a href="#inicio">Inicio</a><a href="#tendencia">Top</a><a href="#acceso">NFC</a><a href="#aura">IA</a><a href="#aprende">Aprende</a><a href="#cuarto">Cuarto</a><a href="#carta">Carta</a><a href="#cuenta">Cuenta</a><a href="#wallet">Wallet</a>
 </nav>
 
 <div class="modal" id="signModal" role="dialog" aria-modal="true" aria-labelledby="signTitle">
@@ -674,7 +784,7 @@ const HOTELS=[
  {id:'tulum',name:'Tulum',sub:'Comunidad Riviera Maya',villas:['Villa Ceiba · Villa 3','Villa Infinity · Villa 7','Villa Jardín · Villa 10','Mesa Foggata 12'],orders:1284,ticket:1860,peak:'19:00–21:00',trend:'+18%',top:[['Vino tinto','Casa Madero 3V',38],['Mezcal joven','400 Conejos',22],['Ceviche de la Riviera','Pesca del día',18],['Cena de chef privado','Menú degustación',12]],insight:'subir existencias de Casa Madero 3V antes del fin de semana: es el producto número uno de Tulum y crece 18%.'},
  {id:'sanmiguel',name:'San Miguel de Allende',sub:'Comunidad centro histórico',villas:['Villa Parroquia · Villa 2','Villa Terraza · Villa 5','Villa Cantera · Villa 8'],orders:936,ticket:2240,peak:'20:00–22:00',trend:'+24%',top:[['Vino tinto','Monte Xanic Calixa',34],['Cena de chef privado','Cocina mexicana contemporánea',26],['Tequila reposado','Don Julio Reposado',17],['Cata al atardecer','Sommelier en terraza',13]],insight:'el huésped paga experiencia: Monte Xanic lidera y la cena de chef crece más rápido que en cualquier otro destino.'},
  {id:'merida',name:'Mérida',sub:'Hacienda Dzoyolá',villas:['Villa Hacienda · Villa 1','Villa Cenote · Villa 4','Villa Jardín · Villa 9'],orders:812,ticket:1490,peak:'14:00–16:00',trend:'+9%',top:[['Vino blanco','Casa Madero 2V',29],['Cochinita pibil','Receta de hacienda',25],['Marquesitas','Queso de bola',18],['Agua de chaya','De la casa',11]],insight:'el mediodía manda en Mérida: blanco frío y cocina yucateca. Conviene carta fuerte de 14:00 a 16:00.'},
- {id:'mahahual',name:'Mahahual',sub:'Frente al Caribe',villas:['Villa Caribe · Villa 2','Villa Brisa · Villa 6','Mesa Muelle 4'],orders:764,ticket:1580,peak:'17:00–19:00',trend:'+15%',top:[['Espumoso','Freixenet',31],['Mariscos al carbón','Pesca local',27],['Mezcal joven','400 Conejos',16],['Coco frío','De la casa',12]],insight:'el atardecer vende: espumoso y mariscos entre 17:00 y 19:00. Aura puede sugerirlo antes de esa hora.'},
+ {id:'mahahual',name:'Mahahual',sub:'Frente al Caribe',villas:['Villa Caribe · Villa 2','Villa Brisa · Villa 6','Mesa Muelle 4'],orders:764,ticket:1580,peak:'17:00–19:00',trend:'+15%',top:[['Espumoso','Freixenet',31],['Mariscos al carbón','Pesca local',27],['Mezcal joven','400 Conejos',16],['Coco frío','De la casa',12]],insight:'el atardecer vende: espumoso y mariscos entre 17:00 y 19:00. la IA puede sugerirlo antes de esa hora.'},
  {id:'cabos',name:'Los Cabos',sub:'Desierto y mar',villas:['Villa Desierto · Villa 3','Villa Arco · Villa 8','Villa Sunset · Villa 11'],orders:1048,ticket:2480,peak:'18:00–21:00',trend:'+21%',top:[['Tequila reposado','Clase Azul Reposado',33],['Vino tinto','Casa Madero Gran Reserva',24],['Cena de chef privado','Mar y tierra',19],['Cata privada','Sommelier',11]],insight:'ticket más alto de la colección: Clase Azul y Gran Reserva sostienen la noche en Los Cabos.'}
 ];
 const ITEMS=[
@@ -682,7 +792,7 @@ const ITEMS=[
  {id:'tinto-xanic',cat:'Vinos',n:'Vino tinto Monte Xanic Calixa',brand:'Monte Xanic',d:'El que más se pide en San Miguel. Ideal para cena en terraza.',p:980,g:'linear-gradient(150deg,#6b2d3a,#2c1018)',ok:true},
  {id:'blanco-madero',cat:'Vinos',n:'Vino blanco Casa Madero 2V',brand:'Casa Madero',d:'Frío, fresco y perfecto para el mediodía de la Riviera.',p:790,g:'linear-gradient(150deg,#c69a4b,#6e4f16)',ok:true},
  {id:'espumoso',cat:'Vinos',n:'Espumoso Freixenet',brand:'Freixenet',d:'Para el atardecer en la alberca o frente al mar.',p:720,g:'linear-gradient(150deg,#d8b978,#8a6425)',ok:true},
- {id:'gran-reserva',cat:'Vinos',n:'Gran Reserva edición limitada',brand:'Casa Madero Gran Reserva',d:'Hoy no está en cava. Aura la localiza con el proveedor más rápido.',p:2400,g:'linear-gradient(150deg,#2e2e4a,#12121f)',ok:false},
+ {id:'gran-reserva',cat:'Vinos',n:'Gran Reserva edición limitada',brand:'Casa Madero Gran Reserva',d:'Hoy no está en cava. la IA la localiza con el proveedor más rápido.',p:2400,g:'linear-gradient(150deg,#2e2e4a,#12121f)',ok:false},
  {id:'mezcal',cat:'Vinos',n:'Mezcal joven 400 Conejos',brand:'400 Conejos',d:'Servicio en villa con naranja y sal de gusano.',p:640,g:'linear-gradient(150deg,#8c6a2f,#3a2a0d)',ok:true},
  {id:'ceviche',cat:'Cocina',n:'Ceviche de la Riviera',brand:'Pesca del día',d:'Pesca local, lima, cebolla morada y tostadas de maíz.',p:420,g:'linear-gradient(150deg,#2f7d8c,#0d3540)',ok:true},
  {id:'pizza',cat:'Cocina',n:'Pizza napolitana Foggata',brand:'Foggata',d:'Horno de leña, masa madre y mozzarella fresca.',p:380,g:'linear-gradient(150deg,#b96a44,#5e2f1a)',ok:true},
@@ -725,18 +835,18 @@ function syncIdentity(announce=true){
   $('#cartWho').textContent=state.identified
     ?'Pedido para '+person()+' · '+v+' · '+h.name+'. Así quedará registrado.'
     :'Identifíquese con NFC para asignar el pedido a su villa y persona.';
-  if(announce&&state.identified)toast('Aura actualizó su identificación: '+v+', '+h.name+'.');
+  if(announce&&state.identified)toast('La IA actualizó su identificación: '+v+', '+h.name+'.');
 }
 function tapNFC(scroll=false,method='NFC'){
   state.identified=true;state.accessMethod=method;
   const stage=$('#nfcStage');stage.classList.remove('tapped');void stage.offsetWidth;stage.classList.add('tapped');
   $('#idStatus').textContent='Identificado por '+method;
   $('#idTitle').textContent='Bienvenido a '+villa().split('·')[0].trim();
-  $('#idText').textContent='Aura ya sabe que está en '+hotel().name+', en '+villa()+', y que pide '+person().toLowerCase()+'. Todo lo que firme quedará en esa cuenta y en ese registro.';
-  $('#phoneText').textContent='Hola. Soy Aura. ¿Qué se le antoja en su villa?';
+  $('#idText').textContent='La IA ya sabe que está en '+hotel().name+', en '+villa()+', y que pide '+person().toLowerCase()+'. Todo lo que firme quedará en esa cuenta y en ese registro.';
+  $('#phoneText').textContent='Hola. Soy la IA de TROBBU. ¿Qué se le antoja en su villa?';
   syncIdentity(false);
-  toast(method+' leído: '+villa()+' · '+hotel().name+'. Aura ya lo reconoce.');
-  auraSay('Hola, soy <b>Aura</b>. Ya lo identifiqué por <b>'+method+'</b> en <b>'+villa()+'</b>, '+hotel().name+'. Pídame hablando o elija en la carta; lo registro a nombre de <b>'+person().toLowerCase()+'</b>.');
+  toast(method+' leído: '+villa()+' · '+hotel().name+'. la IA ya lo reconoce.');
+  auraSay('Hola, soy <b>La IA de TROBBU Intelligent Experience</b>. Ya lo identifiqué por <b>'+method+'</b> en <b>'+villa()+'</b>, '+hotel().name+'. Pídame hablando o elija en la carta; lo registro a nombre de <b>'+person().toLowerCase()+'</b>.');
   renderWalletFlow();
   if(scroll)go('acceso');
 }
@@ -776,7 +886,7 @@ function renderWalletFlow(){
   const added=!!(walletPass&&walletPass.added);
   $('#walletPass').classList.toggle('added',added);
   $('#walletState').textContent=state.identified
-    ?'Identificado por '+state.accessMethod+' · Aura activa'
+    ?'Identificado por '+state.accessMethod+' · la IA activa'
     :added?'Pase real guardado · Solo prueba':'Pase todavía no guardado';
   $('#addWalletBtn').textContent=added?'Volver a guardar en Google Wallet':'Agregar a Google Wallet';
 }
@@ -827,11 +937,11 @@ $('#villaSel').addEventListener('change',()=>syncIdentity(true));
 $('#personSel').addEventListener('change',()=>syncIdentity(true));
 $('#guestName').addEventListener('input',()=>syncIdentity(false));
 
-/* ---------- Aura ---------- */
+/* ---------- la IA ---------- */
 const msgs=$('#msgs');
 function addMsg(html,me=false){const d=document.createElement('div');d.className='msg '+(me?'me':'aura-m');d.innerHTML=html;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d}
 function auraSay(html){addMsg(html)}
-auraSay('Hola, soy <b>Aura</b>. Puedo traerle lo que se le antoje y controlar su villa: diga <b>«modo noche»</b>, <b>«clima a 21 grados»</b> o <b>«cierra las cortinas»</b>.');
+auraSay('Hola, soy <b>La IA de TROBBU Intelligent Experience</b>. Puedo traerle lo que se le antoje y controlar su villa: diga <b>«modo noche»</b>, <b>«clima a 21 grados»</b> o <b>«cierra las cortinas»</b>.');
 function consumptionSummary(){
   const total=orders.reduce((a,o)=>a+o.total,0);
   if(!orders.length)return 'Todavía no lleva consumo registrado en este demo. Firme un pedido y aquí le digo qué pidió, cuánto y quién lo pidió.';
@@ -846,7 +956,7 @@ function addByKeyword(q){
   return null;
 }
 
-/* ---------- Aura smart room ---------- */
+/* ---------- la IA smart room ---------- */
 let room={lights:true,brightness:80,temp:23,curtains:true,tv:false,music:false,dnd:false,mode:'relax',wake:''};
 try{room={...room,...JSON.parse(localStorage.getItem('trobbu_aura_room_v1')||'{}')}}catch(e){}
 function saveRoom(){try{localStorage.setItem('trobbu_aura_room_v1',JSON.stringify(room))}catch(e){}}
@@ -862,7 +972,7 @@ function renderRoom(){
   $('#curtainsText').textContent=room.curtains?'Abiertas · vista de su villa':'Cerradas · privacidad total';
   $('#tvText').textContent=room.music?'Música tranquila sonando':room.tv?'Televisión encendida':'Apagada';
   $('#dndText').textContent=room.dnd?'Activado · nadie tocará su puerta':'Desactivado · el equipo puede atenderle';
-  $('#roomBadge').textContent=room.dnd?'No molestar · Aura cuida su villa':'Aura en su villa';
+  $('#roomBadge').textContent=room.dnd?'No molestar · La IA cuida su villa':'La IA en su villa';
   setSwitch('#lightsSwitch',room.lights);setSwitch('#curtainsSwitch',room.curtains);
   setSwitch('#tvSwitch',room.tv||room.music);setSwitch('#dndSwitch',room.dnd);
   $$('.room-modes button').forEach(b=>b.classList.toggle('on',b.dataset.mode===room.mode));
@@ -948,7 +1058,7 @@ function roomCommand(raw){
   }
   return null;
 }
-/* ---------- Aura voice selector ---------- */
+/* ---------- la IA voice selector ---------- */
 const VOICE_PRESETS={
   calida:{rate:.96,pitch:1.05,hints:['paulina','sabina','lucia','elena','female','mujer','google español','microsoft sabina']},
   serena:{rate:.88,pitch:.92,hints:['paulina','sabina','lucia','elena','female','mujer','google español']},
@@ -987,7 +1097,7 @@ function loadVoiceOptions(){
   if(sel.value!==voicePrefs.voiceURI){voicePrefs.voiceURI='';sel.value=''}
   $('#voiceNote').textContent=voices.length
     ?'Su teléfono ofrece '+voices.length+' voz(es). La elección queda guardada para su próxima visita.'
-    :'Este navegador todavía no entrega voces del sistema; Aura usará la voz automática en español.';
+    :'Este navegador todavía no entrega voces del sistema; la IA usará la voz automática en español.';
 }
 function renderVoiceUI(){
   $$('[data-voice-preset]').forEach(b=>b.classList.toggle('on',b.dataset.voicePreset===voicePrefs.preset));
@@ -1004,9 +1114,9 @@ function speakText(t){
   }catch(e){}
 }
 function previewVoice(){
-  const names={calida:'Aura cálida',serena:'Aura serena',grave:'Aura grave'};
-  speakText('Hola, soy Aura. Así le voy a hablar en su villa de '+hotel().name+'. Pídame lo que se le antoje.');
-  toast('Probando '+(names[voicePrefs.preset]||'Aura')+'. Si no se escucha, revise el volumen del teléfono.');
+  const names={calida:'Voz cálida',serena:'Voz serena',grave:'Voz grave'};
+  speakText('Hola, soy la IA. Así le voy a hablar en su villa de '+hotel().name+'. Pídame lo que se le antoje.');
+  toast('Probando '+(names[voicePrefs.preset]||'la voz elegida')+'. Si no se escucha, revise el volumen del teléfono.');
 }
 function setVoicePreset(name,preview=false){
   const preset=VOICE_PRESETS[name];if(!preset)return;
@@ -1021,11 +1131,11 @@ function onVoiceTune(){
   voicePrefs.rate=+$('#voiceRate').value;voicePrefs.pitch=+$('#voicePitch').value;
   saveVoicePrefs();renderVoiceUI();
 }
-function stopVoice(){try{speechSynthesis.cancel()}catch(e){}toast('Aura quedó en silencio. Puede seguir escribiéndole.')}
+function stopVoice(){try{speechSynthesis.cancel()}catch(e){}toast('La IA quedó en silencio. Puede seguir escribiéndole.')}
 function openVoiceSelector(){
   go('aura');
   setTimeout(()=>$('#voiceBox').scrollIntoView({behavior:'smooth',block:'center'}),450);
-  toast('Elija cómo quiere que le hable Aura: cálida, serena o grave.');
+  toast('Elija cómo quiere que le hable la IA: cálida, serena o grave.');
 }
 if('speechSynthesis' in window){
   loadVoiceOptions();
@@ -1042,6 +1152,7 @@ function auraReply(raw){
     setTimeout(openVoiceSelector,350);
     return 'Claro. Le abro el <b>selector de voz</b>: puede elegirme <b>cálida</b>, <b>serena</b> o <b>grave</b>, probar las voces de su teléfono y ajustar velocidad y tono. Queda guardado para su próxima visita.';
   }
+  if(/pagar|pago|banco|saldo|recargar/.test(q))return 'Paga con su <b>Wallet TROBBU del banco asociado a Elías</b>, en el Apartado 09: saldo <b>'+mxn(bankWallet.balance)+'</b> y tarjeta vinculada •••• 4021. Al firmar su pedido, la Wallet cobra sola y reparte venta a TROBBU y propina al equipo. El pase de Google Wallet es solo para identificarse.';
   if(/nfc|wallet|qr|tarjeta|pulsera|pase/.test(q))
     return 'El flujo es simple: en el apartado 03 toque <b>Agregar a Google Wallet</b> y guarde su <b>pase TROBBU real</b>; dice <b>solo prueba</b>, pero sí queda en su teléfono con su hotel, villa y persona. Al llegar, acerque el teléfono al <b>punto NFC</b> o presente el pase y yo lo reconozco sin registrarse otra vez. El <b>QR</b> queda como respaldo.';
   if(/agotad|gran reserva|localiza|no hay/.test(q))
@@ -1055,25 +1166,25 @@ function auraReply(raw){
 }
 function think(q){
   const card=$('#auraCard');card.classList.add('thinking');
-  $('#auraStatus').textContent='Aura está pensando en su villa…';
-  const d=addMsg('<b>Aura</b> está pensando…');
-  setTimeout(()=>{d.innerHTML=auraReply(q);card.classList.remove('thinking');
+  $('#auraStatus').textContent='La IA está pensando en su villa…';
+  const d=addMsg('<b>La IA</b> está pensando…');
+  learnFrom(q);setTimeout(()=>{d.innerHTML=adaptReply(auraReply(q));card.classList.remove('thinking');
     $('#auraStatus').textContent='Despierta en su villa. Pídame hablando o elija en la carta.';
     msgs.scrollTop=msgs.scrollHeight;},650);
 }
 function askAura(q){go('aura');addMsg(q,true);think(q)}
 function submitAsk(e){e.preventDefault();const v=$('#askInput').value.trim();if(!v)return;$('#askInput').value='';addMsg(v,true);think(v)}
 function speakAura(){
-  speakText('Hola, soy Aura. Puedo traerle lo que se le antoje y controlar su villa. Diga modo noche, pon el clima a 21 grados, o cierra las cortinas.');
-  toast('Aura le saluda con la voz que eligió. Puede cambiarla en el selector de voz.');
+  speakText('Hola, soy la IA de TROBBU Intelligent Experience. Puedo traerle lo que se le antoje y controlar su villa. Diga modo noche, pon el clima a 21 grados, o cierra las cortinas.');
+  toast('la IA le saluda con la voz que eligió. Puede cambiarla en el selector de voz.');
 }
 function listenAura(){
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!SR){toast('Este navegador no permite dictado por voz. Escríbale a Aura o elija en la carta.');go('aura');return}
+  if(!SR){toast('Este navegador no permite dictado por voz. Escríbale a la IA o elija en la carta.');go('aura');return}
   const r=new SR();r.lang='es-MX';r.interimResults=false;
-  toast('Aura lo escucha… hable ahora.');
+  toast('La IA lo escucha… hable ahora.');
   r.onresult=e=>{const t=e.results[0][0].transcript;addMsg(t,true);think(t)};
-  r.onerror=()=>toast('No pude escucharle. Inténtelo de nuevo o escríbale a Aura.');
+  r.onerror=()=>toast('No pude escucharle. Inténtelo de nuevo o escríbale a la IA.');
   r.start();
 }
 
@@ -1091,17 +1202,17 @@ function renderTrending(){
   const row=$('#trendRow');if(!row)return;
   const h=hotel();
   $('#trendHotel').textContent=h.name;
-  $('#trendSub').textContent='Aura le muestra primero los favoritos de '+h.name+'. Toque uno y se lo agrega a su pedido, sin buscar en toda la carta.';
+  $('#trendSub').textContent='la IA le muestra primero los favoritos de '+h.name+'. Toque uno y se lo agrega a su pedido, sin buscar en toda la carta.';
   row.innerHTML=h.top.map((t,i)=>{
     const item=ITEMS.find(x=>x.id===(TREND_ITEMS[h.id]||[])[i]);
     const name=item?item.n:(t[0]+' '+t[1]);
-    const desc=item?item.d:'Favorito de los huéspedes en '+h.name+'. Pídaselo a Aura y se lo trae a su villa.';
+    const desc=item?item.d:'Favorito de los huéspedes en '+h.name+'. Pídaselo a la IA y se lo trae a su villa.';
     const grad=item?item.g:TREND_GRADIENTS[i%TREND_GRADIENTS.length];
     const action=item&&item.ok
       ?`<span class="price">${mxn(item.p)}</span><button class="mini" onclick="addToCart('${item.id}')">Agregar</button>`
       :item
         ?`<span class="price">${mxn(item.p)}</span><button class="mini" onclick="askAura('Localiza la Gran Reserva')">Localizar</button>`
-        :`<span class="price">A su villa</span><button class="mini" onclick="askAura('Quiero ${name.replace(/'/g,'')}')">Pedir a Aura</button>`;
+        :`<span class="price">A su villa</span><button class="mini" onclick="askAura('Quiero ${name.replace(/'/g,'')}')">Pedir a la IA</button>`;
     return `<article class="trend-card glass" style="animation-delay:${i*90}ms">
       <div class="trend-art" style="background:${grad}"><span class="trend-rank">${i+1}</span><span class="trend-badge">Tendencia</span></div>
       <div class="brandline">${h.name} · ${t[1]}</div>
@@ -1124,7 +1235,7 @@ function renderCatalog(){
   const q=state.search||'';
   const list=ITEMS.filter(i=>(state.filter==='Todo'||i.cat===state.filter)&&(!q||(i.n+' '+i.brand+' '+i.cat+' '+i.d).toLowerCase().includes(q)));
   if(!list.length){
-    $('#catalog').innerHTML=`<article class="catalog-empty glass">${sadFace(54)}<h3>Este artículo no está disponible</h3><p>Este artículo no está disponible o no se encuentra por el momento. Pruebe con otra marca o pídaselo a Aura y se lo localiza.</p><button class="btn btn-dark" onclick="clearCatalogSearch()">Ver todo el catálogo</button></article>`;
+    $('#catalog').innerHTML=`<article class="catalog-empty glass">${sadFace(54)}<h3>Este artículo no está disponible</h3><p>Este artículo no está disponible o no se encuentra por el momento. Pruebe con otra marca o pídaselo a la IA y se lo localiza.</p><button class="btn btn-dark" onclick="clearCatalogSearch()">Ver todo el catálogo</button></article>`;
     return;
   }
   $('#catalog').innerHTML=list.map((it,i)=>`
@@ -1140,7 +1251,7 @@ function renderCatalog(){
 }
 function locateItem(id){
   const it=ITEMS.find(i=>i.id===id);
-  toast('Aura localizó «'+it.n+'» con el proveedor más rápido. Sin cargo hasta que firme.');
+  toast('La IA localizó «'+it.n+'» con el proveedor más rápido. Sin cargo hasta que firme.');
   auraSay('Localicé <b>'+it.n+'</b> ('+it.brand+'). Cuando llegue a cava le aviso para que lo firme; mientras tanto no se le cobra nada.');
   go('aura');
 }
@@ -1166,13 +1277,13 @@ function renderCart(){
     <div class="cart-row"><div><b>${i.n}</b><small>${i.brand} · ${i.cat} · para ${person().toLowerCase()}</small></div>
     <div class="qty"><button onclick="changeQty('${i.id}',-1)" aria-label="Quitar uno">−</button><b>${i.qty}</b><button onclick="changeQty('${i.id}',1)" aria-label="Agregar uno">+</button></div>
     <b class="line-total">${mxn(i.p*i.qty)}</b></div>`).join('')
-    :'<p class="note">Su pedido está vacío. Pídale a Aura o agregue algo de la carta.</p>';
+    :'<p class="note">Su pedido está vacío. Pídale a la IA o agregue algo de la carta.</p>';
   $('#cartTotal').textContent=mxn(t.total);
   $('#splitSale').textContent=mxn(t.sale);
   $('#splitTip').textContent=mxn(t.tip);
   syncIdentity(false);
 }
-function clearCart(){cart.clear();renderCart();toast('Pedido vaciado. Aura sigue despierta en su villa.')}
+function clearCart(){cart.clear();renderCart();toast('Pedido vaciado. La IA sigue despierta en su villa.')}
 $('#tipSeg').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   state.tip=+b.dataset.tip;
@@ -1192,7 +1303,7 @@ function openSign(){
   if(!state.identified){toast('Primero acerque su teléfono al NFC para identificar su villa.');tapNFC(true);return}
   const t=cartTotals();
   $('#signTitle').textContent='Pedido para '+villa().split('·')[0].trim()+' · '+mxn(t.total);
-  $('#signText').textContent='Firme con el dedo para cargar '+mxn(t.total)+' a '+villa()+' ('+hotel().name+'), a nombre de '+person().toLowerCase()+'. Aura separa venta '+mxn(t.sale)+' y propina '+mxn(t.tip)+' en contaduría.';
+  $('#signText').textContent='Firme con el dedo para cargar '+mxn(t.total)+' a '+villa()+' ('+hotel().name+'), a nombre de '+person().toLowerCase()+'. Se paga con su Wallet TROBBU del banco asociado: venta '+mxn(t.sale)+' a TROBBU y propina '+mxn(t.tip)+' al equipo.';
   clearSign();$('#signModal').classList.add('open');
 }
 function closeSign(){$('#signModal').classList.remove('open')}
@@ -1210,6 +1321,7 @@ function confirmOrder(){
     items:items.map(i=>({n:i.n,brand:i.brand,cat:i.cat,qty:i.qty,p:i.p})),
     sale:t.sale,tip:t.tip,total:t.total
   };
+  order.paidWallet=chargeBankWallet(t.total,t.sale,t.tip,order.id);
   orders.unshift(order);
   try{localStorage.setItem('trobbu_clientes_pedidos_v1',JSON.stringify(orders.slice(0,40)))}catch(e){}
   /* connected accounting close, same schema as the premium demo */
@@ -1219,13 +1331,14 @@ function confirmOrder(){
     localStorage.setItem('trobbu_aura_closes',JSON.stringify(closes.slice(0,20)));
   }catch(e){}
   cart.clear();renderCart();closeSign();go('cuenta');
-  $('#orderStatusText').textContent='Pedido '+order.id+' firmado para '+order.person.toLowerCase()+' en '+order.villa+'. Aura ya lo mandó a cocina y cava.';
-  $('#orderInsight').innerHTML='<b>Registrado por Aura:</b> '+order.items.map(i=>i.qty+' × '+i.n+' ('+i.brand+')').join(', ')+' · '+mxn(order.total)+' · '+order.hotel+' · '+order.when+'.';
+  $('#orderStatusText').textContent='Pedido '+order.id+' firmado para '+order.person.toLowerCase()+' en '+order.villa+'. La IA ya lo mandó a cocina y cava.';
+  $('#orderInsight').innerHTML='<b>Registrado por la IA:</b> '+order.items.map(i=>i.qty+' × '+i.n+' ('+i.brand+')').join(', ')+' · '+mxn(order.total)+' · '+order.hotel+' · '+order.when+'.';
   setTimeline(1);
   [2,3,4].forEach((s,i)=>setTimeout(()=>{setTimeline(s);
     if(s===4)toast('Su pedido ya está en '+order.villa+'. Buen provecho.');},1400*(i+1)));
-  toast('Pedido firmado y enviado: '+mxn(order.total)+' a '+order.villa+'.');
-  auraSay('Pedido firmado, <b>'+mxn(order.total)+'</b> a '+order.villa+'. Va en camino y ya quedó registrado: '+order.items.map(i=>i.qty+' × '+i.n).join(', ')+', para <b>'+order.person.toLowerCase()+'</b>.');
+  toast(order.paidWallet?'Pedido firmado y pagado con su Wallet TROBBU: '+mxn(order.total)+'.':'Pedido firmado: '+mxn(order.total)+' a '+order.villa+'. Páguela en su Wallet, Apartado 09.');
+  order.items.forEach(i=>{if(iaProfile.learn&&!iaProfile.likes.includes(i.n.toLowerCase()))iaProfile.likes.unshift(i.n.toLowerCase())});iaProfile.likes=iaProfile.likes.slice(0,4);saveIaProfile();renderIaProfile();
+  auraSay('Pedido firmado'+(order.paidWallet?' y <b>pagado con su Wallet del banco asociado</b>':'')+', <b>'+mxn(order.total)+'</b> a '+order.villa+'. Va en camino y ya quedó registrado: '+order.items.map(i=>i.qty+' × '+i.n).join(', ')+', para <b>'+order.person.toLowerCase()+'</b>.');
 }
 
 /* ---------- consumption ---------- */
@@ -1270,9 +1383,124 @@ function resetDemo(){
   toast('Demo reiniciado. El registro de consumo quedó en cero.');
 }
 
+
+/* ---------- TROBBU Intelligent Experience: la IA aprende su lenguaje ---------- */
+let iaProfile={learn:true,style:'auto',detected:'cercano',callName:'',likes:[]};
+try{iaProfile={...iaProfile,...JSON.parse(localStorage.getItem('trobbu_ia_perfil_v1')||'{}')}}catch(e){}
+function saveIaProfile(){try{localStorage.setItem('trobbu_ia_perfil_v1',JSON.stringify(iaProfile))}catch(e){}}
+const STYLE_LABEL={formal:'Formal · de usted',cercano:'Cercano y cálido',casual:'Casual, como amigos',directo:'Directo y corto'};
+function effectiveStyle(){return iaProfile.style==='auto'?iaProfile.detected:iaProfile.style}
+function detectStyle(raw){
+  const q=normalizeQ(raw);
+  if(/\b(bro|porfa|orale|que onda|va que va|jaja|fresquita|traeme|mandame)\b/.test(q))return'casual';
+  if(/podria|por favor|buenas tardes|buenos dias|disculpe|usted|quisiera|le agradezco/.test(q))return'formal';
+  if(q.trim().split(/\s+/).length<=4)return'directo';
+  return'cercano';
+}
+function learnFrom(raw){
+  if(!iaProfile.learn)return;
+  iaProfile.detected=detectStyle(raw);
+  const m=raw.match(/(?:ll[aá]mame|dime|me dicen)\s+([A-Za-zÁÉÍÓÚÑáéíóúñ]{2,20})/i);
+  if(m)iaProfile.callName=m[1];
+  const likes=[[/tinto/,'vino tinto'],[/blanco/,'vino blanco'],[/mezcal/,'mezcal'],[/ceviche/,'ceviche'],[/chef|cena/,'cena en la villa'],[/sin alcohol/,'sin alcohol'],[/masaje|spa/,'spa'],[/fresquita|tengo calor/,'villa fresquita']];
+  const q=normalizeQ(raw);
+  likes.forEach(([re,label])=>{if(re.test(q)&&!iaProfile.likes.includes(label))iaProfile.likes.unshift(label)});
+  iaProfile.likes=iaProfile.likes.slice(0,4);
+  saveIaProfile();renderIaProfile();
+}
+function adaptReply(html){
+  const st=effectiveStyle(),name=iaProfile.callName;
+  const hi=name?(' <b>'+name+'</b>'):'';
+  if(st==='casual')return 'Va'+hi+', hecho. '+html+' ¿Algo más?';
+  if(st==='directo')return '<b>Listo.</b> '+html;
+  if(st==='formal')return (name?'Con gusto, <b>'+name+'</b>. ':'Con gusto. ')+html;
+  return html;
+}
+function renderIaProfile(){
+  if(!$('#learnStyle'))return;
+  $$('#styleChips button').forEach(b=>b.classList.toggle('on',b.dataset.style===iaProfile.style));
+  $('#learnStyle').textContent=(STYLE_LABEL[effectiveStyle()]||'Cercano y cálido')+(iaProfile.style==='auto'?' · aprendido de usted':' · elegido por usted');
+  $('#learnName').textContent=iaProfile.callName||'Por su nombre de huésped';
+  if($('#callName')&&document.activeElement!==$('#callName'))$('#callName').value=iaProfile.callName||'';
+  $('#learnLikes').textContent=iaProfile.likes.length?iaProfile.likes.join(', '):'Todavía conociéndole';
+  $('#learnRoom').textContent='Clima '+room.temp+'°'+(room.dnd?' · no molestar':'');
+  $('#learnVoice').textContent={calida:'Voz cálida',serena:'Voz serena',grave:'Voz grave'}[voicePrefs.preset]||'Voz cálida';
+  $('#learnState').textContent=iaProfile.learn?'Activo · aprende de su lenguaje':'En pausa · no aprende nada nuevo';
+  $('#learnToggle').textContent=iaProfile.learn?'Pausar aprendizaje':'Activar aprendizaje';
+}
+function setIaStyle(style){
+  iaProfile.style=style;saveIaProfile();renderIaProfile();
+  const label=style==='auto'?'Aprendo sola de cómo habla usted':STYLE_LABEL[style];
+  toast('Trato de la IA: '+label+'.');
+  auraSay(style==='casual'?'Va, así nos hablamos entonces, como amigos. Pídame lo que se le antoje.'
+    :style==='formal'?'Perfecto. Le atenderé de usted, con todo respeto. ¿En qué puedo servirle?'
+    :style==='directo'?'Entendido. Corto y al grano. ¿Qué necesita?'
+    :style==='auto'?'Listo: me acomodo sola a su forma de hablar. Hábleme como usted habla y yo sigo su tono.'
+    :'Claro, cercano y cálido, como en casa. ¿Qué se le antoja?');
+}
+function saveCallName(v){iaProfile.callName=(v||'').trim().slice(0,24);saveIaProfile();renderIaProfile()}
+function toggleLearn(){
+  iaProfile.learn=!iaProfile.learn;saveIaProfile();renderIaProfile();
+  toast(iaProfile.learn?'Aprendizaje activado: la IA se acomoda a su lenguaje.':'Aprendizaje en pausa: la IA no guarda nada nuevo.');
+}
+function clearIaProfile(){
+  iaProfile={learn:true,style:'auto',detected:'cercano',callName:'',likes:[]};
+  saveIaProfile();renderIaProfile();
+  toast('Lo aprendido quedó borrado. La IA empieza de cero con usted.');
+  auraSay('Borré lo que había aprendido de usted. Empezamos de cero: hábleme como usted habla y me acomodo.');
+}
+
+/* ---------- Wallet TROBBU · banco asociado a Elías ---------- */
+let bankWallet={balance:25000,linked:true,moves:[{label:'Saldo inicial de su Wallet',detail:'Banco asociado a TROBBU · ejemplo del demo',amount:25000,when:'Al vincular'}]};
+try{bankWallet={...bankWallet,...JSON.parse(localStorage.getItem('trobbu_wallet_banco_v1')||'{}')}}catch(e){}
+function saveBankWallet(){try{localStorage.setItem('trobbu_wallet_banco_v1',JSON.stringify(bankWallet))}catch(e){}}
+function renderBankWallet(){
+  if(!$('#bankBalance'))return;
+  $('#bankBalance').textContent=mxn(bankWallet.balance);
+  $('#bankHolder').textContent=guest();
+  $('#bankVilla').textContent=villa().split('·')[0].trim()+' · '+hotel().name;
+  $('#bankState').textContent=bankWallet.linked?'Banco vinculado':'Banco sin vincular';
+  $('#bankLinkBtn').textContent=bankWallet.linked?'Desvincular banco':'Vincular banco asociado';
+  $('#bankMoves').innerHTML=bankWallet.moves.slice(0,6).map(m=>
+    `<div class="bank-move"><div><b>${m.label}</b><small>${m.detail} · ${m.when}</small></div><b>${m.amount<0?'−':'+'}${mxn(Math.abs(m.amount))}</b></div>`).join('')
+    ||'<p class="note">Todavía no hay movimientos en su Wallet.</p>';
+}
+function chargeBankWallet(total,sale,tip,orderId){
+  if(!bankWallet.linked||bankWallet.balance<total)return false;
+  bankWallet.balance-=total;
+  bankWallet.moves.unshift({label:'Pago '+(orderId||'de su cuenta')+' · '+mxn(total),
+    detail:'Venta '+mxn(sale)+' a TROBBU '+hotel().name+' · propina '+mxn(tip)+' al equipo',
+    amount:-total,when:new Date().toLocaleString('es-MX')});
+  saveBankWallet();renderBankWallet();return true;
+}
+function payBankWallet(){
+  const t=cartTotals();
+  if(!bankWallet.linked){toast('Primero vincule el banco asociado a TROBBU para pagar con su Wallet.');return}
+  if(t.total>0){toast('Su pedido actual es '+mxn(t.total)+'. Firme en «Cuenta» y la Wallet lo paga sola al confirmar.');go('cuenta');return}
+  const pending=orders.find(o=>!o.paidWallet);
+  if(!pending){toast('No tiene cuenta pendiente. Pida algo en la carta y al firmar lo paga su Wallet.');go('carta');return}
+  if(chargeBankWallet(pending.total,pending.sale,pending.tip,pending.id)){
+    pending.paidWallet=true;
+    try{localStorage.setItem('trobbu_clientes_pedidos_v1',JSON.stringify(orders.slice(0,40)))}catch(e){}
+    toast('Pagado con su Wallet TROBBU: '+mxn(pending.total)+'. Venta y propina ya se repartieron.');
+    auraSay('Pagado con su <b>Wallet del banco asociado</b>: <b>'+mxn(pending.total)+'</b>. La venta fue a TROBBU '+pending.hotel+' y la propina directo al equipo.');
+  }else toast('Saldo insuficiente en su Wallet. Recargue o pague con la tarjeta vinculada del banco asociado.');
+}
+function rechargeBankWallet(){
+  if(!bankWallet.linked){toast('Vincule primero el banco asociado para recargar su Wallet.');return}
+  bankWallet.balance+=1000;
+  bankWallet.moves.unshift({label:'Recarga a su Wallet',detail:'Desde su cuenta del banco asociado · ejemplo del demo',amount:1000,when:new Date().toLocaleString('es-MX')});
+  saveBankWallet();renderBankWallet();
+  toast('Recarga lista: +$1,000 a su Wallet TROBBU. Saldo: '+mxn(bankWallet.balance)+'.');
+}
+function toggleBankLink(){
+  bankWallet.linked=!bankWallet.linked;saveBankWallet();renderBankWallet();
+  toast(bankWallet.linked?'Banco asociado vinculado: ya puede pagar con su Wallet TROBBU.':'Banco desvinculado. Su saldo queda guardado; vincúlelo para volver a pagar.');
+}
+
 /* ---------- nav + reveal ---------- */
 const navLinks=$$('#bottomNav a');
-const NAV_SECTIONS=['inicio','tendencia','acceso','aura','cuarto','carta','cuenta'];
+const NAV_SECTIONS=['inicio','tendencia','acceso','aura','aprende','cuarto','carta','cuenta','wallet'];
 let navCurrent='';
 function moveNavIndicator(link){
   const ind=$('#navIndicator');if(!ind||!link)return;
@@ -1311,7 +1539,7 @@ requestAnimationFrame(()=>{updateNav();const on=navLinks.find(a=>a.classList.con
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.08});
 $$('.reveal').forEach(el=>io.observe(el));
 
-fillHotels();renderTrending();renderFilters();renderCatalog();renderCart();renderRoom();syncIdentity(false);loadVoiceOptions();renderVoiceUI();renderWalletFlow();
+fillHotels();renderTrending();renderFilters();renderCatalog();renderCart();renderRoom();syncIdentity(false);loadVoiceOptions();renderVoiceUI();renderWalletFlow();renderIaProfile();renderBankWallet();
 (function abrirDesdeWallet(){
   try{
     const q=new URLSearchParams(location.search);
