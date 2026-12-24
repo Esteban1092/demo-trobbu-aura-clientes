@@ -298,6 +298,20 @@ canvas#sign{width:100%;height:190px;border-radius:18px;background:rgba(255,252,2
  .wallet-pass{padding:19px}.wallet-pass .wp-villa{font-size:25px;margin-top:24px}
 }
 
+
+/* Apartados + navegación fluida + Wallet real de prueba */
+section{scroll-margin-top:96px}
+.sec-head .eyebrow,.trend-head .eyebrow{display:inline-flex;align-items:center;gap:9px}
+.sec-head .eyebrow:before,.trend-head .eyebrow:before{content:"";width:26px;height:2px;border-radius:99px;background:linear-gradient(90deg,var(--gold),transparent)}
+nav.bottom{isolation:isolate;scroll-behavior:smooth}
+nav.bottom .nav-indicator{position:absolute;z-index:0;top:6px;left:0;height:calc(100% - 12px);width:60px;border-radius:999px;background:var(--jungle);box-shadow:0 12px 28px rgba(11,36,26,.32),inset 0 1px 0 rgba(255,255,255,.22);transition:transform .55s cubic-bezier(.22,1,.36,1),width .55s cubic-bezier(.22,1,.36,1);will-change:transform,width}
+nav.bottom a{position:relative;z-index:1;transition:color .35s ease,transform .35s cubic-bezier(.22,1,.36,1);-webkit-tap-highlight-color:transparent}
+nav.bottom a.on{background:transparent;color:#f7ecd2;transform:translateY(-1px)}
+nav.bottom a:active{transform:scale(.96)}
+.wallet-real{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:9px 13px;border-radius:999px;background:rgba(23,64,46,.09);border:1px solid rgba(23,64,46,.16);font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--jungle)}
+.wallet-real i{width:8px;height:8px;border-radius:50%;background:#2e9e62;box-shadow:0 0 0 0 rgba(46,158,98,.5);animation:dotPulse 1.8s infinite}
+#addWalletBtn[disabled]{opacity:.65;pointer-events:none}
+@media(max-width:620px){section{scroll-margin-top:78px}nav.bottom .nav-indicator{top:5px;height:calc(100% - 10px)}}
 </style>
 </head>
 <body>
@@ -339,7 +353,7 @@ canvas#sign{width:100%;height:190px;border-radius:18px;background:rgba(255,252,2
 <section id="tendencia" class="trending reveal">
   <div class="trend-head">
     <div>
-      <div class="eyebrow">Tendencia en su destino</div>
+      <div class="eyebrow">Apartado 01 · Tendencia en su destino</div>
       <h2>Lo que más se pide aquí, primero</h2>
       <p id="trendSub">Aura le muestra primero los favoritos de este destino. Toque uno y se lo agrega a su pedido, sin buscar en toda la carta.</p>
     </div>
@@ -350,7 +364,7 @@ canvas#sign{width:100%;height:190px;border-radius:18px;background:rgba(255,252,2
 
 <!-- FLOW -->
 <section class="reveal">
-  <div class="sec-head"><div class="eyebrow">Así funciona</div><h2>Del toque a la entrega, todo digital</h2>
+  <div class="sec-head"><div class="eyebrow">Apartado 02 · Así funciona</div><h2>Del toque a la entrega, todo digital</h2>
   <p>Cada hotel, comunidad y villa tiene su propio punto NFC y su propio registro. Usted solo toca, habla y Aura se encarga.</p></div>
   <div class="grid4">
     <article class="card glass"><div class="num">01 · NFC</div><h3>Acerque</h3><p>Teléfono, tarjeta o pulsera al punto NFC de la villa, la mesa o el bar. QR y Wallet quedan como respaldo.</p></article>
@@ -362,7 +376,7 @@ canvas#sign{width:100%;height:190px;border-radius:18px;background:rgba(255,252,2
 
 <!-- ACCESS -->
 <section id="acceso" class="reveal">
-  <div class="sec-head"><div class="eyebrow">Acceso del cliente</div><h2>Su villa, su persona, su cuenta</h2>
+  <div class="sec-head"><div class="eyebrow">Apartado 03 · Acceso, Wallet y NFC</div><h2>Su villa, su persona, su cuenta</h2>
   <p>En producción el NFC trae estos datos automáticamente. En este demo puede cambiar hotel, villa y persona para ver cómo se separa el consumo de cada quien.</p></div>
   <div class="access">
     <div class="panel glass">
@@ -382,32 +396,32 @@ canvas#sign{width:100%;height:190px;border-radius:18px;background:rgba(255,252,2
         <button class="btn btn-soft" onclick="togglePass()">QR / Wallet</button>
       </div>
       <div class="wallet-flow" id="walletFlow">
-        <div class="eyebrow">Wallet + NFC · Flujo completo</div>
+        <div class="eyebrow">Google Wallet real · Solo prueba</div>
         <h4>Su pase TROBBU, siempre en su teléfono</h4>
-        <p>Primero guarda su pase en Wallet. Al llegar, acerca el teléfono al punto NFC de la villa o presenta el pase: Aura reconoce su villa y su persona, sin registrarse otra vez.</p>
+        <p>Primero guarde su pase real de Google Wallet. Dice <b>solo prueba</b>, pero sí se guarda en su teléfono: trae su hotel, su villa y su persona, y su código abre Aura ya identificada. Al llegar, acerque el teléfono al punto NFC o presente el pase.</p><span class="wallet-real"><i></i>Pase real de Google Wallet · Solo prueba</span>
         <div class="flow-track" aria-hidden="true"><div class="flow-fill" id="flowFill"></div></div>
         <div class="flow-steps" id="flowSteps">
-          <div class="flow-step"><i>1</i>Guardar pase en Wallet</div>
+          <div class="flow-step"><i>1</i>Guardar pase real en Google Wallet</div>
           <div class="flow-step"><i>2</i>Acercar NFC o presentar pase</div>
           <div class="flow-step"><i>3</i>Aura identifica villa y persona</div>
           <div class="flow-step"><i>4</i>Pedir, firmar y listo</div>
         </div>
         <div class="wallet-pass" id="walletPass" aria-label="Pase TROBBU de Wallet">
-          <div class="wp-top"><div><span class="wp-logo">TROBBU</span><small>Pase de villa · Wallet</small></div><div class="waves-nfc"><i></i><i></i><i></i></div></div>
+          <div class="wp-top"><div><span class="wp-logo">TROBBU</span><small>Pase de villa · Solo prueba</small></div><div class="waves-nfc"><i></i><i></i><i></i></div></div>
           <div class="wp-villa" id="walletVilla">Villa Ceiba</div>
           <div class="wp-meta"><span id="walletHotel">Tulum</span> · <span id="walletGuest">Familia invitada</span><br><span id="walletPerson">Titular de la villa</span></div>
           <span class="wallet-state" id="walletState">Pase todavía no guardado</span>
         </div>
         <div class="wallet-actions">
-          <button class="btn btn-gold" id="addWalletBtn" onclick="addToWallet()">Agregar a Wallet</button>
+          <button class="btn btn-gold" id="addWalletBtn" onclick="addToWallet()">Agregar a Google Wallet</button>
           <button class="btn btn-dark" onclick="presentWallet()">Presentar pase · Tocar NFC</button>
           <button class="btn btn-soft" onclick="togglePass()">Ver QR de respaldo</button>
         </div>
-        <p class="note">En producción el pase se emite para Apple Wallet y Google Wallet y el punto NFC abre Aura ya identificada. En este demo el guardado se simula y queda en este teléfono.</p>
+        <p class="note">Este pase sí es real y se guarda en Google Wallet; solo dice «prueba» porque todavía no es el pase oficial de TROBBU. Si cambia de hotel, villa o persona, vuelva a tocar el botón y se emite el pase de esa villa. Apple Wallet se conecta en la versión oficial.</p>
       </div>
       <div class="pass" id="pass">
         <div class="qr" id="qr" aria-label="Código de respaldo de ejemplo"></div>
-        <div><div class="eyebrow">Respaldo</div><h3>Pase TROBBU en Wallet</h3>
+        <div><div class="eyebrow">Respaldo</div><h3>QR del pase TROBBU</h3>
         <p>Si el teléfono no tiene NFC, el cliente presenta su pase de Wallet o escanea el QR de la villa. Llega al mismo Aura y al mismo registro.</p>
         <p style="margin-top:10px"><b id="passCode">TROBBU · TULUM · VILLA 3</b></p>
         <div class="wallet-actions"><button class="btn btn-dark" onclick="presentQR()">Presentar QR</button></div></div>
@@ -435,7 +449,7 @@ canvas#sign{width:100%;height:190px;border-radius:18px;background:rgba(255,252,2
 
 <!-- AURA -->
 <section id="aura" class="reveal">
-  <div class="sec-head"><div class="eyebrow">Aura · Servicio a villa</div><h2>Aura habla. Usted decide.</h2>
+  <div class="sec-head"><div class="eyebrow">Apartado 04 · Aura · Servicio a villa</div><h2>Aura habla. Usted decide.</h2>
   <p>Pida hablando, escribiendo o tocando la carta. Aura también controla su cuarto: luces, clima, cortinas, televisión, música y privacidad.</p></div>
   <div class="aura">
     <div class="aura-card glass" id="auraCard">
@@ -497,7 +511,7 @@ canvas#sign{width:100%;height:190px;border-radius:18px;background:rgba(255,252,2
 
 <!-- SMART ROOM -->
 <section id="cuarto" class="reveal">
-  <div class="sec-head"><div class="eyebrow">Aura · Cuarto inteligente</div><h2>Háblele. Su villa obedece.</h2>
+  <div class="sec-head"><div class="eyebrow">Apartado 05 · Aura · Cuarto inteligente</div><h2>Háblele. Su villa obedece.</h2>
   <p>Sin levantarse y sin buscar interruptores. Diga «Aura, modo noche», «pon el clima a 21 grados» o «cierra las cortinas». También puede tocar cada control.</p></div>
   <div class="room">
     <div class="room-scene curtains-open" id="roomScene" aria-label="Vista animada de su villa">
@@ -544,7 +558,7 @@ canvas#sign{width:100%;height:190px;border-radius:18px;background:rgba(255,252,2
 
 <!-- CATALOG -->
 <section id="carta" class="reveal">
-  <div class="sec-head"><div class="eyebrow">Carta digital · Room service</div><h2>Pida manualmente, sin esperar a nadie</h2>
+  <div class="sec-head"><div class="eyebrow">Apartado 06 · Carta digital · Room service</div><h2>Pida manualmente, sin esperar a nadie</h2>
   <p>Precios de ejemplo del demo. Cada producto lleva marca y cantidad para que el registro de consumo sea exacto por persona y por hotel.</p></div>
   <div class="filters" id="filters"></div>
   <div class="grid3" id="catalog"></div>
@@ -552,7 +566,7 @@ canvas#sign{width:100%;height:190px;border-radius:18px;background:rgba(255,252,2
 
 <!-- CART -->
 <section id="cuenta" class="reveal">
-  <div class="sec-head"><div class="eyebrow">Su pedido y su cuenta</div><h2>Confirme, firme y Aura lo manda</h2>
+  <div class="sec-head"><div class="eyebrow">Apartado 07 · Su pedido y su cuenta</div><h2>Confirme, firme y Aura lo manda</h2>
   <p>El cargo va a la villa identificada por NFC. Al cerrar, Aura separa venta y propina para contaduría, sin mostrar porcentajes internos al cliente.</p></div>
   <div class="grid2">
     <div class="panel glass">
@@ -594,7 +608,7 @@ canvas#sign{width:100%;height:190px;border-radius:18px;background:rgba(255,252,2
   Demo de servicio a villa — precios y consumos de ejemplo. Sin cobro real.
 </footer>
 
-<nav class="bottom" id="bottomNav">
+<nav class="bottom" id="bottomNav" aria-label="Apartados de Aura"><span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
   <a href="#inicio">Inicio</a><a href="#tendencia">Top</a><a href="#acceso">NFC</a><a href="#aura">Aura</a><a href="#cuarto">Cuarto</a><a href="#carta">Carta</a><a href="#cuenta">Cuenta</a>
 </nav>
 
@@ -728,22 +742,39 @@ function renderWalletFlow(){
   $('#walletPass').classList.toggle('added',added);
   $('#walletState').textContent=state.identified
     ?'Identificado por '+state.accessMethod+' · Aura activa'
-    :added?'Guardado en Wallet · listo para tocar NFC':'Pase todavía no guardado';
-  $('#addWalletBtn').textContent=added?'Pase guardado en Wallet':'Agregar a Wallet';
+    :added?'Pase real guardado · Solo prueba':'Pase todavía no guardado';
+  $('#addWalletBtn').textContent=added?'Volver a guardar en Google Wallet':'Agregar a Google Wallet';
 }
-function addToWallet(){
-  walletPass={added:true,hotel:hotel().name,villa:villa(),guest:guest(),person:person(),when:new Date().toLocaleString('es-MX')};
-  try{localStorage.setItem('trobbu_wallet_v1',JSON.stringify(walletPass))}catch(e){}
-  const card=$('#walletPass');card.classList.remove('presenting');void card.offsetWidth;card.classList.add('presenting');
-  setTimeout(()=>card.classList.remove('presenting'),900);
-  renderWalletFlow();
-  toast('Pase TROBBU guardado en Wallet para '+villa()+'. Ahora acerque el teléfono al NFC.');
-  auraSay('Su pase de <b>'+villa()+'</b> ya quedó en <b>Wallet</b>. Al llegar, toque el punto NFC de la villa o presente el pase y yo lo reconozco al instante.');
+async function addToWallet(){
+  const btn=$('#addWalletBtn');
+  if(btn.disabled)return;
+  btn.disabled=true;const prev=btn.textContent;btn.textContent='Creando su pase real…';
+  try{
+    const r=await fetch('https://rol-choferes.vercel.app/api/trobbu_wallet',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({hotel:state.hotel,villa:villa(),guest:guest(),person:person()})
+    });
+    const d=await r.json().catch(()=>({}));
+    if(!r.ok||!d.ok||!d.wallet_url)throw new Error(d.estado||'sin pase');
+    walletPass={added:true,real:true,prueba:true,hotel:hotel().name,villa:villa(),guest:guest(),person:person(),codigo:d.codigo||'',when:new Date().toLocaleString('es-MX')};
+    try{localStorage.setItem('trobbu_wallet_v1',JSON.stringify(walletPass))}catch(e){}
+    const card=$('#walletPass');card.classList.remove('presenting');void card.offsetWidth;card.classList.add('presenting');
+    setTimeout(()=>card.classList.remove('presenting'),900);
+    renderWalletFlow();
+    toast('Abriendo Google Wallet: guarde su pase TROBBU de prueba de '+villa()+'.');
+    auraSay('Le creé su <b>pase real de Google Wallet</b> para <b>'+villa()+'</b>, '+hotel().name+'. Dice <b>solo prueba</b>, pero sí queda guardado en su teléfono y su código me abre ya identificada.');
+    location.href=d.wallet_url;
+  }catch(e){
+    toast('No pude crear el pase real ahorita. Inténtelo otra vez en unos segundos.');
+    auraSay('No pude emitir el pase de Wallet en este momento. Su villa y su persona ya están elegidas; toque otra vez <b>Agregar a Google Wallet</b>.');
+  }finally{
+    btn.disabled=false;btn.textContent=prev;renderWalletFlow();
+  }
 }
 function presentWallet(){
   if(!(walletPass&&walletPass.added)){
-    toast('Primero guarde su pase en Wallet. Es un solo toque.');
-    go('acceso');addToWallet();return;
+    toast('Primero toque «Agregar a Google Wallet» y guarde su pase real de prueba.');
+    go('acceso');return;
   }
   const card=$('#walletPass');card.classList.add('presenting');
   setTimeout(()=>{card.classList.remove('presenting');tapNFC(false,'Wallet + NFC');go('aura')},650);
@@ -977,7 +1008,7 @@ function auraReply(raw){
     return 'Claro. Le abro el <b>selector de voz</b>: puede elegirme <b>cálida</b>, <b>serena</b> o <b>grave</b>, probar las voces de su teléfono y ajustar velocidad y tono. Queda guardado para su próxima visita.';
   }
   if(/nfc|wallet|qr|tarjeta|pulsera|pase/.test(q))
-    return 'El flujo es simple: primero guarde su <b>pase TROBBU en Wallet</b> con un toque. Al llegar, acerque el teléfono al <b>punto NFC</b> de su villa o presente el pase; yo reconozco villa y persona sin que se registre otra vez. El <b>QR</b> queda como respaldo. Está en la sección NFC, paso por paso.';
+    return 'El flujo es simple: en el apartado 03 toque <b>Agregar a Google Wallet</b> y guarde su <b>pase TROBBU real</b>; dice <b>solo prueba</b>, pero sí queda en su teléfono con su hotel, villa y persona. Al llegar, acerque el teléfono al <b>punto NFC</b> o presente el pase y yo lo reconozco sin registrarse otra vez. El <b>QR</b> queda como respaldo.';
   if(/agotad|gran reserva|localiza|no hay/.test(q))
     return 'La <b>Gran Reserva edición limitada</b> no está en cava hoy. La localizo con el proveedor más rápido y se la aparto sin cargo hasta que usted la firme en pantalla.';
   if(/pide|quiero|tráeme|traeme|mándame|mandame|una|un |dos|tres/.test(q)){
@@ -1198,22 +1229,63 @@ function resetDemo(){
 
 /* ---------- nav + reveal ---------- */
 const navLinks=$$('#bottomNav a');
-addEventListener('scroll',()=>{
+const NAV_SECTIONS=['inicio','tendencia','acceso','aura','cuarto','carta','cuenta'];
+let navCurrent='';
+function moveNavIndicator(link){
+  const ind=$('#navIndicator');if(!ind||!link)return;
+  ind.style.width=link.offsetWidth+'px';
+  ind.style.transform='translateX('+(link.offsetLeft-6)+'px)';
+}
+function setNav(id){
+  if(id===navCurrent)return;navCurrent=id;
+  navLinks.forEach(a=>{
+    const on=a.getAttribute('href')==='#'+id;
+    a.classList.toggle('on',on);
+    if(on){moveNavIndicator(a);a.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})}
+  });
+}
+let navTicking=false;
+function updateNav(){
+  navTicking=false;
   let current='inicio';
-  ['inicio','acceso','aura','cuarto','carta','cuenta'].forEach(id=>{
+  NAV_SECTIONS.forEach(id=>{
     const el=document.getElementById(id);
     if(el&&el.getBoundingClientRect().top<innerHeight*.45)current=id;
   });
-  navLinks.forEach(a=>{
-    const on=a.getAttribute('href')==='#'+current;
-    if(on&&!a.classList.contains('on'))a.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});
-    a.classList.toggle('on',on);
-  });
+  setNav(current);
+}
+addEventListener('scroll',()=>{
+  if(!navTicking){navTicking=true;requestAnimationFrame(updateNav)}
 },{passive:true});
+addEventListener('resize',()=>{
+  const on=navLinks.find(a=>a.classList.contains('on'));
+  if(on)moveNavIndicator(on);
+},{passive:true});
+navLinks.forEach(a=>a.addEventListener('click',()=>{
+  setNav(a.getAttribute('href').slice(1));
+}));
+requestAnimationFrame(()=>{updateNav();const on=navLinks.find(a=>a.classList.contains('on'));if(on)moveNavIndicator(on)});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.08});
 $$('.reveal').forEach(el=>io.observe(el));
 
 fillHotels();renderTrending();renderFilters();renderCatalog();renderCart();renderRoom();syncIdentity(false);loadVoiceOptions();renderVoiceUI();renderWalletFlow();
+(function abrirDesdeWallet(){
+  try{
+    const q=new URLSearchParams(location.search);
+    if(q.get('wallet')!=='1')return;
+    const h=HOTELS.find(x=>x.id===q.get('hotel'));
+    if(h){state.hotel=h.id;$('#hotelSel').value=h.id;fillVillas();renderTrending()}
+    const v=q.get('villa');
+    if(v&&[...$('#villaSel').options].some(o=>o.value===v))$('#villaSel').value=v;
+    const g=(q.get('guest')||'').trim().slice(0,60);
+    if(g)$('#guestName').value=g;
+    const pe=q.get('person');
+    if(pe&&[...$('#personSel').options].some(o=>o.value===pe))$('#personSel').value=pe;
+    syncIdentity(false);
+    tapNFC(false,'Google Wallet');
+    setTimeout(()=>go('aura'),450);
+  }catch(e){}
+})();
 </script>
 </body>
 </html>
