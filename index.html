@@ -437,6 +437,21 @@ nav.bottom .nav-indicator{background:linear-gradient(150deg,#2e9e62,#17613c);bor
 .eco-scenes button:hover{transform:translateY(-2px);background:var(--jungle);color:#f7ecd2}
 @media(max-width:960px){.service-grid,.eco-devices{grid-template-columns:1fr 1fr}}
 @media(max-width:620px){.service-grid,.eco-platforms,.eco-devices{grid-template-columns:1fr}.services{padding:20px}.eco{padding:20px}}
+
+/* ===== Nav apartados: barra grande, píldora verde redonda, etiquetas completas ===== */
+body{padding-bottom:calc(140px + env(safe-area-inset-bottom))}
+nav.bottom{position:fixed;left:50%;right:auto;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:60;display:flex;justify-content:flex-start;align-items:center;gap:6px;width:min(860px,calc(100vw - 20px - env(safe-area-inset-left) - env(safe-area-inset-right)));max-width:min(860px,calc(100vw - 20px - env(safe-area-inset-left) - env(safe-area-inset-right)));padding:10px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding-inline:10px;scroll-behavior:smooth;border-radius:999px}
+nav.bottom::-webkit-scrollbar{display:none}
+nav.bottom a{flex:0 0 auto;min-height:56px;display:inline-flex;align-items:center;justify-content:center;padding:0 22px;font-size:15px;line-height:1;white-space:nowrap;scroll-snap-align:center;border-radius:999px}
+nav.bottom .nav-indicator{top:10px;height:calc(100% - 20px);border-radius:999px;background:linear-gradient(150deg,#2e9e62,#17613c);transition:transform .55s cubic-bezier(.22,1,.36,1),width .55s cubic-bezier(.22,1,.36,1)}
+#toast{bottom:calc(118px + env(safe-area-inset-bottom))}
+@media(max-width:620px){
+ body{padding-bottom:calc(122px + env(safe-area-inset-bottom))}
+ nav.bottom{left:calc(8px + env(safe-area-inset-left));right:calc(8px + env(safe-area-inset-right));transform:none;width:auto;max-width:none;bottom:calc(12px + env(safe-area-inset-bottom));padding:8px;gap:4px;scroll-padding-inline:8px}
+ nav.bottom a{min-height:56px;padding:0 18px;font-size:15px}
+ nav.bottom .nav-indicator{top:8px;height:calc(100% - 16px)}
+ #toast{bottom:calc(106px + env(safe-area-inset-bottom));max-width:calc(100vw - 24px - env(safe-area-inset-left) - env(safe-area-inset-right))}
+}
 </style>
 </head>
 <body>
@@ -891,7 +906,7 @@ function showView(id){
   VISTAS.forEach(v=>{const el=document.getElementById(v);if(!el)return;const on=v===id;el.classList.toggle('view-on',on);el.setAttribute('aria-hidden',on?'false':'true');if('inert' in el)el.inert=!on});
   document.querySelectorAll('#bottomNav a').forEach(a=>{const on=a.getAttribute('href')==='#'+id;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   const on=document.querySelector('#bottomNav a.on');
-  if(on)requestAnimationFrame(()=>{if(typeof moveNavIndicator==='function')moveNavIndicator(on);on.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})});
+  if(on)requestAnimationFrame(()=>{if(typeof moveNavIndicator==='function')moveNavIndicator(on);if(typeof centerNavLink==='function')centerNavLink(on)});
   document.title='TROBBU Intelligent Experience · '+(VIEW_TITLES[id]||'Servicio a villa');
   if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);
   window.scrollTo(0,0);
@@ -939,6 +954,116 @@ const villa=()=>$('#villaSel').value;
 const guest=()=>$('#guestName').value.trim()||'Familia invitada';
 const person=()=>$('#personSel').value;
 
+/* ---------- sincronización con el servicio TROBBU ---------- */
+const TROBBU_API='https://rol-choferes.vercel.app/api/';
+async function trobbuPost(accion,payload){
+  const r=await fetch(TROBBU_API+accion,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok||d.ok===false)throw new Error('sin respuesta del servicio');
+  return d;
+}
+const trobbuIdentity=()=>({hotel:state.hotel,villa:villa(),guest:guest(),person:person()});
+function trobbuQueueRead(){try{const q=JSON.parse(localStorage.getItem('trobbu_sync_queue_v1')||'[]');return Array.isArray(q)?q:[]}catch(e){return[]}}
+function trobbuQueueWrite(q){try{localStorage.setItem('trobbu_sync_queue_v1',JSON.stringify(q.slice(0,40)))}catch(e){}}
+function trobbuOrdersSave(){try{localStorage.setItem('trobbu_clientes_pedidos_v1',JSON.stringify(orders.slice(0,40)))}catch(e){}}
+function trobbuPedidoPayload(order){
+  return{hotel:order.hotelId,villa:order.villa,guest:order.guest,person:order.person,
+    items:order.items.map(i=>({nombre:i.n,marca:i.brand,cantidad:i.qty,precio:i.p})),
+    total:order.total,propina:order.tip,firma:true,metodo:'wallet'};
+}
+function trobbuShowFolio(order){
+  if(!order||!order.folio)return;
+  const st=$('#orderStatusText'),ins=$('#orderInsight');
+  if(st&&(orders[0]===order||st.textContent.includes(order.id)||st.textContent.includes(order.folio)))
+    st.textContent='Folio '+order.folio+' · Pedido recibido para '+order.villa+'.';
+  if(ins&&orders[0]===order&&!ins.innerHTML.includes(order.folio))
+    ins.innerHTML='<b>Folio '+order.folio+':</b> '+order.items.map(i=>i.qty+' × '+i.n+' ('+i.brand+')').join(', ')+' · '+mxn(order.total)+' · '+order.hotel+' · '+order.when+'.';
+}
+async function trobbuSyncPedido(order){
+  const payload=trobbuPedidoPayload(order);
+  try{
+    const d=await trobbuPost('trobbu_pedido_crear',payload);
+    if(d.folio){order.folio=d.folio;order.estado=d.estado||'recibido';trobbuOrdersSave();trobbuShowFolio(order);
+      toast('Pedido recibido. Folio '+d.folio+'.');}
+    trobbuQueueWrite(trobbuQueueRead().filter(q=>q.orderId!==order.id));
+    return true;
+  }catch(e){
+    const q=trobbuQueueRead().filter(x=>x.orderId!==order.id);
+    q.push({orderId:order.id,payload,queuedAt:new Date().toISOString(),attempts:1});
+    trobbuQueueWrite(q);
+    const st=$('#orderStatusText');
+    if(st&&orders[0]===order)st.textContent='Pedido guardado para '+order.villa+'. Se enviará en cuanto haya conexión.';
+    return false;
+  }
+}
+let trobbuRetrying=false;
+async function trobbuRetryQueue(){
+  if(trobbuRetrying)return;
+  const q=trobbuQueueRead();if(!q.length)return;
+  trobbuRetrying=true;
+  const pending=[];
+  for(const item of q){
+    try{
+      const d=await trobbuPost('trobbu_pedido_crear',item.payload);
+      const order=orders.find(o=>o.id===item.orderId);
+      if(order&&d.folio){order.folio=d.folio;order.estado=d.estado||'recibido';trobbuOrdersSave();trobbuShowFolio(order);
+        toast('Pedido recibido. Folio '+d.folio+'.');}
+    }catch(e){item.attempts=(item.attempts||0)+1;pending.push(item)}
+  }
+  trobbuQueueWrite(pending);
+  trobbuRetrying=false;
+}
+window.addEventListener('online',()=>{trobbuRetryQueue()});
+/* perfil IA */
+let trobbuPerfilTimer=null,trobbuSuppressPerfil=false;
+function trobbuPerfilPayload(){
+  let voz='calida';try{voz=voicePrefs.preset||voz}catch(e){}
+  const trato=iaProfile.style==='auto'?(iaProfile.detected||'cercano'):iaProfile.style;
+  return{...trobbuIdentity(),trato,nombre_preferido:iaProfile.callName||'',
+    gustos:Array.isArray(iaProfile.likes)?iaProfile.likes:[],temperatura:iaProfile.temp,voz};
+}
+function trobbuQueuePerfilGuardar(){
+  if(trobbuSuppressPerfil)return;
+  clearTimeout(trobbuPerfilTimer);
+  trobbuPerfilTimer=setTimeout(()=>{try{trobbuPost('trobbu_perfil_guardar',trobbuPerfilPayload()).catch(()=>{})}catch(e){}},800);
+}
+let trobbuPerfilKey='';
+async function trobbuPerfilLeer(){
+  const id=trobbuIdentity(),key=JSON.stringify(id);
+  if(key===trobbuPerfilKey)return;
+  trobbuPerfilKey=key;
+  try{
+    const d=await trobbuPost('trobbu_perfil_leer',id);
+    if(!d.encontrado||!d.perfil)return;
+    const pf=d.perfil;
+    if(['formal','cercano','casual','directo'].includes(pf.trato)){
+      iaProfile.detected=pf.trato;
+      if(iaProfile.style&&iaProfile.style!=='auto')iaProfile.style=pf.trato;
+    }
+    if(typeof pf.nombre_preferido==='string')iaProfile.callName=pf.nombre_preferido.slice(0,40);
+    if(Array.isArray(pf.gustos))iaProfile.likes=pf.gustos.filter(x=>typeof x==='string').slice(0,4);
+    else if(typeof pf.gustos==='string'&&pf.gustos)iaProfile.likes=pf.gustos.split(',').map(x=>x.trim()).filter(Boolean).slice(0,4);
+    if(Number.isFinite(+pf.temperatura)&&pf.temperatura!=null)iaProfile.temp=+pf.temperatura;
+    if(['calida','serena','grave'].includes(pf.voz)){
+      try{voicePrefs.preset=pf.voz;trobbuSuppressPerfil=true;saveVoicePrefs();trobbuSuppressPerfil=false;renderVoiceUI()}catch(e){trobbuSuppressPerfil=false}
+    }
+    try{localStorage.setItem('trobbu_ia_perfil_v1',JSON.stringify(iaProfile))}catch(e){}
+    if(typeof renderIaProfile==='function')renderIaProfile();
+  }catch(e){trobbuPerfilKey=''}
+}
+let trobbuVillaKey='',trobbuVillaAt=0;
+function trobbuVillaEstado(){
+  const id=trobbuIdentity(),key=JSON.stringify([id.hotel,id.villa,id.person]),now=Date.now();
+  if(key===trobbuVillaKey&&now-trobbuVillaAt<10000)return;
+  trobbuVillaKey=key;trobbuVillaAt=now;
+  trobbuPost('trobbu_villa_estado',{hotel:id.hotel,villa:id.villa,person:id.person}).catch(()=>{});
+}
+let trobbuIdentityTimer=null;
+function trobbuIdentitySync(){
+  clearTimeout(trobbuIdentityTimer);
+  trobbuIdentityTimer=setTimeout(()=>{trobbuPerfilLeer();trobbuVillaEstado()},500);
+}
+
 /* ---------- access / NFC ---------- */
 function fillHotels(){
   $('#hotelSel').innerHTML=HOTELS.map(h=>`<option value="${h.id}">${h.name}</option>`).join('');
@@ -962,7 +1087,8 @@ function syncIdentity(announce=true){
   $('#cartWho').textContent=state.identified
     ?'Pedido para '+person()+' · '+v+'.'
     :'Toque el NFC de su villa.';
-  
+  if(announce)trobbuIdentitySync();
+
 }
 function tapNFC(scroll=false,method='NFC'){
   state.identified=true;state.accessMethod=method;
@@ -972,6 +1098,7 @@ function tapNFC(scroll=false,method='NFC'){
   $('#idText').textContent=hotel().name+' · '+person()+'.';
   $('#phoneText').textContent='Hola. ¿Qué se le antoja?';
   syncIdentity(false);
+  trobbuIdentitySync();
   toast('Bienvenido a '+villa()+'.');
   auraSay('Hola, ya está en <b>'+villa()+'</b>. ¿Qué se le antoja?');vozHumana('saludo');
   renderWalletFlow();
@@ -1187,7 +1314,7 @@ const VOICE_PRESETS={
 };
 let voicePrefs={preset:'calida',voiceURI:'',rate:.96,pitch:1.05};
 try{voicePrefs={...voicePrefs,...JSON.parse(localStorage.getItem('trobbu_aura_voice_v1')||'{}')}}catch(e){}
-function saveVoicePrefs(){try{localStorage.setItem('trobbu_aura_voice_v1',JSON.stringify(voicePrefs))}catch(e){}}
+function saveVoicePrefs(){try{localStorage.setItem('trobbu_aura_voice_v1',JSON.stringify(voicePrefs))}catch(e){}try{trobbuQueuePerfilGuardar()}catch(e){}}
 function systemVoices(){
   try{return speechSynthesis.getVoices()||[]}catch(e){return[]}
 }
@@ -1438,6 +1565,7 @@ function confirmOrder(){
   order.paidWallet=chargeBankWallet(t.total,t.sale,t.tip,order.id);
   orders.unshift(order);
   try{localStorage.setItem('trobbu_clientes_pedidos_v1',JSON.stringify(orders.slice(0,40)))}catch(e){}
+  trobbuSyncPedido(order);
   
   try{
     const closes=JSON.parse(localStorage.getItem('trobbu_aura_closes')||'[]');
@@ -1460,7 +1588,7 @@ function confirmOrder(){
 let iaProfile={learn:true,style:'auto',detected:'cercano',callName:'',likes:[],temp:23};
 try{iaProfile={...iaProfile,...JSON.parse(localStorage.getItem('trobbu_ia_perfil_v1')||'{}')}}catch(e){}
 const STYLE_LABEL={auto:'Aprende sola de cómo habla usted',formal:'Formal · de usted',cercano:'Cercano y cálido',casual:'Casual, como amigos',directo:'Directo y corto'};
-function saveIaProfile(){try{localStorage.setItem('trobbu_ia_perfil_v1',JSON.stringify(iaProfile))}catch(e){}}
+function saveIaProfile(){try{localStorage.setItem('trobbu_ia_perfil_v1',JSON.stringify(iaProfile))}catch(e){}trobbuQueuePerfilGuardar()}
 function effectiveStyle(){return iaProfile.style==='auto'?(iaProfile.detected||'cercano'):iaProfile.style}
 function learnFrom(raw){
   if(!iaProfile.learn)return;
@@ -1668,12 +1796,17 @@ function moveNavIndicator(link){
   ind.style.width=link.offsetWidth+'px';
   ind.style.transform='translateX('+link.offsetLeft+'px)';
 }
+function centerNavLink(link,smooth=true){
+  const nav=$('#bottomNav');if(!nav||!link)return;
+  const left=Math.max(0,link.offsetLeft-(nav.clientWidth-link.offsetWidth)/2);
+  nav.scrollTo({left,behavior:smooth?'smooth':'auto'});
+}
 function setNav(id){
   if(id===navCurrent)return;navCurrent=id;
   navLinks.forEach(a=>{
     const on=a.getAttribute('href')==='#'+id;
     a.classList.toggle('on',on);
-    if(on){moveNavIndicator(a);a.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})}
+    if(on){moveNavIndicator(a);centerNavLink(a)}
   });
 }
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.08});
@@ -1698,8 +1831,11 @@ renderHogar();fillHotels();renderTrending();renderFilters();renderCatalog();rend
     setTimeout(()=>go('aura'),450);
   }catch(e){}
 })();
-window.addEventListener('resize',()=>{const a=document.querySelector('#bottomNav a.on');if(a)moveNavIndicator(a)});
-window.addEventListener('load',()=>{const a=document.querySelector('#bottomNav a.on');if(a)moveNavIndicator(a)});
+window.addEventListener('resize',()=>{const a=document.querySelector('#bottomNav a.on');if(a){moveNavIndicator(a);centerNavLink(a,false)}});
+window.addEventListener('load',()=>{const a=document.querySelector('#bottomNav a.on');if(a){moveNavIndicator(a);centerNavLink(a,false)}trobbuRetryQueue()});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{const a=document.querySelector('#bottomNav a.on');if(a)moveNavIndicator(a)});
+trobbuRetryQueue();
+trobbuIdentitySync();
 </script>
 </body>
 </html>
