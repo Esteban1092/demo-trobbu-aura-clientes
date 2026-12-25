@@ -498,6 +498,36 @@ body.sin-sesion nav.bottom{display:none}body.sin-sesion .head .pill{display:none
 .trobbu-pay-box .note{margin-top:6px}
 #trobbuPaymentRequestButton{margin-top:12px;min-height:48px}
 #trobbuPayEstado{margin-top:10px;font-size:13px;color:var(--muted,#5c6a61)}
+
+/* ===== Fix 2026-12-24 noche: vista visible, nav completa, voz, precios ===== */
+main>.hero.view-on,main>section.view-on{display:block!important;opacity:1!important;visibility:visible!important;transform:none;animation:viewInSeguro .38s cubic-bezier(.22,1,.36,1) both}
+@keyframes viewInSeguro{from{transform:translateY(10px)}to{transform:none}}
+.reveal,.reveal.in{opacity:1!important;transform:none!important}
+.view-on .sec-head,.view-on .trend-head{animation:none!important;opacity:1!important;transform:none!important}
+nav.bottom .nav-indicator{top:0;left:0;height:56px;opacity:0;pointer-events:none;transition:transform .5s cubic-bezier(.22,1,.36,1),width .5s cubic-bezier(.22,1,.36,1),height .5s cubic-bezier(.22,1,.36,1),opacity .2s ease}
+nav.bottom.indicator-ready .nav-indicator{opacity:1}
+nav.bottom:not(.indicator-ready) a.on{background:linear-gradient(150deg,#2e9e62,#17613c);color:#fff}
+nav.bottom a{position:relative;z-index:1}
+.listen-status{margin:14px auto 0;max-width:430px;padding:12px 16px;border-radius:18px;background:rgba(23,64,46,.08);border:1px solid rgba(23,64,46,.16);color:var(--ink);font-weight:800;line-height:1.45;min-height:24px}
+.aura-card.listening .orb{animation-duration:.8s;box-shadow:0 0 0 14px rgba(46,158,98,.18),0 24px 54px rgba(23,97,60,.42)}
+.aura-card.listening .voice-waves i{animation-duration:.45s;background:#2e9e62}
+button[data-listen-btn].listening{background:linear-gradient(150deg,#2e9e62,#17613c)!important;color:#fff!important}
+.ask .mic.listening{background:#17613c;color:#fff}
+.typed-fallback{margin:10px 2px 0;color:var(--muted);font-size:13px;line-height:1.5}
+.price-break{display:block;margin-top:5px;color:var(--muted);font-size:12.5px;font-weight:700;line-height:1.45}
+.carta-euro-note{margin:0 0 16px;padding:14px 16px;border-radius:18px;background:rgba(23,64,46,.08);border:1px solid rgba(23,64,46,.16);line-height:1.55;font-weight:700}
+.split{grid-template-columns:repeat(3,1fr)}
+@media(max-width:620px){
+ body{padding-bottom:calc(176px + env(safe-area-inset-bottom))}
+ nav.bottom{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));grid-auto-rows:50px;gap:4px;padding:8px;overflow:hidden;border-radius:30px;scroll-snap-type:none}
+ nav.bottom a{grid-column:span 4;min-height:50px;padding:0 3px;font-size:12.5px;letter-spacing:-.01em;white-space:nowrap;overflow:visible}
+ nav.bottom a:nth-child(n+7){grid-column:span 5}
+ nav.bottom .nav-indicator{height:50px}
+ #toast{bottom:calc(158px + env(safe-area-inset-bottom))}
+ .split{grid-template-columns:1fr 1fr 1fr}
+}
+@media(max-width:380px){nav.bottom a{font-size:11.5px;padding:0 1px}}
+@media(prefers-reduced-motion:reduce){main>.hero.view-on,main>section.view-on{animation:none!important}nav.bottom .nav-indicator{transition:none}}
 </style>
 </head>
 <body>
@@ -529,7 +559,7 @@ body.sin-sesion nav.bottom{display:none}body.sin-sesion .head .pill{display:none
 </section>
 
 <!-- HERO -->
-<div class="hero" id="inicio"><div class="hero-grid">
+<div class="hero view-on" id="inicio"><div class="hero-grid">
   <div>
     <div class="eyebrow">Tulum · Villa Ceiba</div>
     <h1 id="heroTitle">Bienvenido<br><em>a su villa.</em></h1>
@@ -665,8 +695,9 @@ body.sin-sesion nav.bottom{display:none}body.sin-sesion .head .pill{display:none
       <div class="voice-waves" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
       <div class="cta" style="justify-content:center">
         <button class="btn btn-dark" onclick="speakAura()">Escucharla</button>
-        <button class="btn btn-soft" onclick="listenAura()">Hablarle</button>
+        <button class="btn btn-soft" type="button" data-listen-btn aria-pressed="false" onclick="listenAura()">Hablarle</button>
       </div>
+      <p class="listen-status" id="listenStatus" aria-live="polite">Toque «Hablarle» y diga su pedido. También puede escribirlo en el chat.</p>
       <div class="voice-box" id="voiceBox">
         <div class="eyebrow">Selector de voz</div>
         <h4>Su voz</h4>
@@ -706,10 +737,11 @@ body.sin-sesion nav.bottom{display:none}body.sin-sesion .head .pill{display:none
         <button onclick="openVoiceSelector()">Cambiar tu voz</button>
       </div>
       <form class="ask" onsubmit="submitAsk(event)">
-        <input id="askInput" placeholder="Escríbale… ej. dos tintos" autocomplete="off">
-        <button type="button" class="mic" onclick="listenAura()" aria-label="Hablar con la IA">Voz</button>
+        <input id="askInput" placeholder="O escríbale aquí… ej. quiero tacos" autocomplete="off" aria-label="Escribirle a la IA">
+        <button type="button" class="mic" data-listen-btn aria-pressed="false" onclick="listenAura()" aria-label="Hablar con la IA">Voz</button>
         <button type="submit">Enviar</button>
       </form>
+      <p class="typed-fallback">Si no le escucha, escríbale aquí y toque Enviar. La IA responde igual.</p>
     </div>
   </div>
 </section>
@@ -801,7 +833,7 @@ body.sin-sesion nav.bottom{display:none}body.sin-sesion .head .pill{display:none
           <button onclick="askAura('tengo calor, baja el clima')">Tengo calor</button>
           <button onclick="askAura('pon música tranquila')">Música tranquila</button>
           <button onclick="askAura('no molestar')">No molestar</button>
-          <button onclick="listenAura()">Hablarle</button>
+          <button type="button" data-listen-btn aria-pressed="false" onclick="listenAura()">Hablarle</button>
         </div>
         <p class="note" id="roomStatus"></p>
       </div>
@@ -850,6 +882,7 @@ body.sin-sesion nav.bottom{display:none}body.sin-sesion .head .pill{display:none
 <section id="carta" class="reveal">
   <div class="sec-head"><div class="eyebrow">Carta</div><h2>Servicio a villa</h2>
   <div class="cta" style="margin-top:14px"><button class="btn btn-dark" onclick="vozHumana('carta')">Escuchar la carta</button></div></div>
+  <p class="carta-euro-note">Botellas por ruta La Europea: precio del sistema + servicio TROBBU 10% si está en cava, 15% si se localiza urgente. El precio final se ve antes de firmar.</p>
   <label class="catalog-search" for="catalogSearch">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2.4"/><path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
     <input id="catalogSearch" type="search" placeholder="Busque vino, una marca, toallas…" autocomplete="off" oninput="setCatalogSearch(this.value)">
@@ -966,7 +999,8 @@ body.sin-sesion nav.bottom{display:none}body.sin-sesion .head .pill{display:none
         <button data-tip="15" class="on">15%</button><button data-tip="20">20%</button>
       </div>
       <div class="split">
-        <div><span>Venta</span><b id="splitSale">$0</b></div>
+        <div><span>Productos</span><b id="splitBase">$0</b></div>
+        <div><span>Servicio TROBBU</span><b id="splitServicio">$0</b></div>
         <div><span>Propina</span><b id="splitTip">$0</b></div>
       </div>
       <div class="trobbu-pay-box" id="trobbuPayBox">
@@ -1063,7 +1097,7 @@ body.sin-sesion nav.bottom{display:none}body.sin-sesion .head .pill{display:none
 </footer>
 
 <nav class="bottom" id="bottomNav" aria-label="Apartados"><span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
-  <a href="#inicio">Servicios</a><a href="#tendencia">Top</a><a href="#acceso">NFC</a><a href="#aura">IA</a><a href="#aprende">Aprende</a><a href="#cuarto">Hogar</a><a href="#carta">Carta</a><a href="#perfil">Perfil</a><a href="#wallet">Wallet</a>
+  <a href="#inicio" class="on" aria-current="page">Servicios</a><a href="#tendencia">Top</a><a href="#acceso">NFC</a><a href="#aura">IA</a><a href="#aprende">Aprende</a><a href="#cuarto">Hogar</a><a href="#carta">Carta</a><a href="#perfil">Perfil</a><a href="#wallet">Wallet</a>
 </nav>
 
 <div class="modal" id="signModal" role="dialog" aria-modal="true" aria-labelledby="signTitle">
@@ -1083,6 +1117,36 @@ body.sin-sesion nav.bottom{display:none}body.sin-sesion .head .pill{display:none
 </div>
 <div id="toast"><span class="check">✓</span><span id="toastText"></span></div>
 
+<script>
+/* Vista inicial segura: corre antes del script principal (grande) para que
+   ningun apartado quede en blanco si el principal tarda o falla en Android. */
+(function(){
+  var V=['login','inicio','tendencia','acceso','aura','aprende','cuarto','carta','perfil','cuenta','wallet'];
+  function sesion(){try{var x=JSON.parse(localStorage.getItem('trobbu_cliente_sesion_v1')||'null');return !!(x&&x.nombre&&x.correo)}catch(e){return false}}
+  function mostrar(id){
+    if(V.indexOf(id)<0)id='inicio';
+    if(id!=='login'&&!sesion())id='login';
+    document.body.classList.toggle('sin-sesion',id==='login');
+    V.forEach(function(v){var el=document.getElementById(v);if(!el)return;var on=v===id;
+      el.classList.toggle('view-on',on);el.setAttribute('aria-hidden',on?'false':'true');
+      if('inert' in el)el.inert=!on;});
+    document.querySelectorAll('#bottomNav a').forEach(function(a){
+      var on=a.getAttribute('href')==='#'+id;a.classList.toggle('on',on);
+      if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+    if(location.hash!=='#'+id){try{history.replaceState(null,'','#'+id)}catch(e){}}
+  }
+  window.__trobbuMostrarVista=mostrar;
+  mostrar((location.hash||'#inicio').slice(1));
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;
+    var id=a.getAttribute('href').slice(1);
+    if(V.indexOf(id)>=0&&typeof window.showView!=='function'){e.preventDefault();mostrar(id);window.scrollTo(0,0);}
+  });
+  window.addEventListener('hashchange',function(){
+    if(typeof window.showView!=='function')mostrar((location.hash||'#inicio').slice(1));
+  });
+})();
+</script>
 <script>
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const mxn=n=>'$'+Math.round(n).toLocaleString('es-MX');
@@ -1118,7 +1182,8 @@ function vozHumana(k){
 function desbloquearVoz(){
   if(vozDesbloqueada)return;vozDesbloqueada=true;
   try{const AC=window.AudioContext||window.webkitAudioContext;if(AC){const ctx=new AC();if(ctx.state==='suspended')ctx.resume()}}catch(e){}
-  Object.keys(VOZ_HUMANA).forEach(k=>{if(!vozPool[k]){const a=new Audio(VOZ_HUMANA[k]);a.preload='auto';vozPool[k]=a;try{a.load()}catch(e){}}});
+  /* Sin precargar todos los clips: en Android eso competia con el microfono.
+     Cada clip vive en memoria y se crea al primer uso, respuesta inmediata. */
   try{if('speechSynthesis' in window){const u=new SpeechSynthesisUtterance('');u.volume=0;speechSynthesis.speak(u);speechSynthesis.getVoices()}}catch(e){}
 }
 document.addEventListener('pointerdown',desbloquearVoz,{once:true});
@@ -1132,7 +1197,7 @@ function showView(id){
   VISTAS.forEach(v=>{const el=document.getElementById(v);if(!el)return;const on=v===id;el.classList.toggle('view-on',on);el.setAttribute('aria-hidden',on?'false':'true');if('inert' in el)el.inert=!on});
   document.querySelectorAll('#bottomNav a').forEach(a=>{const on=a.getAttribute('href')==='#'+id;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   const on=document.querySelector('#bottomNav a.on');
-  if(on)requestAnimationFrame(()=>{if(typeof moveNavIndicator==='function')moveNavIndicator(on);if(typeof centerNavLink==='function')centerNavLink(on)});
+  if(on)requestAnimationFrame(()=>requestAnimationFrame(()=>{if(typeof moveNavIndicator==='function')moveNavIndicator(on);if(typeof centerNavLink==='function')centerNavLink(on)}));
   document.title='TROBBU Intelligent Experience · '+(VIEW_TITLES[id]||'Servicio a villa');
   if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);
   window.scrollTo(0,0);
@@ -1171,6 +1236,17 @@ const ITEMS=[
  {id:'masaje',cat:'Experiencias',n:'Masaje en villa 60 minutos',brand:'Spa TROBBU',d:'Sin salir de su villa, con aromaterapia de la selva.',p:1600,g:'linear-gradient(150deg,#2e6b4f,#0b241a)',ok:true},
  {id:'amenidades',cat:'Amenidades',n:'Kit de amenidades premium',brand:'TROBBU',d:'Toallas extra, bloqueador, repelente natural y hielo.',p:250,g:'linear-gradient(150deg,#4a4a6b,#1d1d33)',ok:true}
 ];
+/* Precios botella ruta La Europea: precio del sistema + servicio TROBBU.
+   10% botella en cava, 15% si se localiza urgente. Sin afirmar integracion
+   en vivo con La Europea: el precio final siempre se ve antes de firmar. */
+function servicioPct(it){return it&&it.cat==='Vinos'?(it.ok?10:15):0}
+function servicioMonto(it){return Math.round(it.p*servicioPct(it)/100)}
+function precioFinal(it){return it.p+servicioMonto(it)}
+function precioBreak(it){
+  const pct=servicioPct(it);
+  return pct?('Botella '+mxn(it.p)+' + servicio TROBBU '+pct+'% '+mxn(servicioMonto(it))+' = final')
+            :'Precio final';
+}
 const state={hotel:'tulum',identified:false,tip:15,filter:'Todo',search:'',ownerHotel:'tulum',accessMethod:''};
 const cart=new Map();
 let orders=[];
@@ -1194,8 +1270,8 @@ function trobbuQueueWrite(q){try{localStorage.setItem('trobbu_sync_queue_v1',JSO
 function trobbuOrdersSave(){try{localStorage.setItem('trobbu_clientes_pedidos_v1',JSON.stringify(orders.slice(0,40)))}catch(e){}}
 function trobbuPedidoPayload(order){
   return{hotel:order.hotelId,villa:order.villa,guest:order.guest,person:order.person,
-    items:order.items.map(i=>({id:i.id||'',nombre:i.n,marca:i.brand,cantidad:i.qty,precio:i.p})),
-    total:order.total,propina:order.tip,tip_pct:order.tipPct,firma:true,
+    items:order.items.map(i=>({id:i.id||'',nombre:i.n,marca:i.brand,cantidad:i.qty,precio:i.p,precio_base:i.precio_base,servicio_pct:i.servicio_pct,servicio:i.servicio})),
+    total:order.total,propina:order.tip,tip_pct:order.tipPct,subtotal:order.subtotal,servicio:order.servicio,firma:true,
     metodo:order.metodoPago||'wallet',
     pago_estado:order.pago_estado||'por_pagar',
     pago_intent_id:order.pago_intent_id||undefined};
@@ -1422,6 +1498,7 @@ $('#guestName').addEventListener('input',()=>syncIdentity(false));
 
 /* ---------- la IA ---------- */
 const msgs=$('#msgs');
+function escapeHtml(t){return String(t||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function addMsg(html,me=false){const d=document.createElement('div');d.className='msg '+(me?'me':'aura-m');d.innerHTML=html;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d}
 function auraSay(html){addMsg(html)}
 auraSay('Hola, bienvenido a su villa. Pídame lo que se le antoje, o dígame cómo quiere su cuarto.');
@@ -1646,27 +1723,28 @@ if('speechSynthesis' in window){
 
 function auraReply(raw){
   const roomReply=roomCommand(raw);if(roomReply)return{html:roomReply,voz:null,yaHablo:true};
-  const q=raw.toLowerCase(),h=hotel(),st=typeof effectiveStyle==='function'?effectiveStyle():'cercano';
+  const q=normalizeQ(raw),h=hotel(),st=typeof effectiveStyle==='function'?effectiveStyle():'cercano';
   const tono=base=>st==='casual'&&VOZ_HUMANA[base+'_casual']?base+'_casual'
     :st==='formal'&&VOZ_HUMANA[base+'_formal']?base+'_formal'
     :st==='directo'&&VOZ_HUMANA[base+'_directo']?base+'_directo':base;
-  if(/mi cuenta|cuánto llevo|cuanto llevo/.test(q)){setTimeout(()=>go('cuenta'),900);return{html:'Le abro <b>su cuenta</b>: ahí firma y ve su pedido en camino.',voz:'cuenta'}}
+  if(/mi cuenta|cuanto llevo|cuanto va|total de mi pedido/.test(q)){const t=cartTotals();setTimeout(()=>go('cuenta'),900);return{html:t.total>0?('Lleva <b>'+mxn(t.total)+'</b> en su pedido: productos '+mxn(t.subtotal)+', servicio TROBBU '+mxn(t.servicio)+' y propina '+mxn(t.tip)+'. Le abro <b>su cuenta</b> para firmar.'):'Todavía no lleva nada en su pedido. Pídame algo y se lo agrego.',voz:null}}
   if(/tendencia|trending|\btop\b/.test(q))return{html:'En <b>'+h.name+'</b> lo primero que le recomiendo es: <b>'+h.top.map(t=>t[0]+' '+t[1]).join('</b>, <b>')+'</b>. Están en «Top», para pedirlos con un toque.',voz:'tendencia'};
-  if(/más pedido|mas pedido|recomienda/.test(q))return{html:'Le recomiendo empezar con un <b>vino tinto Casa Madero 3V</b> o cenar en la villa con chef privado. Dígame qué se le antoja y se lo agrego.',voz:'recomienda'};
-  if(/cambiar.*voz|otra voz|tu voz|como hablas|cómo hablas/.test(q)){
+  if(/taco/.test(q))return{html:'Claro, le pido <b>tacos</b> a cocina para '+villa()+'. No están en la carta de hoy, así que el equipo le confirma el precio antes de cargarlo. ¿De qué los quiere?',voz:null};
+  if(/mas pedido|recomienda/.test(q))return{html:'Le recomiendo empezar con un <b>vino tinto Casa Madero 3V</b> o cenar en la villa con chef privado. Dígame qué se le antoja y se lo agrego.',voz:'recomienda'};
+  if(/cambiar.*voz|otra voz|tu voz|como hablas/.test(q)){
     setTimeout(openVoiceSelector,900);
     return{html:'Claro. Le abro el <b>selector de voz</b>: puede elegirme <b>cálida</b>, <b>serena</b> o <b>grave</b>. Queda guardado para su próxima visita.',voz:'voz_selector'};
   }
   if(/pagar|pago|banco|saldo|recargar/.test(q))return{html:'Su saldo es <b>'+mxn(bankWallet.balance)+'</b>. Al firmar, su Wallet paga sola.',voz:'saldo'};
   if(/nfc|wallet|qr|tarjeta|pulsera|pase/.test(q))
     return{html:'Acerque su teléfono al <b>NFC que ya tiene su villa</b> para registrarse: yo reconozco al cliente, su villa y la persona que pide. <b>Google Pay y Apple Pay son solo para pagar.</b>',voz:'pase'};
-  if(/agotad|gran reserva|localiza|no hay/.test(q))
+  if(/agotad|gran reserva|localiza/.test(q))
     return{html:'La <b>Gran Reserva edición limitada</b> no está en cava hoy. La localizo con el proveedor más rápido y se la aparto sin cargo hasta que usted la firme en pantalla.',voz:'gran_reserva'};
-  if(/pide|quiero|tráeme|traeme|mándame|mandame|una|un |dos|tres/.test(q)){
+  if(/pide|quiero|traeme|mandame|una botella|un |una |dos|tres/.test(q)){
     const it=addByKeyword(q);
-    if(it)return{html:'Listo, agregué <b>'+it.qty+' × '+it.n+'</b> ('+mxn(it.p*it.qty)+') a su pedido para <b>'+person().toLowerCase()+'</b> en '+villa()+'. Revíselo en «Cuenta», firme y se lo mando.',voz:tono('agregado')};
+    if(it)return{html:'Listo, agregué <b>'+it.qty+' × '+it.n+'</b> ('+mxn(precioFinal(it)*it.qty)+' final'+(servicioPct(it)?', con servicio TROBBU '+servicioPct(it)+'%':'')+') a su pedido para <b>'+person().toLowerCase()+'</b> en '+villa()+'. Revíselo en «Cuenta», firme y se lo mando.',voz:tono('agregado')};
   }
-  if(/hola|buenas/.test(q))return{html:'Hola. Estoy en su villa de <b>'+h.name+'</b>. ¿Le traigo algo de beber, cenamos aquí o le recomiendo lo más pedido en este destino?',voz:tono('hola')};
+  if(/^(hola|buenas|buenos dias|buenas tardes)\b/.test(q))return{html:'Hola. Estoy en su villa de <b>'+h.name+'</b>. ¿Le traigo algo de beber, cenamos aquí o le recomiendo lo más pedido en este destino?',voz:tono('hola')};
   return{html:'Claro. Dígame qué se le antoja o elija en la carta.',voz:tono('claro')};
 }
 function think(q){
@@ -1681,17 +1759,139 @@ function think(q){
   card.classList.remove('thinking');
   $('#auraStatus').textContent='Despierta en su villa. Pídame hablando o elija en la carta.';
 }
-function askAura(q){go('aura');addMsg(q,true);think(q)}
-function submitAsk(e){e.preventDefault();const v=$('#askInput').value.trim();if(!v)return;$('#askInput').value='';addMsg(v,true);think(v)}
+function askAura(q){go('aura');addMsg(escapeHtml(q),true);think(q)}
+function submitAsk(e){e.preventDefault();const v=$('#askInput').value.trim();if(!v)return;$('#askInput').value='';addMsg(escapeHtml(v),true);think(v)}
 function speakAura(){vozHumana('saludo')}
+/* ---------- escucha por voz ----------
+   Causa del fallo anterior: se reproducía el clip «Le escucho» y el
+   micrófono arrancaba 1.1 s después; Esteban hablaba encima del clip,
+   el reconocimiento tomaba la voz de la IA o nada, y al reintentar se
+   repetía el saludo. Ahora: se cancela cualquier voz, NO se reproduce
+   saludo al escuchar y el micrófono arranca en el mismo toque. */
+let escuchaRec=null,escuchaActiva=false,escuchaSesion=0,escuchaTimer=null,escuchaSilencio=null;
+function setEscuchaUI(texto,activa){
+  const st=$('#listenStatus');if(st)st.textContent=texto;
+  const as=$('#auraStatus');if(as&&activa)as.textContent='Escuchando… hable ahora.';
+  const card=$('#auraCard');if(card)card.classList.toggle('listening',!!activa);
+  $$('[data-listen-btn]').forEach(b=>{
+    b.classList.toggle('listening',!!activa);
+    b.setAttribute('aria-pressed',activa?'true':'false');
+    if(b.classList.contains('mic'))b.textContent=activa?'Detener':'Voz';
+    else b.textContent=activa?'Detener':'Hablarle';
+  });
+}
+function limpiarEscucha(){
+  escuchaActiva=false;escuchaRec=null;
+  clearTimeout(escuchaTimer);clearTimeout(escuchaSilencio);
+  escuchaTimer=escuchaSilencio=null;
+}
+function procesarVoz(texto){
+  const t=String(texto||'').replace(/\s+/g,' ').trim();
+  if(!t)return false;
+  setEscuchaUI('Escuché: «'+t+'»',false);
+  const inp=$('#askInput');if(inp)inp.value='';
+  addMsg(escapeHtml(t),true);
+  think(t);
+  return true;
+}
+function falloEscucha(mensaje,hablar=true){
+  setEscuchaUI(mensaje,false);
+  toast(mensaje);
+  const inp=$('#askInput');if(inp)inp.focus({preventScroll:true});
+  if(hablar)vozHumana('no_escucha');
+}
 function listenAura(){
+  go('aura');
+  /* Segundo toque = detener. Si ya se oyó algo, se procesa eso. */
+  if(escuchaActiva&&escuchaRec){
+    const rec=escuchaRec;rec._manual=true;
+    try{rec.stop()}catch(e){}
+    return;
+  }
+  desbloquearVoz();
+  detenerVoz(); /* corta saludo/respuesta anterior ANTES de escuchar */
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!SR){toast('Este navegador no permite dictado por voz. Escríbale a la IA o elija en la carta.');vozHumana('sin_dictado');go('aura');return}
-  const r=new SR();r.lang='es-MX';r.interimResults=false;
-  toast('La IA lo escucha… hable ahora.');vozHumana('escucha');
-  r.onresult=e=>{const t=e.results[0][0].transcript;addMsg(t,true);think(t)};
-  r.onerror=()=>{toast('No pude escucharle. Inténtelo de nuevo o escríbale a la IA.');vozHumana('no_escucha')};
-  setTimeout(()=>{try{r.start()}catch(e){}},1100);
+  if(!SR){
+    falloEscucha('Este navegador no permite dictado por voz. Escríbale a la IA aquí abajo.',false);
+    vozHumana('sin_dictado');
+    return;
+  }
+  const sesion=++escuchaSesion;
+  const r=new SR();
+  r.lang='es-MX';
+  r.interimResults=true;   /* texto en vivo mientras habla */
+  r.continuous=false;      /* un comando por toque, como Alexa */
+  r.maxAlternatives=3;
+  let finalTxt='',interinoTxt='',respondio=false,errorTxt='';
+  escuchaRec=r;escuchaActiva=true;
+  setEscuchaUI('Escuchando: hable ahora…',true);
+  const terminar=(texto)=>{
+    if(respondio||sesion!==escuchaSesion)return;
+    respondio=true;
+    const t=String(texto||finalTxt||interinoTxt||'').trim();
+    limpiarEscucha();
+    try{r.abort()}catch(e){}
+    if(t)procesarVoz(t);
+    else if(errorTxt)falloEscucha(errorTxt);
+    else falloEscucha('No le escuché. Toque «Hablarle» otra vez y hable cerca del teléfono, o escríbale aquí abajo.');
+  };
+  r.onstart=()=>{
+    if(sesion!==escuchaSesion)return;
+    setEscuchaUI('Escuchando: hable ahora…',true);
+    clearTimeout(escuchaTimer);
+    escuchaTimer=setTimeout(()=>terminar(),12000); /* sin voz: reintento claro */
+  };
+  r.onaudiostart=()=>{if(sesion===escuchaSesion)setEscuchaUI('Escuchando: hable ahora…',true)};
+  r.onspeechstart=()=>{if(sesion===escuchaSesion)setEscuchaUI('Escuchando…',true)};
+  r.onresult=e=>{
+    if(sesion!==escuchaSesion||respondio)return;
+    let interino='';
+    for(let i=e.resultIndex;i<e.results.length;i++){
+      const res=e.results[i];
+      const txt=(res[0]&&res[0].transcript||'').trim();
+      if(!txt)continue;
+      if(res.isFinal)finalTxt=(finalTxt+' '+txt).trim();
+      else interino=(interino+' '+txt).trim();
+    }
+    interinoTxt=interino||interinoTxt;
+    const vivo=(finalTxt+' '+interino).trim()||interinoTxt;
+    if(vivo){
+      setEscuchaUI('Escuchando: «'+vivo+'»',true);
+      const inp=$('#askInput');if(inp)inp.value=vivo;
+    }
+    /* Android a veces no manda final: si deja de llegar texto, se usa
+       lo último oído en vez de perder el comando. */
+    clearTimeout(escuchaSilencio);
+    escuchaSilencio=setTimeout(()=>terminar(),2600);
+    if(finalTxt)terminar(finalTxt); /* respuesta inmediata, sin esperar onend */
+  };
+  r.onerror=e=>{
+    if(sesion!==escuchaSesion||respondio)return;
+    const err=(e&&e.error)||'';
+    if(err==='aborted'&&r._manual){terminar();return}
+    if(err==='not-allowed'||err==='service-not-allowed')
+      errorTxt='El micrófono está bloqueado. Permítalo en el candado del navegador, o escríbale a la IA aquí abajo.';
+    else if(err==='no-speech')
+      errorTxt='No le escuché. Toque «Hablarle» otra vez y hable cerca del teléfono, o escríbale aquí abajo.';
+    else if(err==='audio-capture')
+      errorTxt='No encontré micrófono en este teléfono. Escríbale a la IA aquí abajo.';
+    else if(err==='network')
+      errorTxt='La escucha necesita conexión y falló. Revise su internet o escríbale aquí abajo.';
+    else if(err!=='aborted')
+      errorTxt='No pude escucharle. Toque «Hablarle» para reintentar, o escríbale aquí abajo.';
+    /* onend llega después y cierra con el mensaje correcto. */
+    setTimeout(()=>terminar(),350);
+  };
+  r.onend=()=>{
+    if(sesion!==escuchaSesion||respondio)return;
+    terminar();
+  };
+  try{
+    r.start(); /* en el mismo gesto del toque, sin espera ni saludo */
+  }catch(e){
+    limpiarEscucha();
+    falloEscucha('No pude abrir el micrófono. Toque «Hablarle» para reintentar, o escríbale aquí abajo.');
+  }
 }
 
 
@@ -1715,9 +1915,9 @@ function renderTrending(){
     const desc=item?item.d:'Favorito de los huéspedes en '+h.name+'. Pídaselo a la IA y se lo trae a su villa.';
     const grad=item?item.g:TREND_GRADIENTS[i%TREND_GRADIENTS.length];
     const action=item&&item.ok
-      ?`<span class="price">${mxn(item.p)}</span><button class="mini" onclick="addToCart('${item.id}')">Agregar</button>`
+      ?`<span class="price">${mxn(precioFinal(item))}<small class="price-break">${precioBreak(item)}</small></span><button class="mini" onclick="addToCart('${item.id}')">Agregar</button>`
       :item
-        ?`<span class="price">${mxn(item.p)}</span><button class="mini" onclick="askAura('Localiza la Gran Reserva')">Localizar</button>`
+        ?`<span class="price">${mxn(precioFinal(item))}<small class="price-break">${precioBreak(item)}</small></span><button class="mini" onclick="askAura('Localiza la Gran Reserva')">Localizar</button>`
         :`<span class="price">A su villa</span><button class="mini" onclick="askAura('Quiero ${name.replace(/'/g,'')}')">Pedir a la IA</button>`;
     return `<article class="trend-card glass" style="animation-delay:${i*90}ms">
       <div class="trend-art" style="background:${grad}"><span class="trend-rank">${i+1}</span><span class="trend-badge">Tendencia</span></div>
@@ -1752,7 +1952,7 @@ function renderCatalog(){
      ${it.ok?'':`<div class="sad-mini">${sadFace(26)}<span>Este artículo no está disponible o no se encuentra por el momento.</span></div>`}
      <div class="brandline">${it.cat} · ${it.brand}</div>
      <h3>${it.n}</h3><p>${it.d}</p>
-     <div class="meta"><span class="price">${mxn(it.p)}</span>
+     <div class="meta"><span class="price">${mxn(precioFinal(it))}<small class="price-break">${precioBreak(it)}</small></span>
      ${it.ok?`<button class="mini" onclick="addToCart('${it.id}')">Agregar</button>`
             :`<button class="mini" onclick="locateItem('${it.id}')">Localizarlo rápido</button>`}
      </div></article>`).join('');
@@ -1775,19 +1975,23 @@ function changeQty(id,d){
 }
 function cartItems(){return [...cart.entries()].map(([id,qty])=>({...ITEMS.find(i=>i.id===id),qty}))}
 function cartTotals(){
-  const subtotal=cartItems().reduce((a,i)=>a+i.p*i.qty,0);
-  const tip=Math.round(subtotal*state.tip/100);
-  return{subtotal,tip,total:subtotal+tip,sale:subtotal};
+  const items=cartItems();
+  const subtotal=items.reduce((a,i)=>a+i.p*i.qty,0);
+  const servicio=items.reduce((a,i)=>a+servicioMonto(i)*i.qty,0);
+  const sale=subtotal+servicio;
+  const tip=Math.round(sale*state.tip/100);
+  return{subtotal,servicio,sale,tip,total:sale+tip};
 }
 function renderCart(){
   const items=cartItems(),t=cartTotals();
   $('#cartRows').innerHTML=items.length?items.map(i=>`
-    <div class="cart-row"><div><b>${i.n}</b><small>${i.brand} · ${i.cat} · para ${person().toLowerCase()}</small></div>
+    <div class="cart-row"><div><b>${i.n}</b><small>${i.brand} · ${i.cat} · para ${person().toLowerCase()}${servicioPct(i)?' · botella '+mxn(i.p)+' + servicio TROBBU '+servicioPct(i)+'%':''}</small></div>
     <div class="qty"><button onclick="changeQty('${i.id}',-1)" aria-label="Quitar uno">−</button><b>${i.qty}</b><button onclick="changeQty('${i.id}',1)" aria-label="Agregar uno">+</button></div>
-    <b class="line-total">${mxn(i.p*i.qty)}</b></div>`).join('')
+    <b class="line-total">${mxn(precioFinal(i)*i.qty)}</b></div>`).join('')
     :'<p class="note">Su pedido está vacío. Pídale a la IA o agregue algo de la carta.</p>';
   $('#cartTotal').textContent=mxn(t.total);
-  $('#splitSale').textContent=mxn(t.sale);
+  if($('#splitBase'))$('#splitBase').textContent=mxn(t.subtotal);
+  if($('#splitServicio'))$('#splitServicio').textContent=mxn(t.servicio);
   $('#splitTip').textContent=mxn(t.tip);
   syncIdentity(false);
   if(typeof trobbuPagoActualizarMonto==='function')trobbuPagoActualizarMonto();
@@ -1812,7 +2016,7 @@ function openSign(){
   if(!state.identified){toast('Primero acerque su teléfono al NFC para identificar su villa.');vozHumana('firmar_sin_nfc');tapNFC(true);return}
   const t=cartTotals();
   $('#signTitle').textContent='Pedido para '+villa().split('·')[0].trim()+' · '+mxn(t.total);
-  $('#signText').textContent='Firme con el dedo para cargar '+mxn(t.total)+' a '+villa()+' ('+hotel().name+'), a nombre de '+person().toLowerCase()+'. Se paga con '+(typeof metodoPagoNombre==='function'?metodoPagoNombre():'su Wallet TROBBU')+': venta '+mxn(t.sale)+' a TROBBU y propina '+mxn(t.tip)+' al equipo.';
+  $('#signText').textContent='Firme con el dedo para cargar '+mxn(t.total)+' a '+villa()+' ('+hotel().name+'), a nombre de '+person().toLowerCase()+'. Se paga con '+(typeof metodoPagoNombre==='function'?metodoPagoNombre():'su Wallet TROBBU')+': productos '+mxn(t.subtotal)+', servicio TROBBU '+mxn(t.servicio)+' y propina '+mxn(t.tip)+' al equipo. Precio final '+mxn(t.total)+'.';
   clearSign();const prb=$('#trobbuPaymentRequestButton'),slot=$('#signPaySlot');if(prb&&slot)slot.appendChild(prb);$('#signModal').classList.add('open');
 }
 function closeSign(){$('#signModal').classList.remove('open');const prb=$('#trobbuPaymentRequestButton'),box=$('#trobbuPayBox');if(prb&&box)box.appendChild(prb)}
@@ -1830,8 +2034,8 @@ function finalizarPedido(pago){
     when:new Date().toLocaleString('es-MX'),
     hotel:hotel().name,hotelId:state.hotel,villa:villa(),guest:guest(),person:person(),
     accessMethod:state.accessMethod||'NFC',
-    items:items.map(i=>({id:i.id,n:i.n,brand:i.brand,cat:i.cat,qty:i.qty,p:i.p})),
-    sale:t.sale,tip:t.tip,tipPct:state.tip,total:t.total,
+    items:items.map(i=>({id:i.id,n:i.n,brand:i.brand,cat:i.cat,qty:i.qty,p:precioFinal(i),precio_base:i.p,servicio_pct:servicioPct(i),servicio:servicioMonto(i)})),
+    sale:t.sale,subtotal:t.subtotal,servicio:t.servicio,tip:t.tip,tipPct:state.tip,total:t.total,
     pago_estado:pago?'pagado':'por_pagar',
     pago_intent_id:pago?pago.payment_intent_id:undefined,
     metodoPago:pago?pago.metodo:undefined
@@ -2247,12 +2451,15 @@ const navLinks=$$('#bottomNav a');
 const NAV_SECTIONS=['inicio','tendencia','acceso','aura','aprende','cuarto','carta','cuenta','wallet'];
 let navCurrent='';
 function moveNavIndicator(link){
-  const ind=$('#navIndicator');if(!ind||!link)return;
+  const ind=$('#navIndicator'),nav=$('#bottomNav');if(!ind||!link||!nav)return;
   ind.style.width=link.offsetWidth+'px';
-  ind.style.transform='translateX('+link.offsetLeft+'px)';
+  ind.style.height=link.offsetHeight+'px';
+  ind.style.transform='translate('+link.offsetLeft+'px,'+link.offsetTop+'px)';
+  nav.classList.add('indicator-ready');
 }
 function centerNavLink(link,smooth=true){
   const nav=$('#bottomNav');if(!nav||!link)return;
+  if(nav.scrollWidth<=nav.clientWidth+2)return; /* movil: dos filas, nada cortado */
   const left=Math.max(0,link.offsetLeft-(nav.clientWidth-link.offsetWidth)/2);
   nav.scrollTo({left,behavior:smooth?'smooth':'auto'});
 }
@@ -2443,7 +2650,8 @@ showView=function(id){_showViewPerfil(id);if(id==='perfil')renderPerfil()};
 aplicarWalletPrefs();
 prefillLogin();
 if(aplicarSesion(false)){
-  if((location.hash||'#inicio')==='#login')showView('inicio');
+  const destino=(location.hash||'#inicio').slice(1);
+  showView(destino==='login'?'inicio':destino);
 }else{
   showView('login');
 }
