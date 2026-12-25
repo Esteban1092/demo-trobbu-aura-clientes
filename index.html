@@ -727,9 +727,13 @@ nav.bottom .nav-indicator{height:56px;border-radius:999px}
         </div>
         <div class="wallet-actions">
           <button class="btn btn-gold" id="addWalletBtn" onclick="addToWallet()">Agregar a Google Wallet</button>
+          <a class="btn btn-gold" id="walletOpenLink" href="#" target="_self" rel="noopener" style="display:none;text-align:center;text-decoration:none">Abrir pase en Google Wallet</a>
+          <button class="btn btn-soft" id="walletCopyBtn" onclick="copyWalletLink()" style="display:none">Copiar enlace del pase</button>
+          <button class="btn btn-dark" id="walletConfirmBtn" onclick="confirmWalletSaved()" style="display:none">Ya lo guardé en Wallet</button>
           <button class="btn btn-dark" onclick="presentWallet()">Presentar pase · Tocar NFC</button>
           <button class="btn btn-soft" onclick="togglePass()">Ver QR de respaldo</button>
         </div>
+        <p id="walletHelp" style="display:none;margin-top:12px;line-height:1.5">Si Google Wallet no se abre solo, toque <b>Abrir pase en Google Wallet</b>. Ábralo en Chrome con la misma cuenta de Google; si Google dice que el pase es de prueba, esa cuenta debe estar autorizada como probadora.</p>
         
       </div>
       <div class="pass" id="pass">
@@ -1668,34 +1672,60 @@ function renderWalletFlow(){
   $('#walletPass').classList.toggle('added',added);
   $('#walletState').textContent=state.identified
     ?'Identificado por '+state.accessMethod+' · la IA activa'
-    :added?'Pase guardado':'Pase todavía no guardado';
+    :added?'Pase guardado':(walletPass&&walletPass.pending?'Pase creado · falta guardarlo en Google Wallet':'Pase todavía no guardado');
   $('#addWalletBtn').textContent=added?'Volver a guardar en Google Wallet':'Agregar a Google Wallet';
 }
+let walletUrlPendiente='';
 async function addToWallet(){
   const btn=$('#addWalletBtn');
   if(btn.disabled)return;
-  btn.disabled=true;const prev=btn.textContent;btn.textContent='Creando su pase real…';
+  btn.disabled=true;const prev=btn.textContent;btn.textContent='Creando su pase…';
+  const help=$('#walletHelp');if(help)help.style.display='none';
   try{
+    const ctl=new AbortController();const timer=setTimeout(()=>ctl.abort(),15000);
     const r=await fetch('https://rol-choferes.vercel.app/api/trobbu_wallet',{
-      method:'POST',headers:{'Content-Type':'application/json'},
+      method:'POST',headers:{'Content-Type':'application/json'},signal:ctl.signal,
       body:JSON.stringify({hotel:state.hotel,villa:villa(),guest:guest(),person:person()})
-    });
+    }).finally(()=>clearTimeout(timer));
     const d=await r.json().catch(()=>({}));
-    if(!r.ok||!d.ok||!d.wallet_url)throw new Error(d.estado||'sin pase');
-    walletPass={added:true,real:true,hotel:hotel().name,villa:villa(),guest:guest(),person:person(),codigo:d.codigo||'',when:new Date().toLocaleString('es-MX')};
+    if(!r.ok||!d.ok||!d.wallet_url||!/^https:\/\/pay\.google\.com\//.test(d.wallet_url))
+      throw new Error(d.estado||('HTTP '+r.status));
+    walletUrlPendiente=d.wallet_url;
+    walletPass={added:false,pending:true,real:true,hotel:hotel().name,villa:villa(),guest:guest(),person:person(),codigo:d.codigo||'',when:new Date().toLocaleString('es-MX')};
     try{localStorage.setItem('trobbu_wallet_v1',JSON.stringify(walletPass))}catch(e){}
-    const card=$('#walletPass');card.classList.remove('presenting');void card.offsetWidth;card.classList.add('presenting');
-    setTimeout(()=>card.classList.remove('presenting'),900);
+    const link=$('#walletOpenLink');
+    link.href=d.wallet_url;link.style.display='block';
+    $('#walletCopyBtn').style.display='block';
+    $('#walletConfirmBtn').style.display='block';
+    if(help)help.style.display='block';
+    $('#walletState').textContent='Pase creado · falta guardarlo en Google Wallet';
     renderWalletFlow();
-    toast('Abriendo Google Wallet: guarde su pase TROBBU de '+villa()+'.');
-    auraSay('Su pase de <b>'+villa()+'</b> quedó guardado.');vozHumana('wallet');
-    location.href=d.wallet_url;
+    toast('Pase creado. Abriendo Google Wallet…');
+    // Anchor click en la misma pestaña: Android Chrome lo entrega a Wallet
+    // sin popup que el navegador pueda bloquear.
+    link.click();
   }catch(e){
-    toast('No pude crear el pase real ahorita. Inténtelo otra vez en unos segundos.');
+    const detalle=e&&e.name==='AbortError'?'tardó demasiado':(e&&e.message||'error de red');
+    if(help){help.style.display='block';help.innerHTML='No se pudo crear el pase ('+escapeHtml(detalle)+'). Revise su internet y toque otra vez <b>Agregar a Google Wallet</b>.'}
+    toast('No pude crear el pase: '+detalle);
     auraSay('No pude guardar su pase. Toque otra vez <b>Agregar a Google Wallet</b>.');vozHumana('pase_error');
   }finally{
     btn.disabled=false;btn.textContent=prev;renderWalletFlow();
   }
+}
+async function copyWalletLink(){
+  if(!walletUrlPendiente){toast('Primero toque «Agregar a Google Wallet».');return}
+  try{await navigator.clipboard.writeText(walletUrlPendiente);toast('Enlace del pase copiado. Péguelo en Chrome.')}
+  catch(e){prompt('Copie el enlace de su pase:',walletUrlPendiente)}
+}
+function confirmWalletSaved(){
+  if(!walletPass){toast('Primero cree su pase.');return}
+  walletPass.added=true;walletPass.pending=false;
+  try{localStorage.setItem('trobbu_wallet_v1',JSON.stringify(walletPass))}catch(e){}
+  $('#walletConfirmBtn').style.display='none';
+  renderWalletFlow();
+  toast('Pase guardado en Google Wallet.');
+  auraSay('Su pase de <b>'+villa()+'</b> quedó guardado.');vozHumana('wallet');
 }
 function presentWallet(){
   if(!(walletPass&&walletPass.added)){
