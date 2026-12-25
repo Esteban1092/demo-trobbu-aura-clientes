@@ -519,15 +519,39 @@ button[data-listen-btn].listening{background:linear-gradient(150deg,#2e9e62,#176
 .split{grid-template-columns:repeat(3,1fr)}
 @media(max-width:620px){
  body{padding-bottom:calc(176px + env(safe-area-inset-bottom))}
- nav.bottom{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));grid-auto-rows:50px;gap:4px;padding:8px;overflow:hidden;border-radius:30px;scroll-snap-type:none}
- nav.bottom a{grid-column:span 4;min-height:50px;padding:0 3px;font-size:12.5px;letter-spacing:-.01em;white-space:nowrap;overflow:visible}
- nav.bottom a:nth-child(n+7){grid-column:span 5}
- nav.bottom .nav-indicator{height:50px}
  #toast{bottom:calc(158px + env(safe-area-inset-bottom))}
  .split{grid-template-columns:1fr 1fr 1fr}
 }
 @media(max-width:380px){nav.bottom a{font-size:11.5px;padding:0 1px}}
 @media(prefers-reduced-motion:reduce){main>.hero.view-on,main>section.view-on{animation:none!important}nav.bottom .nav-indicator{transition:none}}
+
+/* ===== Nav como antes: UNA fila movible + sin encimados (2026-12-24 noche) ===== */
+body{padding-bottom:calc(148px + env(safe-area-inset-bottom))}
+main{padding-bottom:28px}
+header{scroll-margin-top:calc(12px + env(safe-area-inset-top))}
+.head{background:rgba(255,250,240,.97)}
+.hero{scroll-margin-top:calc(104px + env(safe-area-inset-top));margin-bottom:26px}
+section{scroll-margin-top:calc(104px + env(safe-area-inset-top))}
+.hero-grid{padding-top:clamp(44px,6vw,64px)}
+.services{margin-bottom:clamp(22px,4vw,38px)}
+.learn-block{margin-top:44px}
+.learn-block .sec-head{margin-bottom:18px}
+nav.bottom{display:flex;flex-wrap:nowrap;justify-content:flex-start;align-items:center;gap:6px;padding:10px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding-inline:10px;scroll-behavior:smooth;border-radius:999px;touch-action:pan-x}
+nav.bottom::-webkit-scrollbar{display:none}
+nav.bottom a{flex:0 0 auto;grid-column:auto;min-height:56px;display:inline-flex;align-items:center;justify-content:center;padding:0 22px;font-size:15px;line-height:1;letter-spacing:0;white-space:nowrap;scroll-snap-align:center;border-radius:999px}
+nav.bottom .nav-indicator{height:56px;border-radius:999px}
+#toast{bottom:calc(118px + env(safe-area-inset-bottom))}
+@media(max-width:620px){
+ body{padding-bottom:calc(132px + env(safe-area-inset-bottom))}
+ .hero{margin-top:18px;scroll-margin-top:calc(92px + env(safe-area-inset-top))}
+ section{scroll-margin-top:calc(92px + env(safe-area-inset-top))}
+ .hero-grid{padding-top:42px;padding-bottom:34px}
+ .nfc-stage{min-height:340px;padding-bottom:18px}
+ nav.bottom{left:calc(8px + env(safe-area-inset-left));right:calc(8px + env(safe-area-inset-right));transform:none;width:auto;max-width:none;bottom:calc(12px + env(safe-area-inset-bottom));padding:8px;gap:4px;scroll-padding-inline:8px}
+ nav.bottom a{min-height:56px;padding:0 19px;font-size:15px}
+ #toast{bottom:calc(106px + env(safe-area-inset-bottom))}
+}
+@media(max-width:380px){nav.bottom a{font-size:15px;padding:0 18px}}
 </style>
 </head>
 <body>
@@ -744,12 +768,7 @@ button[data-listen-btn].listening{background:linear-gradient(150deg,#2e9e62,#176
       <p class="typed-fallback">Si no le escucha, escríbale aquí y toque Enviar. La IA responde igual.</p>
     </div>
   </div>
-</section>
-
-
-
-<!-- IA APRENDE -->
-<section id="aprende" class="reveal">
+<div id="aprende" class="learn-block">
   <div class="sec-head"><div class="eyebrow">A su manera</div><h2>Habla como usted</h2>
   <p>Formal, casual o directo: se acomoda a usted y recuerda sus gustos.</p></div>
   <div class="learn-grid">
@@ -792,6 +811,7 @@ button[data-listen-btn].listening{background:linear-gradient(150deg,#2e9e62,#176
       <p class="note" id="learnNote"></p>
     </div>
   </div>
+</div>
 </section>
 
 <!-- SMART ROOM -->
@@ -1097,7 +1117,7 @@ button[data-listen-btn].listening{background:linear-gradient(150deg,#2e9e62,#176
 </footer>
 
 <nav class="bottom" id="bottomNav" aria-label="Apartados"><span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
-  <a href="#inicio" class="on" aria-current="page">Servicios</a><a href="#tendencia">Top</a><a href="#acceso">NFC</a><a href="#aura">IA</a><a href="#aprende">Aprende</a><a href="#cuarto">Hogar</a><a href="#carta">Carta</a><a href="#perfil">Perfil</a><a href="#wallet">Wallet</a>
+  <a href="#inicio" class="on" aria-current="page">Servicios</a><a href="#tendencia">Top</a><a href="#acceso">NFC</a><a href="#aura">IA</a><a href="#cuarto">Hogar</a><a href="#carta">Carta</a><a href="#perfil">Perfil</a><a href="#wallet">Wallet</a>
 </nav>
 
 <div class="modal" id="signModal" role="dialog" aria-modal="true" aria-labelledby="signTitle">
@@ -1121,9 +1141,10 @@ button[data-listen-btn].listening{background:linear-gradient(150deg,#2e9e62,#176
 /* Vista inicial segura: corre antes del script principal (grande) para que
    ningun apartado quede en blanco si el principal tarda o falla en Android. */
 (function(){
-  var V=['login','inicio','tendencia','acceso','aura','aprende','cuarto','carta','perfil','cuenta','wallet'];
+  var V=['login','inicio','tendencia','acceso','aura','cuarto','carta','perfil','cuenta','wallet'];
   function sesion(){try{var x=JSON.parse(localStorage.getItem('trobbu_cliente_sesion_v1')||'null');return !!(x&&x.nombre&&x.correo)}catch(e){return false}}
   function mostrar(id){
+    if(id==='aprende')id='aura';
     if(V.indexOf(id)<0)id='inicio';
     if(id!=='login'&&!sesion())id='login';
     document.body.classList.toggle('sin-sesion',id==='login');
@@ -1140,7 +1161,7 @@ button[data-listen-btn].listening{background:linear-gradient(150deg,#2e9e62,#176
   document.addEventListener('click',function(e){
     var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;
     var id=a.getAttribute('href').slice(1);
-    if(V.indexOf(id)>=0&&typeof window.showView!=='function'){e.preventDefault();mostrar(id);window.scrollTo(0,0);}
+    if((V.indexOf(id)>=0||id==='aprende')&&typeof window.showView!=='function'){e.preventDefault();mostrar(id);window.scrollTo(0,0);}
   });
   window.addEventListener('hashchange',function(){
     if(typeof window.showView!=='function')mostrar((location.hash||'#inicio').slice(1));
@@ -1188,9 +1209,10 @@ function desbloquearVoz(){
 }
 document.addEventListener('pointerdown',desbloquearVoz,{once:true});
 document.addEventListener('keydown',desbloquearVoz,{once:true});
-const VISTAS=['login','inicio','tendencia','acceso','aura','aprende','cuarto','carta','perfil','cuenta','wallet'];
-const VIEW_TITLES={login:'Bienvenido',inicio:'Servicios',tendencia:'Lo más pedido',acceso:'Su acceso',aura:'TROBBU IA',aprende:'Habla como usted',cuarto:'Su hogar',carta:'Carta',perfil:'Mi perfil',cuenta:'Su pedido',wallet:'Su Wallet TROBBU'};
+const VISTAS=['login','inicio','tendencia','acceso','aura','cuarto','carta','perfil','cuenta','wallet'];
+const VIEW_TITLES={login:'Bienvenido',inicio:'Servicios',tendencia:'Lo más pedido',acceso:'Su acceso',aura:'TROBBU IA',cuarto:'Su hogar',carta:'Carta',perfil:'Mi perfil',cuenta:'Su pedido',wallet:'Su Wallet TROBBU'};
 function showView(id){
+  if(id==='aprende')id='aura';
   if(!VISTAS.includes(id))id='inicio';
   if(id!=='login'&&typeof sesionCliente==='function'&&!sesionCliente())id='login';
   document.body.classList.toggle('sin-sesion',id==='login');
@@ -1206,7 +1228,7 @@ window.addEventListener('hashchange',()=>showView((location.hash||'#inicio').sli
 document.addEventListener('click',e=>{
   const a=e.target.closest('a[href^="#"]');if(!a)return;
   const id=a.getAttribute('href').slice(1);
-  if(VISTAS.includes(id)){e.preventDefault();showView(id)}
+  if(VISTAS.includes(id)||id==='aprende'){e.preventDefault();showView(id)}
 });
 
 let toastTimer;
@@ -2448,7 +2470,7 @@ function ecoScene(name){
 
 /* ---------- nav + reveal ---------- */
 const navLinks=$$('#bottomNav a');
-const NAV_SECTIONS=['inicio','tendencia','acceso','aura','aprende','cuarto','carta','cuenta','wallet'];
+const NAV_SECTIONS=['inicio','tendencia','acceso','aura','cuarto','carta','perfil','wallet'];
 let navCurrent='';
 function moveNavIndicator(link){
   const ind=$('#navIndicator'),nav=$('#bottomNav');if(!ind||!link||!nav)return;
@@ -2459,7 +2481,7 @@ function moveNavIndicator(link){
 }
 function centerNavLink(link,smooth=true){
   const nav=$('#bottomNav');if(!nav||!link)return;
-  if(nav.scrollWidth<=nav.clientWidth+2)return; /* movil: dos filas, nada cortado */
+  if(nav.scrollWidth<=nav.clientWidth+2)return; /* una fila: solo centra si hay scroll */
   const left=Math.max(0,link.offsetLeft-(nav.clientWidth-link.offsetWidth)/2);
   nav.scrollTo({left,behavior:smooth?'smooth':'auto'});
 }
