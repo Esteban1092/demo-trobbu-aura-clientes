@@ -601,7 +601,9 @@ nav.bottom .nav-indicator{height:56px;border-radius:999px}
 #aura.ia-speaking .orb{animation-duration:.85s}
 #aura.ia-speaking .voice-waves i{animation-duration:.5s;background:#2e9e62}
 #voiceConvBtn[aria-pressed="true"]{background:linear-gradient(150deg,#2e9e62,#17613c);color:#fff;border-color:#17613c}
-@media(max-width:620px){#aura.ia-clean .orb-wrap{width:96px;height:96px}#aura.ia-clean .msgs{max-height:46vh}}
+@media(max-width:620px){#aura.ia-clean .orb-wrap{width:96px;height:96px}#aura.ia-clean .msgs{max-height:46vh}
+.msgs{scroll-behavior:smooth;overscroll-behavior:contain;scroll-padding-bottom:12px}
+#aura .chat{scroll-margin-top:96px}}
 .chat-chips{margin:12px 0 2px}.chat-chips button{min-height:44px;padding:10px 16px;background:rgba(46,158,98,.12);border:1px solid rgba(23,97,60,.35);color:#0b241a;font-weight:850}.chat-chips button:active{background:linear-gradient(150deg,#2e9e62,#17613c);color:#fff}
 </style>
 </head>
@@ -1213,7 +1215,7 @@ nav.bottom .nav-indicator{height:56px;border-radius:999px}
   document.addEventListener('click',function(e){
     var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;
     var id=a.getAttribute('href').slice(1);
-    if((V.indexOf(id)>=0||id==='aprende')&&typeof window.showView!=='function'){e.preventDefault();mostrar(id);window.scrollTo(0,0);}
+    if((V.indexOf(id)>=0||id==='aprende')&&typeof window.showView!=='function'){e.preventDefault();var ya=document.getElementById(id==='aprende'?'aura':id);var misma=ya&&ya.classList.contains('view-on');mostrar(id);if(!misma)window.scrollTo(0,0);}
   });
   window.addEventListener('hashchange',function(){
     if(typeof window.showView!=='function')mostrar((location.hash||'#inicio').slice(1));
@@ -1267,10 +1269,13 @@ document.addEventListener('pointerdown',desbloquearVoz,{once:true});
 document.addEventListener('keydown',desbloquearVoz,{once:true});
 const VISTAS=['login','inicio','tendencia','acceso','aura','cuarto','carta','perfil','cuenta','wallet'];
 const VIEW_TITLES={login:'Bienvenido',inicio:'Servicios',tendencia:'Lo más pedido',acceso:'Su acceso',aura:'TROBBU IA',cuarto:'Su hogar',carta:'Carta',perfil:'Mi perfil',cuenta:'Su pedido',wallet:'Su Wallet TROBBU'};
+let vistaActual=null,auraVisitada=false;
 function showView(id){
   if(id==='aprende')id='aura';
   if(!VISTAS.includes(id))id='inicio';
   if(id!=='login'&&typeof sesionCliente==='function'&&!sesionCliente())id='login';
+  const mismaVista=(vistaActual===id)||(document.getElementById(id)&&document.getElementById(id).classList.contains('view-on')&&vistaActual!==null);
+  const volverAlChat=(id==='aura'&&auraVisitada);
   document.body.classList.toggle('sin-sesion',id==='login');
   VISTAS.forEach(v=>{const el=document.getElementById(v);if(!el)return;const on=v===id;el.classList.toggle('view-on',on);el.setAttribute('aria-hidden',on?'false':'true');if('inert' in el)el.inert=!on});
   document.querySelectorAll('#bottomNav a').forEach(a=>{const on=a.getAttribute('href')==='#'+id;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
@@ -1278,9 +1283,13 @@ function showView(id){
   if(on)requestAnimationFrame(()=>requestAnimationFrame(()=>{if(typeof moveNavIndicator==='function')moveNavIndicator(on);if(typeof centerNavLink==='function')centerNavLink(on)}));
   document.title='TROBBU Intelligent Experience · '+(VIEW_TITLES[id]||'Servicio a villa');
   if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);
-  window.scrollTo(0,0);
+  /* Quedarse en el chat: misma vista o regreso a IA no salta arriba.
+     Solo una vista nueva distinta arranca desde arriba. */
+  if(!mismaVista&&!volverAlChat)window.scrollTo(0,0);
+  if(id==='aura'){auraVisitada=true;requestAnimationFrame(()=>scrollChatAbajo(false))}
+  vistaActual=id;
 }
-window.addEventListener('hashchange',()=>showView((location.hash||'#inicio').slice(1)));
+window.addEventListener('hashchange',()=>{const id=(location.hash||'#inicio').slice(1);if(id!==vistaActual)showView(id)});
 document.addEventListener('click',e=>{
   const a=e.target.closest('a[href^="#"]');if(!a)return;
   const id=a.getAttribute('href').slice(1);
@@ -1577,7 +1586,15 @@ $('#guestName').addEventListener('input',()=>syncIdentity(false));
 /* ---------- la IA ---------- */
 const msgs=$('#msgs');
 function escapeHtml(t){return String(t||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function addMsg(html,me=false){const d=document.createElement('div');d.className='msg '+(me?'me':'aura-m');d.innerHTML=html;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d}
+function scrollChatAbajo(suave=true){
+  if(!msgs)return;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    try{msgs.scrollTo({top:msgs.scrollHeight,behavior:suave?'smooth':'auto'})}
+    catch(e){msgs.scrollTop=msgs.scrollHeight}
+  }));
+}
+function enfocarChat(){const inp=$('#askInput');if(inp){try{inp.focus({preventScroll:true})}catch(e){inp.focus()}}}
+function addMsg(html,me=false){const d=document.createElement('div');d.className='msg '+(me?'me':'aura-m');d.innerHTML=html;msgs.appendChild(d);scrollChatAbajo(true);return d}
 function auraSay(html){addMsg(html)}
 /* El saludo proactivo con tendencia y precios se agrega al final, ya con sesión y destino aplicados. */
 function addByKeyword(q){
@@ -1769,18 +1786,78 @@ function numeroEnPalabras(n){
   return ((mill===1?'un millón':menor1000(mill)+' millones')+(r?' '+numeroEnPalabras(r):'')).trim();
 }
 function humanizarParaVoz(t){
-  return String(t||'').replace(/<[^>]+>/g,' ').replace(/[*_#>`~|]/g,' ')
+  return String(t||'').replace(/<[^>]+>/g,' ').replace(/[*_#>`~|«»]/g,' ')
     .replace(/\$([0-9][0-9,]*)/g,(m,num)=>numeroEnPalabras(num.replace(/,/g,''))+' pesos')
     .replace(/([0-9]+)\s*%/g,(m,num)=>numeroEnPalabras(num)+' por ciento')
+    /* La palabra alcohol se oye rara en voz sintética: en voz se dice fresco. En pantalla sí queda claro. */
+    .replace(/sin alcohol/gi,'frescas, sin bebidas fuertes')
+    .replace(/con alcohol/gi,'con bebida')
+    .replace(/\balcohol\b/gi,'bebida')
     .replace(/\bClaro\./g,'Claro, con gusto.').replace(/\bListo\./g,'Listo, ya quedó.')
     .replace(/\s+/g,' ').trim();
 }
+/* ===== Voz humana: ElevenLabs vía servidor (nunca llave en la web) =====
+   Esteban pidió ElevenLabs. La llave vive SOLO en el servidor
+   (Vercel: ELEVENLABS_API_KEY + ELEVENLABS_VOICE_ID). Esta web solo
+   pide el audio a nuestro endpoint; si no está configurado, cae a
+   los clips actuales y luego a la voz del teléfono, sin romperse.
+   Activar: poner enabled:true cuando el endpoint responda. */
+const VOZ_ELEVENLABS={
+  enabled:false,
+  estadoUrl:'https://rol-choferes.vercel.app/api/trobbu_voz_estado',
+  audioUrl:'https://rol-choferes.vercel.app/api/trobbu_voz',
+  model:'eleven_multilingual_v2',
+  stability:.45,similarity:.8,style:.35
+};
+const FRASES_ELEVENLABS=[
+  'Hola, bienvenido a su villa. Soy su asistente. ¿Qué se le antoja hoy?',
+  'Claro, con gusto. Estos son los vinos que tengo para usted, primero el favorito de aquí.',
+  '¿Cuál le agrego, o lo quiere para cenar o para brindar?',
+  'Le recomiendo el Casa Madero tres V. Queda en novecientos setenta y nueve pesos ya con servicio. ¿Se lo agrego?',
+  'Para comer tengo ceviche fresco, cena con chef en la villa y desayuno tranquilo. ¿Algo ligero o algo fuerte?',
+  'También tengo opciones frescas, sin bebidas fuertes. El mocktail de maracuyá está buenísimo.',
+  'Listo, ya quedó agregado a su pedido. ¿Quiere algo para acompañar o así está bien?',
+  'Perdón, no le escuché bien. ¿Me lo repite, por favor?',
+  'Estoy aquí con usted. Dígame y me encargo.',
+  'Su villa ya quedó como le gusta. ¿Le ajusto algo más?'
+];
+window.TROBBU_FRASES_ELEVENLABS=FRASES_ELEVENLABS;
+let elevenEstado=null;
+async function elevenDisponible(){
+  if(!VOZ_ELEVENLABS.enabled)return false;
+  if(elevenEstado!==null)return elevenEstado;
+  try{
+    const c=new AbortController();setTimeout(()=>c.abort(),1400);
+    const r=await fetch(VOZ_ELEVENLABS.estadoUrl,{signal:c.signal});
+    const j=await r.json();elevenEstado=!!(j&&j.configurado);
+  }catch(e){elevenEstado=false}
+  return elevenEstado;
+}
+async function vozElevenLabs(texto){
+  if(!(await elevenDisponible()))return false;
+  try{
+    detenerVoz();marcarHablando(true);
+    const r=await fetch(VOZ_ELEVENLABS.audioUrl,{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({texto:modeloTextoVoz(texto),model:VOZ_ELEVENLABS.model,
+        stability:VOZ_ELEVENLABS.stability,similarity:VOZ_ELEVENLABS.similarity,style:VOZ_ELEVENLABS.style})});
+    if(!r.ok)throw new Error('voz');
+    const blob=await r.blob();const url=URL.createObjectURL(blob);
+    const a=new Audio(url);vozAudio=a;
+    a.onended=()=>{URL.revokeObjectURL(url);if(vozAudio===a)vozAudio=null;finDeVoz()};
+    await a.play();return true;
+  }catch(e){marcarHablando(false);return false}
+}
+function modeloTextoVoz(t){return humanizarParaVoz(t)}
 function speakText(t){
   const limpio=humanizarParaVoz(t);
   if(!limpio)return;
+  if(VOZ_ELEVENLABS.enabled){vozElevenLabs(limpio).then(ok=>{if(!ok)speakTextTelefono(limpio)});return}
+  speakTextTelefono(limpio);
+}
+function speakTextTelefono(limpio){
   detenerVoz();marcarHablando(true);
   try{
-    const partes=limpio.match(/[^.!?¡¿]+[.!?]?/g).map(x=>x.trim()).filter(Boolean);
+    const partes=limpio.split(/(?<=[.!?])\s+|(?<=,)\s+(?=[A-ZÁÉÍÓÚ¿])/).map(x=>x.trim()).filter(Boolean);
     const v=pickVoice();
     let i=0;
     const decir=()=>{
@@ -1788,9 +1865,9 @@ function speakText(t){
       const frase=partes[i++];
       const u=new SpeechSynthesisUtterance(frase);
       if(v){u.voice=v;u.lang=v.lang||'es-MX'}else u.lang='es-MX';
-      u.rate=Math.max(.94,Math.min(.97,+voicePrefs.rate||.95));
-      u.pitch=voicePrefs.preset==='grave'?.84:voicePrefs.preset==='serena'?.96:1.0;
-      u.onend=()=>setTimeout(decir,frase.endsWith('?')?300:190);
+      u.rate=.93;
+      u.pitch=voicePrefs.preset==='grave'?.88:1.0;
+      u.onend=()=>setTimeout(decir,frase.endsWith('?')?380:frase.endsWith(',')?220:260);
       u.onerror=()=>{finDeVoz()};
       speechSynthesis.speak(u);
     };
@@ -1880,7 +1957,7 @@ function addDesdeChat(id){
   toast(it.n+' agregado a su pedido.');
   dialogo.sugerido=id;dialogo.paso='post_agregado';dialogo.tema=it.cat==='Cocina'?'comida':it.cat==='Experiencias'?'experiencias':'vino';dlgSave();
   addMsg(dlgTu('Listo, le agregué el <b>'+nombreCorto(it)+'</b> ('+mxn(precioFinal(it))+' final) a su pedido. ¿Quiere algo para acompañar o así está bien?','Listo, te agregué el <b>'+nombreCorto(it)+'</b> ('+mxn(precioFinal(it))+' final). ¿Quieres algo para acompañar o así está bien?')+chipsDlg([['Algo de comer'],['Algo de beber'],['Así está bien']]));
-  msgs.scrollTop=msgs.scrollHeight;
+  scrollChatAbajo(true);
   vozHumana('agregado');
 }
 function detectarOpciones(q){
@@ -2496,12 +2573,13 @@ function think(q){
   const html=adaptReply(r.html);
   if(!r.yaHablo){if(r.voz)vozHumana(r.voz);else speakText(r.decir||html)}
   const d=addMsg(html);
-  msgs.scrollTop=msgs.scrollHeight;
+  scrollChatAbajo(true);
   card.classList.remove('thinking');
   $('#auraStatus').textContent='Despierta en su villa. Pídame hablando y le muestro opciones con precios.';
+  scrollChatAbajo(true);
 }
-function askAura(q){go('aura');ultimoFueVoz=false;activarModoLimpio();addMsg(escapeHtml(q),true);think(q)}
-function submitAsk(e){e.preventDefault();const v=$('#askInput').value.trim();if(!v)return;$('#askInput').value='';ultimoFueVoz=false;activarModoLimpio();addMsg(escapeHtml(v),true);think(v)}
+function askAura(q){if(vistaActual!=='aura')go('aura');ultimoFueVoz=false;activarModoLimpio();addMsg(escapeHtml(q),true);think(q);scrollChatAbajo(true)}
+function submitAsk(e){e.preventDefault();const v=$('#askInput').value.trim();if(!v)return;$('#askInput').value='';ultimoFueVoz=false;activarModoLimpio();addMsg(escapeHtml(v),true);think(v);scrollChatAbajo(true);enfocarChat()}
 function speakAura(){vozHumana('saludo')}
 /* ---------- escucha por voz ----------
    Causa del fallo anterior: se reproducía el clip «Le escucho» y el
@@ -2533,6 +2611,7 @@ function procesarVoz(texto){
   const inp=$('#askInput');if(inp)inp.value='';
   addMsg(escapeHtml(t),true);
   think(t);
+  scrollChatAbajo(true);
   return true;
 }
 function falloEscucha(mensaje,hablar=true){
@@ -2542,7 +2621,7 @@ function falloEscucha(mensaje,hablar=true){
   if(hablar)vozHumana('no_escucha');
 }
 function listenAura(){
-  go('aura');
+  if(vistaActual!=='aura')go('aura');
   /* Segundo toque = detener. Si ya se oyó algo, se procesa eso. */
   if(escuchaActiva&&escuchaRec){
     const rec=escuchaRec;rec._manual=true;
