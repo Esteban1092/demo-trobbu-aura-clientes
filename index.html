@@ -473,7 +473,7 @@ body.sin-sesion nav.bottom{display:none}body.sin-sesion .head .pill{display:none
 .login-btn:active{transform:scale(.98)}
 @media(max-width:620px){.login-form{grid-template-columns:1fr}.login-card{padding:28px 22px}}
 
-/* Mi perfil + Samsung Wallet */
+/* Mi perfil + billetera Google Pay / Apple Pay */
 .perfil-form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .perfil-form .full{grid-column:1/-1}
 .perfil-form .field input.err,.perfil-form .field select.err{border-color:#c65b3f;box-shadow:0 0 0 3px rgba(198,91,63,.28)}
@@ -482,10 +482,16 @@ body.sin-sesion nav.bottom{display:none}body.sin-sesion .head .pill{display:none
 .wallet-tres{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
 .wallet-tres div{padding:16px;border-radius:20px;background:rgba(255,252,245,.62);border:1px solid var(--line);line-height:1.55;font-size:14px}
 .wallet-tres b{display:block;font-family:Fraunces,serif;font-size:19px;margin-bottom:4px}
-.samsung-steps{display:grid;gap:10px;margin-top:16px}
-.samsung-steps div{padding:14px 16px;border-radius:18px;background:rgba(255,252,245,.62);border:1px solid var(--line);line-height:1.55}
+.billetera-steps{display:grid;gap:10px;margin-top:16px}
+.billetera-steps div{padding:14px 16px;border-radius:18px;background:rgba(255,252,245,.62);border:1px solid var(--line);line-height:1.55}
 .seguro-note{margin-top:16px;padding:14px 16px;border-radius:18px;background:#123527;color:#f7ecd2;line-height:1.6;font-size:14px}
-@media(max-width:640px){.perfil-form{grid-template-columns:1fr}.wallet-tres{grid-template-columns:1fr}}
+.pay-connect{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.pay-btn{padding:17px 14px;border-radius:999px;font-weight:900;font-size:15.5px;transition:.25s}
+.pay-btn:active{transform:scale(.97)}
+.pay-google{background:#17231d;color:#fff;box-shadow:0 14px 30px rgba(23,35,29,.28)}
+.pay-apple{background:#000;color:#fff;box-shadow:0 14px 30px rgba(0,0,0,.3)}
+.pay-state{margin-top:14px;padding:14px 16px;border-radius:18px;background:rgba(46,158,98,.12);border:1px solid rgba(46,158,98,.35);line-height:1.55;font-size:14.5px}
+@media(max-width:640px){.perfil-form{grid-template-columns:1fr}.wallet-tres{grid-template-columns:1fr}.pay-connect{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -883,16 +889,16 @@ body.sin-sesion nav.bottom{display:none}body.sin-sesion .head .pill{display:none
     </div>
     <div class="panel glass">
       <h3 class="serif" style="font-size:28px;margin:0 0 6px">Mi Wallet</h3>
-      <p class="note">Ajuste cómo paga en su villa. Su tarjeta vive en Samsung Wallet.</p>
+      <p class="note">Agregue su tarjeta con fondos y pague desde su billetera: Google Pay o Apple Pay.</p>
       <form id="walletPrefsForm" class="perfil-form" novalidate style="margin-top:16px">
         <div class="field"><label for="prefBanco">Banco de mi tarjeta</label>
           <select id="prefBanco">
-            <option value="BBVA">BBVA</option>
+            <option value="Mi banco">Mi banco</option>
             <option value="Banco asociado a TROBBU">Banco asociado a TROBBU</option>
             <option value="Otro banco">Otro banco</option>
           </select></div>
         <div class="field"><label for="prefApodo">Apodo de mi tarjeta</label>
-          <input id="prefApodo" maxlength="28" autocomplete="off" placeholder="Ej. Mi BBVA"></div>
+          <input id="prefApodo" maxlength="28" autocomplete="off" placeholder="Ej. Mi tarjeta"></div>
         <div class="field"><label for="prefUltimos4">Últimos 4 dígitos (opcional)</label>
           <input id="prefUltimos4" maxlength="4" inputmode="numeric" autocomplete="off" placeholder="4021"></div>
         <div class="field"><label for="prefLimite">Límite por pedido ($)</label>
@@ -911,15 +917,20 @@ body.sin-sesion nav.bottom{display:none}body.sin-sesion .head .pill{display:none
         <p class="note full" id="walletPrefsErr" role="alert"></p>
         <div class="cta full">
           <button class="btn btn-gold" type="submit">Guardar mi Wallet</button>
-          <button class="btn btn-soft" type="button" onclick="abrirSamsungWallet()">Abrir Samsung Wallet</button>
+          <button class="btn btn-soft" type="button" onclick="go('wallet')">Ver mi billetera</button>
         </div>
       </form>
       <div class="seguro-note">Por su seguridad, aquí nunca le pedimos su clave, su NIP ni su tarjeta completa.
-      Esos datos solo van en la app de Samsung y con su banco.</div>
+      Esos datos solo van en Google Pay o Apple Pay, verificados por su banco.</div>
+      <div class="pay-connect">
+        <button class="pay-btn pay-google" type="button" onclick="conectarGooglePay()">Conectar Google Pay</button>
+        <button class="pay-btn pay-apple" type="button" onclick="conectarApplePay()">Conectar Apple Pay</button>
+      </div>
+      <div class="pay-state" id="metodoPagoEstadoPerfil">Elija su billetera para pagar en su villa.</div>
       <div class="wallet-tres">
-        <div><b>Google Wallet</b>Pase para entrar e identificarse.</div>
-        <div><b>Samsung Wallet</b>Su BBVA para pagar acercando el teléfono.</div>
-        <div><b>Wallet TROBBU</b>Saldo y cobro de pedidos en su villa.</div>
+        <div><b>Google Pay</b>Su tarjeta con fondos, para pagar en su villa.</div>
+        <div><b>Apple Pay</b>Su tarjeta con fondos, para pagar en su villa.</div>
+        <div><b>Wallet TROBBU</b>Su saldo y el cobro firmado de cada pedido.</div>
       </div>
     </div>
   </div>
@@ -985,7 +996,7 @@ body.sin-sesion nav.bottom{display:none}body.sin-sesion .head .pill{display:none
       <div class="bank-balance" id="bankBalance">$25,000</div>
       <div class="bank-meta">Saldo disponible<br>
       Titular: <b id="bankHolder">Familia invitada</b> · <span id="bankVilla">Villa Ceiba · Tulum</span><br>
-      <span id="bankCardLine">Tarjeta vinculada del banco asociado: •••• 4021</span></div>
+      <span id="bankCardLine">Su tarjeta con fondos en su billetera</span><br><span id="metodoPagoLine">Billetera: elija Google Pay o Apple Pay</span></div>
       <div class="wallet-actions">
         <button class="btn btn-gold" onclick="payBankWallet()">Pagar mi cuenta con Wallet</button>
         <button class="btn btn-soft" onclick="rechargeBankWallet()">Recargar $1,000</button>
@@ -1007,25 +1018,29 @@ body.sin-sesion nav.bottom{display:none}body.sin-sesion .head .pill{display:none
     </div>
   </div>
   <div class="panel glass" style="margin-top:18px">
-    <div class="eyebrow">Tres billeteras, cada una en lo suyo</div>
+    <div class="eyebrow">Su tarjeta TROBBU en su billetera</div>
+    <h3 class="serif" style="font-size:30px;margin:10px 0 0">Pague con su tarjeta,<br>desde su teléfono.</h3>
+    <p class="note" style="margin-top:8px">Usted agrega su propia tarjeta con fondos en Google Pay o Apple Pay y paga desde ahí. Su pase TROBBU de acceso vive en Google Wallet.</p>
     <div class="wallet-tres">
-      <div><b>Google Wallet</b>Su pase TROBBU para entrar e identificarse en su villa.</div>
-      <div><b>Samsung Wallet</b>Su tarjeta BBVA en la billetera de su Samsung, para pagar acercando el teléfono.</div>
-      <div><b>Wallet TROBBU</b>Su saldo en la villa: firma su pedido y se cobra aquí, venta y propina repartidas.</div>
+      <div><b>Google Pay</b>Su tarjeta para pagar firmando en su villa o acercando el teléfono.</div>
+      <div><b>Apple Pay</b>Su tarjeta para pagar firmando en su villa o acercando el teléfono.</div>
+      <div><b>Wallet TROBBU</b>Saldo, firma y reparto: venta a TROBBU, propina al equipo.</div>
     </div>
-    <h3 class="serif" style="font-size:28px;margin:22px 0 0">Su BBVA en Samsung Wallet</h3>
-    <p class="note" style="margin-top:8px">La tarjeta la agrega usted mismo, dentro de la app de Samsung. Aquí nunca le pedimos su clave.</p>
-    <div class="samsung-steps">
-      <div><b>1.</b> Abra <b>Samsung Wallet</b> en su teléfono.</div>
-      <div><b>2.</b> Toque <b>+</b> y elija <b>Tarjeta de pago</b>.</div>
-      <div><b>3.</b> Escanee su tarjeta <b>BBVA</b> o capture sus datos ahí, en Samsung.</div>
-      <div><b>4.</b> Verifique con <b>BBVA</b> como le pida su banco. Listo: pague acercando su teléfono.</div>
+    <div class="billetera-steps">
+      <div><b>1.</b> En <b>Perfil &gt; Wallet</b>, elija su billetera.</div>
+      <div><b>2.</b> Toque <b>Agregar a Google Pay</b> o <b>Agregar a Apple Pay</b> y agregue su tarjeta con fondos ahí.</div>
+      <div><b>3.</b> Verifique con <b>su banco</b> como le pida Google Pay o Apple Pay.</div>
+      <div><b>4.</b> Pague en su villa firmando su pedido, o acercando su teléfono.</div>
     </div>
+    <div class="pay-connect">
+      <button class="pay-btn pay-google" type="button" onclick="conectarGooglePay()">Conectar Google Pay</button>
+      <button class="pay-btn pay-apple" type="button" onclick="conectarApplePay()">Conectar Apple Pay</button>
+    </div>
+    <div class="pay-state" id="metodoPagoEstado">Elija su billetera para pagar en su villa.</div>
     <div class="cta">
-      <button class="btn btn-gold" onclick="abrirSamsungWallet()">Abrir Samsung Wallet</button>
       <button class="btn btn-soft" onclick="go('perfil')">Ajustar mi Wallet en Mi perfil</button>
     </div>
-    <p class="note" id="samsungFallback" style="margin-top:12px"></p>
+    <p class="note" id="billeteraFallback" style="margin-top:12px"></p>
   </div>
 </section>
 
@@ -1779,7 +1794,7 @@ function openSign(){
   if(!state.identified){toast('Primero acerque su teléfono al NFC para identificar su villa.');vozHumana('firmar_sin_nfc');tapNFC(true);return}
   const t=cartTotals();
   $('#signTitle').textContent='Pedido para '+villa().split('·')[0].trim()+' · '+mxn(t.total);
-  $('#signText').textContent='Firme con el dedo para cargar '+mxn(t.total)+' a '+villa()+' ('+hotel().name+'), a nombre de '+person().toLowerCase()+'. Se paga con su Wallet TROBBU del banco asociado: venta '+mxn(t.sale)+' a TROBBU y propina '+mxn(t.tip)+' al equipo.';
+  $('#signText').textContent='Firme con el dedo para cargar '+mxn(t.total)+' a '+villa()+' ('+hotel().name+'), a nombre de '+person().toLowerCase()+'. Se paga con '+(typeof metodoPagoNombre==='function'?metodoPagoNombre():'su Wallet TROBBU')+': venta '+mxn(t.sale)+' a TROBBU y propina '+mxn(t.tip)+' al equipo.';
   clearSign();$('#signModal').classList.add('open');
 }
 function closeSign(){$('#signModal').classList.remove('open')}
@@ -1897,36 +1912,90 @@ try{bankWallet={...bankWallet,...JSON.parse(localStorage.getItem('trobbu_wallet_
 function saveBankWallet(){try{localStorage.setItem('trobbu_wallet_banco_v1',JSON.stringify(bankWallet))}catch(e){}}
 /* Preferencias de Wallet del cliente (Mi perfil). Seguridad: solo apodo y
    últimos 4 dígitos opcionales; jamás clave/NIP/tarjeta completa/CLABE. */
-let walletPrefs={banco:'BBVA',apodo:'Mi BBVA',ultimos4:'',limite:0,avisos:true,propina:15};
+let walletPrefs={banco:'Mi banco',apodo:'Mi tarjeta',ultimos4:'',limite:0,avisos:true,propina:15,metodo_pago:'',google_pay:'',apple_pay:''};
 try{walletPrefs={...walletPrefs,...JSON.parse(localStorage.getItem('trobbu_wallet_prefs_v1')||'{}')}}catch(e){}
 function saveWalletPrefs(){try{localStorage.setItem('trobbu_wallet_prefs_v1',JSON.stringify(walletPrefs))}catch(e){}}
+if(walletPrefs.banco==='BBVA')walletPrefs.banco='Mi banco';
+if(walletPrefs.apodo==='Mi BBVA')walletPrefs.apodo='Mi tarjeta';
 function digitosLargos(v){const d=String(v||'').replace(/\D/g,'');return /\d{5,}/.test(String(v||'').replace(/[\s-]/g,''))||d.length>=7}
 function aplicarWalletPrefs(){
   state.tip=[0,10,15,20].includes(+walletPrefs.propina)?+walletPrefs.propina:15;
   $$('#tipSeg button').forEach(b=>b.classList.toggle('on',+b.dataset.tip===state.tip));
   if(typeof renderCart==='function')renderCart();
-  renderBankWallet();
+  renderBankWallet();if(typeof renderMetodoPago==='function')renderMetodoPago();
 }
-function abrirSamsungWallet(){
+/* ---------- Conectar Google Pay / Apple Pay ----------
+   Arquitectura honesta (solo en código, no en pantalla): la tarjeta la agrega
+   y tokeniza el cliente en Google Pay/Apple Pay con verificación de su banco;
+   esta web no crea tarjetas bancarias ni pide clave/NIP/CVV/número completo.
+   La hoja nativa de pago solo se abre cuando exista configuración real de
+   comercio TROBBU/Elías. Producción necesita: cuenta de comercio TROBBU/Elías
+   (Stripe o procesador del banco asociado), Google Pay merchant ID, Apple Pay
+   merchant ID + archivo de verificación de dominio, y PaymentIntent en
+   servidor. Nunca usar la cuenta/llave de Camino Real para cobros TROBBU. */
+const TROBBU_MERCHANT_CONFIG=null;
+function metodoPagoNombre(){
+  return walletPrefs.metodo_pago==='google_pay'?'Google Pay'
+    :walletPrefs.metodo_pago==='apple_pay'?'Apple Pay':'su Wallet TROBBU';
+}
+function renderMetodoPago(){
+  const elegido=walletPrefs.metodo_pago;
+  const txt=elegido
+    ?'Billetera elegida: <b>'+metodoPagoNombre()+'</b>. Su tarjeta se verifica con su banco dentro de '+metodoPagoNombre()+'.'
+    :'Elija su billetera para pagar en su villa.';
+  ['#metodoPagoEstado','#metodoPagoEstadoPerfil'].forEach(sel=>{const el=$(sel);if(el)el.innerHTML=txt});
+  const line=$('#metodoPagoLine');
+  if(line)line.textContent=elegido?'Billetera: '+metodoPagoNombre():'Billetera: elija Google Pay o Apple Pay';
+}
+function guardarMetodoPago(metodo,estado){
+  walletPrefs.metodo_pago=metodo;
+  if(metodo==='google_pay')walletPrefs.google_pay=estado;
+  if(metodo==='apple_pay')walletPrefs.apple_pay=estado;
+  saveWalletPrefs();renderMetodoPago();renderBankWallet();
+}
+async function conectarGooglePay(){
   desbloquearVoz();vozHumana('wallet');
-  const nota=$('#samsungFallback');
-  const pasos='Abra Samsung Wallet, toque + , elija Tarjeta de pago, escanee su BBVA y verifique con su banco.';
-  if(nota)nota.textContent='Si no se abrió sola: '+pasos;
-  toast('Abriendo Samsung Wallet: agregue su BBVA ahí, con su banco.');
-  /* Intento de abrir la billetera de Samsung; si no está, quedan los pasos. */
-  const intent='intent://#Intent;package=com.samsung.android.spay;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;end';
-  const t=setTimeout(()=>{if(nota)nota.textContent=pasos;toast(pasos)},1400);
-  document.addEventListener('visibilitychange',function h(){if(document.hidden){clearTimeout(t);document.removeEventListener('visibilitychange',h)}});
-  location.href=intent;
+  let disponible=false;
+  try{
+    if(window.PaymentRequest){
+      const req=new PaymentRequest([{supportedMethods:'https://google.com/pay',data:{
+        apiVersion:2,apiVersionMinor:0,
+        allowedPaymentMethods:[{type:'CARD',parameters:{allowedAuthMethods:['PAN_ONLY','CRYPTOGRAM_3DS'],allowedCardNetworks:['VISA','MASTERCARD','AMEX']},tokenizationSpecification:{type:'PAYMENT_GATEWAY',parameters:{gateway:'example',gatewayMerchantId:'trobbu-pendiente'}}}],
+        merchantInfo:{merchantId:'trobbu-pendiente',merchantName:'TROBBU'}
+      }}],{total:{label:'TROBBU',amount:{currency:'MXN',value:'0.01'}}});
+      if(req.canMakePayment)disponible=await req.canMakePayment();
+    }
+  }catch(e){disponible=false}
+  guardarMetodoPago('google_pay',disponible?'disponible':'elegido');
+  const nota=$('#billeteraFallback');
+  const msg=disponible
+    ?'Google Pay está disponible en este teléfono. Agregue su tarjeta con fondos en Google Pay y verifique con su banco.'
+    :'Google Pay quedó elegido. Si este teléfono no lo muestra, agregue su tarjeta con fondos en la app Google Wallet y verifique con su banco.';
+  if(nota)nota.textContent=msg;
+  toast(msg);
 }
+function conectarApplePay(){
+  desbloquearVoz();vozHumana('wallet');
+  let disponible=false;
+  try{disponible=!!(window.ApplePaySession&&ApplePaySession.canMakePayments())}catch(e){disponible=false}
+  guardarMetodoPago('apple_pay',disponible?'disponible':'elegido');
+  const nota=$('#billeteraFallback');
+  const msg=disponible
+    ?'Apple Pay está disponible en este teléfono. Agregue su tarjeta con fondos en Apple Wallet y verifique con su banco.'
+    :'Apple Pay quedó elegido. En iPhone, agregue su tarjeta con fondos en Apple Wallet y verifique con su banco; en este teléfono puede usar Google Pay.';
+  if(nota)nota.textContent=msg;
+  toast(msg);
+}
+
 function renderBankWallet(){
   if(!$('#bankBalance'))return;
   $('#bankBalance').textContent=mxn(bankWallet.balance);
   $('#bankHolder').textContent=guest();
   $('#bankVilla').textContent=villa().split('·')[0].trim()+' · '+hotel().name;
   $('#bankState').textContent=bankWallet.linked?'Banco vinculado':'Banco sin vincular';
-  const bl=$('#bankNameLine');if(bl)bl.textContent=(walletPrefs.banco||'Banco asociado a TROBBU')+(walletPrefs.banco==='BBVA'?' · su tarjeta':' · Elías');
-  const cl=$('#bankCardLine');if(cl)cl.textContent='Tarjeta en Samsung Wallet: '+(walletPrefs.apodo||'Mi tarjeta')+(walletPrefs.ultimos4?' •••• '+walletPrefs.ultimos4:'');
+  const bl=$('#bankNameLine');if(bl)bl.textContent='Banco asociado a TROBBU · Elías';
+  const cl=$('#bankCardLine');if(cl)cl.textContent='Su tarjeta con fondos: '+(walletPrefs.apodo||'Mi tarjeta')+(walletPrefs.ultimos4?' •••• '+walletPrefs.ultimos4:'');
+  if(typeof renderMetodoPago==='function')renderMetodoPago();
   $('#bankLinkBtn').textContent=bankWallet.linked?'Desvincular banco':'Vincular banco asociado';
   $('#bankMoves').innerHTML=bankWallet.moves.slice(0,6).map(m=>
     `<div class="bank-move"><div><b>${m.label}</b><small>${m.detail} · ${m.when}</small></div><b>${m.amount<0?'−':'+'}${mxn(Math.abs(m.amount))}</b></div>`).join('')
@@ -2205,7 +2274,7 @@ function renderPerfil(){
   fillPerfilVillas();$('#perfilVilla').value=s.villa||$('#perfilVilla').value;
   $('#perfilHabitacion').value=s.habitacion||'';
   $('#perfilEntrada').value=s.entrada||'';$('#perfilSalida').value=s.salida||'';
-  $('#prefBanco').value=walletPrefs.banco||'BBVA';
+  $('#prefBanco').value=walletPrefs.banco||'Mi banco';
   $('#prefApodo').value=walletPrefs.apodo||'';
   $('#prefUltimos4').value=walletPrefs.ultimos4||'';
   $('#prefLimite').value=walletPrefs.limite||'';
@@ -2243,7 +2312,7 @@ $('#walletPrefsForm').addEventListener('submit',e=>{
   $('#prefUltimos4').classList.toggle('err',!!ultimos4&&!/^\d{4}$/.test(ultimos4));
   $('#walletPrefsErr').textContent=errores.length?'Revise: '+errores.join('; ')+'.':'';
   if(errores.length){toast('Por su seguridad, no guarde datos de su tarjeta aquí.');vozHumana('login_error');return}
-  walletPrefs={banco:$('#prefBanco').value,apodo,ultimos4,limite,
+  walletPrefs={...walletPrefs,banco:$('#prefBanco').value,apodo,ultimos4,limite,
     avisos:$('#prefAvisos').checked,propina:+$('#prefPropina').value};
   bankWallet.linked=$('#prefVinculo').value==='1';
   saveWalletPrefs();saveBankWallet();aplicarWalletPrefs();
