@@ -576,12 +576,12 @@ body.sin-sesion nav.bottom{display:none}body.sin-sesion .head .pill{display:none
 
 <!-- ACCESS -->
 <section id="acceso" class="reveal">
-  <div class="sec-head"><div class="eyebrow">Acceso, Wallet y NFC</div><h2>Su acceso</h2>
+  <div class="sec-head"><div class="eyebrow">NFC de su villa · Registro y reconocimiento</div><h2>Su acceso</h2><p class="note" style="font-size:15px;max-width:760px"><b>El NFC que ya tiene su villa es para registrarse:</b> acerque o escanee su teléfono y la IA reconoce al cliente, su villa y la persona que pide. <b>Google Pay y Apple Pay son solo para pagar.</b></p>
   </div>
   <div class="access">
     <div class="panel glass">
       <div class="eyebrow">Identificación NFC</div>
-      <h3 class="serif" style="font-size:32px;margin:10px 0 0">¿Quién está pidiendo?</h3>
+      <h3 class="serif" style="font-size:32px;margin:10px 0 0">¿Quién está pidiendo?</h3><p class="note">Acerque su teléfono al <b>punto NFC de la villa</b> para registrarse. La IA lo reconoce a usted, su villa y la persona que consume. Esto no es un pago.</p>
       <div class="form-grid">
         <div class="field"><label for="hotelSel">Hotel / comunidad</label><select id="hotelSel"></select></div>
         <div class="field"><label for="villaSel">Villa / mesa</label><select id="villaSel"></select></div>
@@ -602,9 +602,9 @@ body.sin-sesion nav.bottom{display:none}body.sin-sesion .head .pill{display:none
         <div class="flow-track" aria-hidden="true"><div class="flow-fill" id="flowFill"></div></div>
         <div class="flow-steps" id="flowSteps">
           <div class="flow-step"><i>1</i>Guardar pase en Google Wallet</div>
-          <div class="flow-step"><i>2</i>Acercar NFC o presentar pase</div>
-          <div class="flow-step"><i>3</i>Lo reconocemos</div>
-          <div class="flow-step"><i>4</i>Pedir, firmar y listo</div>
+          <div class="flow-step"><i>2</i>Acercar al NFC que ya tiene su villa</div>
+          <div class="flow-step"><i>3</i>La IA reconoce cliente, villa y persona</div>
+          <div class="flow-step"><i>4</i>Pedir, firmar y pagar</div>
         </div>
         <div class="wallet-pass" id="walletPass" aria-label="Pase TROBBU de Wallet">
           <div class="wp-top"><div><span class="wp-logo">TROBBU</span><small>Pase de villa</small></div><div class="waves-nfc"><i></i><i></i><i></i></div></div>
@@ -889,7 +889,7 @@ body.sin-sesion nav.bottom{display:none}body.sin-sesion .head .pill{display:none
     </div>
     <div class="panel glass">
       <h3 class="serif" style="font-size:28px;margin:0 0 6px">Mi Wallet</h3>
-      <p class="note">Agregue su tarjeta con fondos y pague desde su billetera: Google Pay o Apple Pay.</p>
+      <p class="note"><b>Google Pay y Apple Pay son solo para pagar</b> con su tarjeta con fondos. Para registrarse y que la IA lo reconozca, acerque su teléfono al NFC de su villa.</p>
       <form id="walletPrefsForm" class="perfil-form" novalidate style="margin-top:16px">
         <div class="field"><label for="prefBanco">Banco de mi tarjeta</label>
           <select id="prefBanco">
@@ -928,9 +928,9 @@ body.sin-sesion nav.bottom{display:none}body.sin-sesion .head .pill{display:none
       </div>
       <div class="pay-state" id="metodoPagoEstadoPerfil">Elija su billetera para pagar en su villa.</div>
       <div class="wallet-tres">
-        <div><b>Google Pay</b>Su tarjeta con fondos, para pagar en su villa.</div>
-        <div><b>Apple Pay</b>Su tarjeta con fondos, para pagar en su villa.</div>
-        <div><b>Wallet TROBBU</b>Su saldo y el cobro firmado de cada pedido.</div>
+        <div><b>Google Pay</b>Solo para pagar con su tarjeta con fondos.</div>
+        <div><b>Apple Pay</b>Solo para pagar con su tarjeta con fondos.</div>
+        <div><b>NFC de su villa</b>Para registrarse: la IA reconoce cliente, villa y persona.</div>
       </div>
     </div>
   </div>
@@ -1020,17 +1020,17 @@ body.sin-sesion nav.bottom{display:none}body.sin-sesion .head .pill{display:none
   <div class="panel glass" style="margin-top:18px">
     <div class="eyebrow">Su tarjeta TROBBU en su billetera</div>
     <h3 class="serif" style="font-size:30px;margin:10px 0 0">Pague con su tarjeta,<br>desde su teléfono.</h3>
-    <p class="note" style="margin-top:8px">Usted agrega su propia tarjeta con fondos en Google Pay o Apple Pay y paga desde ahí. Su pase TROBBU de acceso vive en Google Wallet.</p>
+    <p class="note" style="margin-top:8px"><b>Google Pay y Apple Pay son solo para pagar:</b> usted agrega su propia tarjeta con fondos y paga desde ahí. <b>El NFC que ya tiene su villa es para registrarse</b> y que la IA reconozca al cliente, su villa y la persona que pide.</p>
     <div class="wallet-tres">
-      <div><b>Google Pay</b>Su tarjeta para pagar firmando en su villa o acercando el teléfono.</div>
-      <div><b>Apple Pay</b>Su tarjeta para pagar firmando en su villa o acercando el teléfono.</div>
-      <div><b>Wallet TROBBU</b>Saldo, firma y reparto: venta a TROBBU, propina al equipo.</div>
+      <div><b>Google Pay</b>Solo para pagar con su tarjeta con fondos.</div>
+      <div><b>Apple Pay</b>Solo para pagar con su tarjeta con fondos.</div>
+      <div><b>NFC de su villa</b>Para registrarse: la IA reconoce cliente, villa y persona.</div>
     </div>
     <div class="billetera-steps">
       <div><b>1.</b> En <b>Perfil &gt; Wallet</b>, elija su billetera.</div>
       <div><b>2.</b> Toque <b>Agregar a Google Pay</b> o <b>Agregar a Apple Pay</b> y agregue su tarjeta con fondos ahí.</div>
       <div><b>3.</b> Verifique con <b>su banco</b> como le pida Google Pay o Apple Pay.</div>
-      <div><b>4.</b> Pague en su villa firmando su pedido, o acercando su teléfono.</div>
+      <div><b>4.</b> Pague su pedido firmado con Google Pay o Apple Pay. El registro es aparte, con el NFC de su villa.</div>
     </div>
     <div class="pay-connect">
       <button class="pay-btn pay-google" type="button" onclick="conectarGooglePay()">Conectar Google Pay</button>
@@ -1642,7 +1642,7 @@ function auraReply(raw){
   }
   if(/pagar|pago|banco|saldo|recargar/.test(q))return{html:'Su saldo es <b>'+mxn(bankWallet.balance)+'</b>. Al firmar, su Wallet paga sola.',voz:'saldo'};
   if(/nfc|wallet|qr|tarjeta|pulsera|pase/.test(q))
-    return{html:'Guarde su pase en <b>Google Wallet</b> desde NFC y al llegar acerque su teléfono. Yo lo reconozco.',voz:'pase'};
+    return{html:'Acerque su teléfono al <b>NFC que ya tiene su villa</b> para registrarse: yo reconozco al cliente, su villa y la persona que pide. <b>Google Pay y Apple Pay son solo para pagar.</b>',voz:'pase'};
   if(/agotad|gran reserva|localiza|no hay/.test(q))
     return{html:'La <b>Gran Reserva edición limitada</b> no está en cava hoy. La localizo con el proveedor más rápido y se la aparto sin cargo hasta que usted la firme en pantalla.',voz:'gran_reserva'};
   if(/pide|quiero|tráeme|traeme|mándame|mandame|una|un |dos|tres/.test(q)){
