@@ -1291,11 +1291,14 @@ const HOTELS=[
  {id:'cabos',name:'Los Cabos',sub:'Desierto y mar',villas:['Villa Desierto · Villa 3','Villa Arco · Villa 8','Villa Sunset · Villa 11'],orders:1048,ticket:2480,peak:'18:00–21:00',trend:'+21%',top:[['Tequila reposado','Clase Azul Reposado',33],['Vino tinto','Casa Madero Gran Reserva',24],['Cena de chef privado','Mar y tierra',19],['Cata privada','Sommelier',11]],insight:'ticket más alto de la colección: Clase Azul y Gran Reserva sostienen la noche en Los Cabos.'}
 ];
 const ITEMS=[
- {id:'tinto-madero',cat:'Vinos',n:'Vino tinto Casa Madero 3V',brand:'Casa Madero',d:'El favorito en Tulum. Servido en su villa a temperatura ideal.',p:890,g:'linear-gradient(150deg,#5e2432,#2a0f16)',ok:true},
- {id:'tinto-xanic',cat:'Vinos',n:'Vino tinto Monte Xanic Calixa',brand:'Monte Xanic',d:'El que más se pide en San Miguel. Ideal para cena en terraza.',p:980,g:'linear-gradient(150deg,#6b2d3a,#2c1018)',ok:true},
- {id:'blanco-madero',cat:'Vinos',n:'Vino blanco Casa Madero 2V',brand:'Casa Madero',d:'Frío, fresco y perfecto para el mediodía de la Riviera.',p:790,g:'linear-gradient(150deg,#c69a4b,#6e4f16)',ok:true},
- {id:'espumoso',cat:'Vinos',n:'Espumoso Freixenet',brand:'Freixenet',d:'Para el atardecer en la alberca o frente al mar.',p:720,g:'linear-gradient(150deg,#d8b978,#8a6425)',ok:true},
- {id:'gran-reserva',cat:'Vinos',n:'Gran Reserva edición limitada',brand:'Casa Madero Gran Reserva',d:'Hoy no está en cava. la IA la localiza con el proveedor más rápido.',p:2400,g:'linear-gradient(150deg,#2e2e4a,#12121f)',ok:false},
+ {id:'tinto-madero',cat:'Vinos',n:'Vino Tinto Casa Madero 3V 750 ml',brand:'Casa Madero · La Europea',d:'El favorito en Tulum. Ensamble de Cabernet Sauvignon, Merlot y Tempranillo, servido en su villa a temperatura ideal.',p:525,g:'linear-gradient(150deg,#5e2432,#2a0f16)',ok:true},
+ {id:'tinto-xanic',cat:'Vinos',n:'Vino Tinto Calixa Blend Monte Xanic 750 ml',brand:'Monte Xanic · La Europea',d:'El que más se pide en San Miguel. Ideal para cena en terraza.',p:510,g:'linear-gradient(150deg,#6b2d3a,#2c1018)',ok:true},
+ {id:'blanco-madero',cat:'Vinos',n:'Vino Blanco Chardonnay Casa Madero 750 ml',brand:'Casa Madero · La Europea',d:'Frío, fresco y perfecto para el mediodía de la Riviera.',p:385,g:'linear-gradient(150deg,#c69a4b,#6e4f16)',ok:true},
+ {id:'espumoso',cat:'Vinos',n:'Vino Espumoso Freixenet Cordón Negro Brut 750 ml',brand:'Freixenet · La Europea',d:'Para el atardecer en la alberca o frente al mar.',p:479,g:'linear-gradient(150deg,#d8b978,#8a6425)',ok:true},
+ {id:'gran-reserva',cat:'Vinos',n:'Vino Tinto Gran Ricardo Monte Xanic 750 ml',brand:'Monte Xanic · La Europea',d:'Hoy no está en cava. La IA lo localiza con el proveedor más rápido.',p:2150,g:'linear-gradient(150deg,#2e2e4a,#12121f)',ok:false},
+ {id:'mariatinto',cat:'Vinos',n:'Vino Tinto Mariatinto 750 ml',brand:'Mariatinto · La Europea',d:'Tinto mexicano para cena en la villa.',p:795,g:'linear-gradient(150deg,#6e2438,#2c1018)',ok:true},
+ {id:'matarromera',cat:'Vinos',n:'Vino Tinto Matarromera Crianza 750 ml',brand:'Matarromera · La Europea',d:'Crianza española para una noche especial.',p:1099,g:'linear-gradient(150deg,#7a2d2d,#311212)',ok:true},
+ {id:'xanic-seleccion',cat:'Vinos',n:'Vino Tinto Monte Xanic Selección 750 ml',brand:'Monte Xanic · La Europea',d:'Selección de la casa para compartir.',p:850,g:'linear-gradient(150deg,#5c2a3a,#241016)',ok:true},
  {id:'mezcal',cat:'Destilados',n:'Mezcal joven 400 Conejos',brand:'400 Conejos',d:'Servicio en villa con naranja y sal de gusano.',p:640,g:'linear-gradient(150deg,#8c6a2f,#3a2a0d)',ok:true},
  {id:'ceviche',cat:'Cocina',n:'Ceviche de la Riviera',brand:'Pesca del día',d:'Pesca local, lima, cebolla morada y tostadas de maíz.',p:420,g:'linear-gradient(150deg,#2f7d8c,#0d3540)',ok:true},
  {id:'pizza',cat:'Cocina',n:'Pizza napolitana Foggata',brand:'Foggata',d:'Horno de leña, masa madre y mozzarella fresca.',p:380,g:'linear-gradient(150deg,#b96a44,#5e2f1a)',ok:true},
@@ -1917,7 +1920,7 @@ function clipParaTexto(texto){
     [/punto nfc|para entrar, acerque/,'puerta_nfc'],
     [/con mucho gusto\. estoy aqui/,'gracias'],
     [/paso con el equipo de la villa/,'recepcion'],
-    [/casa madero tres/,'vino_recomendacion'],
+    [/casa madero tres/,'vinos_opciones'],
     [/tacos, que rico|de que los quiere: pastor|con picante o sin picante/,'tacos'],
     [/postre|postrecito/,'postre'],
     [/no tengo tequila/,'tequila_no'],
@@ -2179,7 +2182,7 @@ function respDlg(html,chips,decir,voz){
 function preguntaDlg(texto,chips){return respDlg(texto,chips,String(texto).replace(/<[^>]+>/g,' '))}
 function responderDialogo(v){askAura(v)}
 const NOMBRE_CORTO={'tinto-madero':'Casa Madero 3V','tinto-xanic':'Monte Xanic Calixa',
-  'blanco-madero':'Casa Madero 2V','espumoso':'Freixenet','gran-reserva':'Gran Reserva',
+  'blanco-madero':'Casa Madero Chardonnay','espumoso':'Freixenet','gran-reserva':'Gran Ricardo Monte Xanic',
   'mezcal':'Mezcal 400 Conejos','ceviche':'ceviche de la Riviera','pizza':'pizza napolitana',
   'chef':'cena de chef privado','desayuno':'desayuno flotante','sin-alcohol':'mocktail de la casa',
   'cata':'cata privada al atardecer','masaje':'masaje en villa','amenidades':'kit de amenidades'};
@@ -2413,7 +2416,7 @@ function seguirDialogo(q){
     if(/botella|compartir|vino|con alcohol/.test(q)){dialogo.tema='vino';dialogo.datos={};
       return respuestaOpciones(dlgTu('Claro. Estos vinos tengo disponibles en <b>'+hotel().name+'</b>, primero lo que más se pide aquí, precio final con servicio TROBBU incluido:',
         'Claro. Estos vinos tengo disponibles aquí, primero lo que más se pide, precio final incluido:'),
-        ['tinto-madero','tinto-xanic','blanco-madero','espumoso','gran-reserva','mezcal'].map(itemDlg),null,null,'vino');}
+        ['tinto-madero','tinto-xanic','blanco-madero','espumoso','mariatinto','xanic-seleccion','matarromera','gran-reserva','mezcal'].map(itemDlg),null,null,'vino');}
     if(/fresco|frio/.test(q))return recomendarDlg(
       dlgTu('Algo fresco para la villa, mire estas opciones:','Algo fresco para la villa, mira estas opciones:'),
       [itemDlg('blanco-madero'),itemDlg('espumoso'),itemDlg('sin-alcohol')],{ordenFijo:true});
@@ -2471,7 +2474,7 @@ function seguirDialogo(q){
     if(/otra botella|otro vino/.test(q)){dialogo.tema='vino';dialogo.datos={};
       return respuestaOpciones(dlgTu('Claro, otra botella. Mire las opciones disponibles, primero lo que más se pide aquí, precio final incluido:',
         'Claro, otra botella. Mira las opciones disponibles, primero lo que más se pide aquí, precio final incluido:'),
-        ['tinto-madero','tinto-xanic','blanco-madero','espumoso','gran-reserva','mezcal'].map(itemDlg),null,null,'vino');}
+        ['tinto-madero','tinto-xanic','blanco-madero','espumoso','mariatinto','xanic-seleccion','matarromera','gran-reserva','mezcal'].map(itemDlg),null,null,'vino');}
     return null; /* otro tema: lo maneja iniciarDialogo */
   }
   if(paso==='no_gusto'){
@@ -2480,7 +2483,7 @@ function seguirDialogo(q){
       if(dialogo.tema==='comida')return respuestaOpciones(dlgTu('Claro, cambiamos. Esto tengo para comer, primero lo que más se pide aquí, con precio final:','Claro, cambiamos. Esto tengo para comer, primero lo que más se pide aquí, con precio final:'),
         ITEMS.filter(i=>i.cat==='Cocina'&&i.id!=='sin-alcohol'),null,null,'comida');
       return respuestaOpciones(dlgTu('Claro, cambiamos de tipo. Estos vinos tengo disponibles, primero lo que más se pide aquí, precio final incluido:','Claro, cambiamos de tipo. Estos vinos tengo disponibles, primero lo que más se pide aquí, precio final incluido:'),
-        ['tinto-madero','tinto-xanic','blanco-madero','espumoso','gran-reserva','mezcal'].map(itemDlg),null,null,'vino');}
+        ['tinto-madero','tinto-xanic','blanco-madero','espumoso','mariatinto','xanic-seleccion','matarromera','gran-reserva','mezcal'].map(itemDlg),null,null,'vino');}
     return null;
   }
   if(paso==='general'){
