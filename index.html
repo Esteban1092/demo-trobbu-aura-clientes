@@ -1296,20 +1296,169 @@ const ITEMS=[
  {id:'blanco-madero',cat:'Vinos',n:'Vino blanco Casa Madero 2V',brand:'Casa Madero',d:'Frío, fresco y perfecto para el mediodía de la Riviera.',p:790,g:'linear-gradient(150deg,#c69a4b,#6e4f16)',ok:true},
  {id:'espumoso',cat:'Vinos',n:'Espumoso Freixenet',brand:'Freixenet',d:'Para el atardecer en la alberca o frente al mar.',p:720,g:'linear-gradient(150deg,#d8b978,#8a6425)',ok:true},
  {id:'gran-reserva',cat:'Vinos',n:'Gran Reserva edición limitada',brand:'Casa Madero Gran Reserva',d:'Hoy no está en cava. la IA la localiza con el proveedor más rápido.',p:2400,g:'linear-gradient(150deg,#2e2e4a,#12121f)',ok:false},
- {id:'mezcal',cat:'Vinos',n:'Mezcal joven 400 Conejos',brand:'400 Conejos',d:'Servicio en villa con naranja y sal de gusano.',p:640,g:'linear-gradient(150deg,#8c6a2f,#3a2a0d)',ok:true},
+ {id:'mezcal',cat:'Destilados',n:'Mezcal joven 400 Conejos',brand:'400 Conejos',d:'Servicio en villa con naranja y sal de gusano.',p:640,g:'linear-gradient(150deg,#8c6a2f,#3a2a0d)',ok:true},
  {id:'ceviche',cat:'Cocina',n:'Ceviche de la Riviera',brand:'Pesca del día',d:'Pesca local, lima, cebolla morada y tostadas de maíz.',p:420,g:'linear-gradient(150deg,#2f7d8c,#0d3540)',ok:true},
  {id:'pizza',cat:'Cocina',n:'Pizza napolitana Foggata',brand:'Foggata',d:'Horno de leña, masa madre y mozzarella fresca.',p:380,g:'linear-gradient(150deg,#b96a44,#5e2f1a)',ok:true},
  {id:'chef',cat:'Cocina',n:'Cena de chef privado',brand:'Chef TROBBU',d:'Menú de degustación preparado en su villa, para la mesa completa.',p:3200,g:'linear-gradient(150deg,#17402e,#0b241a)',ok:true},
  {id:'desayuno',cat:'Cocina',n:'Desayuno flotante en alberca',brand:'Cocina TROBBU',d:'Fruta, pan dulce, café de altura y jugo, servido en el agua.',p:850,g:'linear-gradient(150deg,#c69a4b,#6e4f16)',ok:true},
- {id:'sin-alcohol',cat:'Cocina',n:'Agua fresca y mocktail de la casa',brand:'De la casa',d:'Chaya, jamaica o maracuyá, sin alcohol y muy frío.',p:180,g:'linear-gradient(150deg,#2e6b4f,#0b241a)',ok:true},
+ {id:'sin-alcohol',cat:'Sin alcohol',n:'Agua fresca y mocktail de la casa',brand:'De la casa',d:'Chaya, jamaica o maracuyá, sin alcohol y muy frío.',p:180,g:'linear-gradient(150deg,#2e6b4f,#0b241a)',ok:true},
  {id:'cata',cat:'Experiencias',n:'Cata privada al atardecer',brand:'Sommelier TROBBU',d:'Sommelier en su terraza con maridaje de quesos mexicanos.',p:2100,g:'linear-gradient(150deg,#7a2e3f,#33121c)',ok:true},
  {id:'masaje',cat:'Experiencias',n:'Masaje en villa 60 minutos',brand:'Spa TROBBU',d:'Sin salir de su villa, con aromaterapia de la selva.',p:1600,g:'linear-gradient(150deg,#2e6b4f,#0b241a)',ok:true},
  {id:'amenidades',cat:'Amenidades',n:'Kit de amenidades premium',brand:'TROBBU',d:'Toallas extra, bloqueador, repelente natural y hielo.',p:250,g:'linear-gradient(150deg,#4a4a6b,#1d1d33)',ok:true}
 ];
+
+/* ===== CATÁLOGO MUNDIAL TROBBU =====
+   Marcas y platillos conocidos, precios del sistema en MXN.
+   Botellas (Vinos/Destilados): +10% en cava, +15% localizada urgente.
+   Coctelería, cocina, postres y sin alcohol: precio final directo. */
+const CATALOGO_MUNDIAL=[
+['mx-santo-tomas','Vinos','Santo Tomás Cabernet Sauvignon','Santo Tomás · México',760,1,'mexico mexicano tinto cabernet cena carne'],
+['mx-cetto','Vinos','L.A. Cetto Petite Sirah','L.A. Cetto · México',540,1,'mexico mexicano tinto economico barato cena'],
+['mx-xanic-sauvignon','Vinos','Monte Xanic Sauvignon Blanc','Monte Xanic · México',920,1,'mexico mexicano blanco fresco mariscos'],
+['mx-madero-chardonnay','Vinos','Casa Madero Chardonnay','Casa Madero · México',820,1,'mexico mexicano blanco fresco cena'],
+['mx-pijoan','Vinos','Vino Pijoan Marella','Pijoan · Valle de Guadalupe',1180,1,'mexico mexicano tinto especial cena'],
+['mx-roganto','Vinos','Roganto Nebbiolo','Roganto · Valle de Guadalupe',1350,0,'mexico mexicano tinto especial localizada'],
+['fr-bordeaux','Vinos','Château Bordeaux reserva','Burdeos · Francia',1650,1,'francia frances tinto bordeaux burdeos cena carne especial'],
+['fr-borgona','Vinos','Pinot Noir de Borgoña','Borgoña · Francia',1980,1,'francia frances tinto pinot noir borgona cena romantica'],
+['fr-chablis','Vinos','Chablis Premier Cru','Chablis · Francia',1750,1,'francia frances blanco chablis mariscos fresco'],
+['fr-sancerre','Vinos','Sancerre Sauvignon Blanc','Sancerre · Francia',1580,1,'francia frances blanco sancerre mariscos fresco'],
+['fr-rhone','Vinos','Côtes du Rhône tinto','Valle del Ródano · Francia',1120,1,'francia frances tinto rhone cena'],
+['fr-provence','Vinos','Rosado de Provenza','Provenza · Francia',980,1,'francia frances rosado rose fresco alberca'],
+['it-barolo','Vinos','Barolo DOCG','Piamonte · Italia',2450,1,'italia italiano tinto barolo cena carne especial'],
+['it-chianti','Vinos','Chianti Classico','Toscana · Italia',1080,1,'italia italiano tinto chianti pasta cena'],
+['it-brunello','Vinos','Brunello di Montalcino','Toscana · Italia',2850,0,'italia italiano tinto brunello especial localizada'],
+['it-pinot-grigio','Vinos','Pinot Grigio delle Venezie','Véneto · Italia',720,1,'italia italiano blanco pinot grigio fresco mariscos barato'],
+['it-amarone','Vinos','Amarone della Valpolicella','Véneto · Italia',2280,1,'italia italiano tinto amarone cena especial'],
+['it-prosecco','Vinos','Prosecco DOC Extra Dry','Véneto · Italia',680,1,'italia italiano espumoso prosecco brindar celebracion fresco'],
+['es-rioja','Vinos','Rioja Reserva','La Rioja · España',1180,1,'espana espanol tinto rioja cena carne'],
+['es-ribera','Vinos','Ribera del Duero Crianza','Ribera del Duero · España',1320,1,'espana espanol tinto ribera cena carne'],
+['es-albarino','Vinos','Albariño Rías Baixas','Galicia · España',890,1,'espana espanol blanco albarino mariscos fresco'],
+['es-priorat','Vinos','Priorat tinto','Priorat · España',1850,0,'espana espanol tinto priorat especial localizada'],
+['es-cava','Vinos','Cava Brut Reserva','Penedès · España',760,1,'espana espanol espumoso cava brindar celebracion'],
+['ar-malbec','Vinos','Catena Malbec','Mendoza · Argentina',940,1,'argentina argentino tinto malbec cena carne'],
+['ar-norton','Vinos','Norton Reserva Malbec','Mendoza · Argentina',780,1,'argentina argentino tinto malbec economico cena'],
+['ar-torrontes','Vinos','Torrontés de Cafayate','Salta · Argentina',690,1,'argentina argentino blanco torrontes fresco'],
+['cl-concha','Vinos','Concha y Toro Casillero del Diablo','Valle Central · Chile',620,1,'chile chileno tinto cabernet economico barato cena'],
+['cl-montes','Vinos','Montes Alpha Cabernet','Colchagua · Chile',1150,1,'chile chileno tinto cabernet cena carne'],
+['cl-carmenere','Vinos','Carmenère Reserva','Valle del Maipo · Chile',840,1,'chile chileno tinto carmenere cena'],
+['us-napa','Vinos','Cabernet Sauvignon de Napa','Napa Valley · EEUU',2350,1,'eeuu estados unidos americano tinto napa cabernet especial carne'],
+['us-sonoma','Vinos','Chardonnay de Sonoma','Sonoma · EEUU',1280,1,'eeuu estados unidos americano blanco chardonnay cena'],
+['us-oregon','Vinos','Pinot Noir de Oregón','Willamette · EEUU',1520,1,'eeuu estados unidos americano tinto pinot noir cena romantica'],
+['ch-moet','Vinos','Champagne Moët & Chandon Brut','Champagne · Francia',2100,1,'francia frances champagne champana espumoso brindar celebracion aniversario'],
+['ch-veuve','Vinos','Champagne Veuve Clicquot Brut','Champagne · Francia',2350,1,'francia frances champagne champana espumoso brindar celebracion aniversario'],
+['ch-dom','Vinos','Dom Pérignon Vintage','Champagne · Francia',6800,0,'francia frances champagne champana espumoso brindar celebracion especial localizada'],
+['teq-don-julio-blanco','Destilados','Tequila Don Julio Blanco','Don Julio · México',980,1,'tequila blanco mexico coctel margarita'],
+['teq-don-julio-reposado','Destilados','Tequila Don Julio Reposado','Don Julio · México',1150,1,'tequila reposado mexico cena'],
+['teq-don-julio-anejo','Destilados','Tequila Don Julio Añejo','Don Julio · México',1450,1,'tequila anejo mexico especial'],
+['teq-clase-azul','Destilados','Tequila Clase Azul Reposado','Clase Azul · México',2850,1,'tequila reposado mexico especial celebracion'],
+['teq-herradura','Destilados','Tequila Herradura Reposado','Herradura · México',890,1,'tequila reposado mexico'],
+['teq-patron','Destilados','Tequila Patrón Silver','Patrón · México',1250,1,'tequila blanco silver mexico coctel'],
+['mez-montelobos','Destilados','Mezcal Montelobos Joven','Montelobos · Oaxaca',780,1,'mezcal joven oaxaca mexico'],
+['mez-del-maguey','Destilados','Mezcal Del Maguey Vida','Del Maguey · Oaxaca',920,1,'mezcal joven oaxaca mexico coctel'],
+['mez-koch','Destilados','Mezcal Koch Espadín','Koch · Oaxaca',860,0,'mezcal espadin oaxaca mexico localizada'],
+['wh-macallan','Destilados','Whisky The Macallan 12','The Macallan · Escocia',1850,1,'whisky escoces single malt especial'],
+['wh-glenfiddich','Destilados','Whisky Glenfiddich 12','Glenfiddich · Escocia',1250,1,'whisky escoces single malt'],
+['wh-jw-black','Destilados','Whisky Johnnie Walker Black Label','Johnnie Walker · Escocia',980,1,'whisky escoces blend'],
+['wh-buchanans','Destilados','Whisky Buchanan’s 12','Buchanan’s · Escocia',920,1,'whisky escoces blend'],
+['wh-jack','Destilados','Whiskey Jack Daniel’s','Jack Daniel’s · EEUU',720,1,'whisky whiskey americano eeuu'],
+['wh-makers','Destilados','Bourbon Maker’s Mark','Maker’s Mark · EEUU',860,1,'whisky bourbon americano eeuu coctel'],
+['ron-zacapa','Destilados','Ron Zacapa 23','Zacapa · Guatemala',1350,1,'ron anejo especial'],
+['ron-flor','Destilados','Ron Flor de Caña 12','Flor de Caña · Nicaragua',820,1,'ron anejo'],
+['ron-havana','Destilados','Ron Havana Club 7','Havana Club · Cuba',680,1,'ron anejo cuba mojito'],
+['ron-appleton','Destilados','Ron Appleton Estate','Appleton · Jamaica',760,1,'ron anejo jamaica'],
+['vod-grey','Destilados','Vodka Grey Goose','Grey Goose · Francia',980,1,'vodka francia coctel martini'],
+['vod-belvedere','Destilados','Vodka Belvedere','Belvedere · Polonia',920,1,'vodka polonia coctel'],
+['vod-titos','Destilados','Vodka Tito’s Handmade','Tito’s · EEUU',720,1,'vodka eeuu coctel'],
+['gin-hendricks','Destilados','Gin Hendrick’s','Hendrick’s · Escocia',980,1,'gin ginebra coctel gin tonic'],
+['gin-tanqueray','Destilados','Gin Tanqueray London Dry','Tanqueray · Inglaterra',680,1,'gin ginebra coctel gin tonic'],
+['gin-bombay','Destilados','Gin Bombay Sapphire','Bombay Sapphire · Inglaterra',720,1,'gin ginebra coctel gin tonic'],
+['coc-margarita','Coctelería','Margarita clásica','Bar TROBBU',260,1,'coctel cocktail margarita tequila fresco'],
+['coc-mezcalita','Coctelería','Mezcalita de maracuyá','Bar TROBBU',290,1,'coctel cocktail mezcalita mezcal fresco'],
+['coc-paloma','Coctelería','Paloma de tequila','Bar TROBBU',250,1,'coctel cocktail paloma tequila fresco'],
+['coc-negroni','Coctelería','Negroni','Bar TROBBU',320,1,'coctel cocktail negroni gin amargo clasico'],
+['coc-old-fashioned','Coctelería','Old Fashioned','Bar TROBBU',340,1,'coctel cocktail old fashioned bourbon whisky clasico'],
+['coc-manhattan','Coctelería','Manhattan','Bar TROBBU',340,1,'coctel cocktail manhattan whisky clasico'],
+['coc-martini','Coctelería','Dry Martini','Bar TROBBU',330,1,'coctel cocktail martini gin vodka clasico'],
+['coc-mojito','Coctelería','Mojito cubano','Bar TROBBU',260,1,'coctel cocktail mojito ron fresco'],
+['coc-caipirinha','Coctelería','Caipirinha','Bar TROBBU',270,1,'coctel cocktail caipirinha fresco'],
+['coc-aperol','Coctelería','Aperol Spritz','Bar TROBBU',290,1,'coctel cocktail aperol spritz espumoso fresco atardecer'],
+['coc-gin-tonic','Coctelería','Gin tonic botánico','Bar TROBBU',280,1,'coctel cocktail gin tonic fresco'],
+['coc-moscow','Coctelería','Moscow Mule','Bar TROBBU',290,1,'coctel cocktail moscow mule vodka fresco'],
+['coc-daiquiri','Coctelería','Daiquiri clásico','Bar TROBBU',270,1,'coctel cocktail daiquiri ron fresco'],
+['coc-carajillo','Coctelería','Carajillo','Bar TROBBU',280,1,'coctel cocktail carajillo cafe licor cena'],
+['coc-espresso-martini','Coctelería','Espresso Martini','Bar TROBBU',320,1,'coctel cocktail espresso martini cafe'],
+['coc-sangria','Coctelería','Sangría de la casa','Bar TROBBU',240,1,'coctel cocktail sangria vino fresco economico'],
+['com-tacos-pastor','Cocina','Tacos al pastor (orden de 4)','Cocina TROBBU',280,1,'mexicana mexicano tacos pastor cena economico'],
+['com-tacos-asada','Cocina','Tacos de carne asada (orden de 4)','Cocina TROBBU',340,1,'mexicana mexicano tacos asada cena'],
+['com-cochinita','Cocina','Cochinita pibil yucateca','Cocina TROBBU',360,1,'mexicana mexicano yucateca cochinita cena'],
+['com-mole','Cocina','Mole poblano con pollo','Cocina TROBBU',420,1,'mexicana mexicano mole cena'],
+['com-enchiladas','Cocina','Enchiladas verdes','Cocina TROBBU',320,1,'mexicana mexicano enchiladas cena'],
+['com-chilaquiles','Cocina','Chilaquiles con huevo','Cocina TROBBU',260,1,'mexicana mexicano desayuno chilaquiles economico'],
+['com-guacamole','Cocina','Guacamole con totopos','Cocina TROBBU',220,1,'mexicana mexicano guacamole entrada ligero economico'],
+['com-esquites','Cocina','Esquites de la casa','Cocina TROBBU',160,1,'mexicana mexicano esquites entrada economico'],
+['com-pozole','Cocina','Pozole rojo','Cocina TROBBU',340,1,'mexicana mexicano pozole cena'],
+['com-aguachile','Cocina','Aguachile de camarón','Pesca del día',460,1,'mariscos camaron aguachile fresco cena'],
+['com-pulpo','Cocina','Pulpo a las brasas','Pesca del día',620,1,'mariscos pulpo cena especial'],
+['com-langosta','Cocina','Langosta al ajillo','Pesca del día',1450,0,'mariscos langosta cena especial localizada'],
+['com-ostiones','Cocina','Ostiones frescos (6)','Pesca del día',520,1,'mariscos ostiones fresco entrada celebracion'],
+['com-camarones','Cocina','Camarones al coco','Pesca del día',540,1,'mariscos camarones cena'],
+['com-pescado','Cocina','Pescado zarandeado','Pesca del día',780,1,'mariscos pescado cena compartir'],
+['com-paella','Cocina','Paella de mariscos para dos','Cocina TROBBU',980,1,'mariscos paella espanola cena compartir'],
+['com-ribeye','Cocina','Ribeye a la parrilla','Cortes TROBBU',980,1,'cortes carne ribeye cena especial'],
+['com-arrachera','Cocina','Arrachera marinada','Cortes TROBBU',620,1,'cortes carne arrachera cena'],
+['com-tomahawk','Cocina','Tomahawk para compartir','Cortes TROBBU',1850,0,'cortes carne tomahawk cena especial compartir localizada'],
+['com-filete','Cocina','Filete de res en salsa de vino','Cortes TROBBU',860,1,'cortes carne filete cena romantica'],
+['com-cordero','Cocina','Costillas de cordero','Cortes TROBBU',920,1,'cortes cordero cena especial'],
+['com-pato','Cocina','Pato confitado','Cocina TROBBU',840,1,'internacional pato cena especial'],
+['com-sushi','Cocina','Sushi y sashimi del chef','Cocina TROBBU',680,1,'internacional japones sushi mariscos cena fresco'],
+['com-ramen','Cocina','Ramen tonkotsu','Cocina TROBBU',380,1,'internacional japones ramen cena'],
+['com-carbonara','Cocina','Pasta carbonara','Cocina TROBBU',420,1,'internacional italiana pasta cena'],
+['com-risotto','Cocina','Risotto de hongos','Cocina TROBBU',520,1,'internacional italiana risotto cena vegetariano'],
+['com-hamburguesa','Cocina','Hamburguesa premium','Cocina TROBBU',420,1,'internacional hamburguesa cena'],
+['com-cesar','Cocina','Ensalada César con pollo','Cocina TROBBU',340,1,'internacional ensalada ligero fresco'],
+['com-burrata','Cocina','Burrata con jitomate heirloom','Cocina TROBBU',380,1,'internacional italiana burrata entrada ligero'],
+['com-sopa','Cocina','Sopa de tortilla','Cocina TROBBU',240,1,'mexicana sopa cena ligero economico'],
+['com-huevos','Cocina','Huevos rancheros','Cocina TROBBU',240,1,'mexicana desayuno huevos economico'],
+['com-hotcakes','Cocina','Hot cakes con frutos rojos','Cocina TROBBU',260,1,'desayuno hot cakes dulce'],
+['pos-tiramisu','Postres','Tiramisú clásico','Repostería TROBBU',240,1,'postre dulce italiano tiramisu cena'],
+['pos-cheesecake','Postres','Cheesecake de frutos rojos','Repostería TROBBU',240,1,'postre dulce cheesecake'],
+['pos-marquesitas','Postres','Marquesitas de queso de bola','Repostería TROBBU',160,1,'postre dulce yucateco marquesitas economico'],
+['pos-churros','Postres','Churros con chocolate','Repostería TROBBU',180,1,'postre dulce churros mexicano'],
+['pos-flan','Postres','Flan napolitano','Repostería TROBBU',180,1,'postre dulce flan'],
+['pos-brownie','Postres','Brownie con helado','Repostería TROBBU',260,1,'postre dulce brownie chocolate'],
+['pos-pavlova','Postres','Pavlova de frutos tropicales','Repostería TROBBU',280,1,'postre dulce pavlova fresco'],
+['pos-affogato','Postres','Affogato de espresso','Repostería TROBBU',190,1,'postre dulce cafe affogato'],
+['pos-helado','Postres','Helado artesanal','Repostería TROBBU',170,1,'postre dulce helado economico'],
+['pos-pastel','Postres','Pastel de chocolate','Repostería TROBBU',250,1,'postre dulce pastel chocolate celebracion'],
+['sa-mojito-virgen','Sin alcohol','Mojito virgen','Bar TROBBU',180,1,'sin alcohol mocktail fresco economico'],
+['sa-limonada','Sin alcohol','Limonada de hierbabuena','Bar TROBBU',140,1,'sin alcohol limonada fresco economico'],
+['sa-jamaica','Sin alcohol','Agua de jamaica','Bar TROBBU',120,1,'sin alcohol jamaica fresco economico'],
+['sa-horchata','Sin alcohol','Horchata de arroz','Bar TROBBU',130,1,'sin alcohol horchata dulce economico'],
+['sa-coco','Sin alcohol','Coco frío natural','Bar TROBBU',150,1,'sin alcohol coco fresco economico'],
+['sa-cafe','Sin alcohol','Café de altura','Bar TROBBU',110,1,'sin alcohol cafe desayuno economico'],
+['sa-espresso','Sin alcohol','Espresso doble','Bar TROBBU',120,1,'sin alcohol cafe espresso economico'],
+['sa-capuchino','Sin alcohol','Capuchino','Bar TROBBU',140,1,'sin alcohol cafe capuchino economico'],
+['sa-te','Sin alcohol','Té de hierbas','Bar TROBBU',120,1,'sin alcohol te ligero economico'],
+['sa-jugo-verde','Sin alcohol','Jugo verde','Bar TROBBU',160,1,'sin alcohol jugo verde fresco desayuno']
+];
+const GRAD_CAT={'Vinos':'linear-gradient(150deg,#5e2432,#2a0f16)','Destilados':'linear-gradient(150deg,#8c6a2f,#3a2a0d)','Coctelería':'linear-gradient(150deg,#b96a44,#5e2f1a)','Cocina':'linear-gradient(150deg,#17402e,#0b241a)','Postres':'linear-gradient(150deg,#7a2e3f,#33121c)','Sin alcohol':'linear-gradient(150deg,#2e6b4f,#0b241a)'};
+CATALOGO_MUNDIAL.forEach((r,idx)=>{
+  const [id,cat,n,brand,p,ok,tags]=r;
+  const botella=cat==='Vinos'||cat==='Destilados';
+  ITEMS.push({id,cat,n,brand,p,ok:!!ok,tags,g:GRAD_CAT[cat]||GRAD_CAT.Cocina,
+    score:1000-idx,
+    d:(botella?(ok?'En cava de su destino. ':'Se localiza urgente con proveedor. '):'Preparado para su villa. ')
+      +brand+'. '+(tags.includes('celebracion')?'Ideal para celebrar. ':tags.includes('mariscos')?'Va muy bien con mariscos. ':tags.includes('cena')?'Pensado para cenar en su villa. ':tags.includes('fresco')?'Fresco y listo para servir. ':'Recomendado por la IA de su villa.')});
+});
+ITEMS.forEach((it,i)=>{if(it.score===undefined)it.score=1200-i*10;if(!it.tags)it.tags=(it.n+' '+it.brand+' '+it.cat).toLowerCase()});
+const TAGS_BASE={'tinto-madero':'mexico mexicano tinto cena carne','tinto-xanic':'mexico mexicano tinto cena','blanco-madero':'mexico mexicano blanco fresco mariscos','espumoso':'espana espanol espumoso cava brindar celebracion','gran-reserva':'mexico mexicano tinto especial cena','mezcal':'mezcal joven mexico','ceviche':'mariscos ceviche fresco cena','pizza':'internacional italiana pizza cena','chef':'cena especial compartir','desayuno':'desayuno','sin-alcohol':'sin alcohol mocktail fresco'};
+ITEMS.forEach(it=>{if(TAGS_BASE[it.id])it.tags=TAGS_BASE[it.id]});
+
 /* Precios botella ruta La Europea: precio del sistema + servicio TROBBU.
    10% botella en cava, 15% si se localiza urgente. Sin afirmar integracion
    en vivo con La Europea: el precio final siempre se ve antes de firmar. */
-function servicioPct(it){return it&&it.cat==='Vinos'?(it.ok?10:15):0}
+function esBotella(it){return it&&(it.cat==='Vinos'||it.cat==='Destilados')}
+function servicioPct(it){return esBotella(it)?(it.ok?10:15):0}
 function servicioMonto(it){return Math.round(it.p*servicioPct(it)/100)}
 function precioFinal(it){return it.p+servicioMonto(it)}
 function precioBreak(it){
@@ -1581,6 +1730,9 @@ function addMsg(html,me=false){const d=document.createElement('div');d.className
 function auraSay(html){addMsg(html)}
 /* El saludo proactivo con tendencia y precios se agrega al final, ya con sesión y destino aplicados. */
 function addByKeyword(q){
+  const qty0=/\b(dos|2)\b/.test(q)?2:/\b(tres|3)\b/.test(q)?3:/\b(cuatro|4)\b/.test(q)?4:1;
+  const exact=ITEMS.filter(i=>i.ok).map(i=>({i,score:textoItem(i).split(' ').filter(w=>w.length>3&&q.includes(w)).length})).filter(x=>x.score>=2).sort((a,b)=>b.score-a.score)[0];
+  if(exact){for(let k=0;k<qty0;k++)addToCart(exact.i.id,false);return{...exact.i,qty:qty0}}
   const map=[[/tinto|vino rojo/,'tinto-madero'],[/blanco/,'blanco-madero'],[/espumoso|champagne|prosecco/,'espumoso'],[/mezcal/,'mezcal'],[/ceviche|marisco/,'ceviche'],[/pizza|foggata/,'pizza'],[/chef|cena|cena privada/,'chef'],[/desayuno/,'desayuno'],[/sin alcohol|mocktail|agua fresca/,'sin-alcohol'],[/cata/,'cata'],[/masaje|spa/,'masaje']];
   const qty=/\b(dos|2)\b/.test(q)?2:/\b(tres|3)\b/.test(q)?3:/\b(cuatro|4)\b/.test(q)?4:1;
   for(const[re,id]of map){if(re.test(q)){const it=ITEMS.find(i=>i.id===id);for(let k=0;k<qty;k++)addToCart(id,false);return{...it,qty}}}
@@ -1833,13 +1985,13 @@ function trendRank(it){
   return i<0?99:i;
 }
 function ordenarOpciones(list){
-  return [...list].sort((a,b)=>trendRank(a)-trendRank(b)||(b.ok-a.ok));
+  return [...list].sort((a,b)=>trendRank(a)-trendRank(b)||((b.score||0)-(a.score||0))||(b.ok-a.ok));
 }
 function opcionHtml(it){
   const pct=servicioPct(it);
   const stock=it.ok
-    ?(it.cat==='Vinos'?'En cava, listo para su villa':'Disponible, listo para su villa')
-    :'No está en cava hoy · se localiza urgente';
+    ?(esBotella(it)?'En cava, listo para su villa':'Disponible, listo para su villa')
+    :(esBotella(it)?'No está en cava hoy · se localiza urgente':'No disponible hoy · se localiza rápido');
   const btn=it.ok
     ?`<button type="button" class="opt-add" onclick="addDesdeChat('${it.id}')">Agregar</button>`
     :`<button type="button" class="opt-add locate" onclick="locateItem('${it.id}')">Localizarlo rápido</button>`;
@@ -1854,7 +2006,7 @@ function respuestaOpciones(intro,list,pregunta,chips,tema){
   const items=ordenarOpciones([...new Set((list||[]).filter(Boolean))]);
   const sug=items.find(i=>i.ok)||items[0];
   const cats=[...new Set(items.map(i=>i.cat))];
-  dialogo.tema=tema||(cats.length===1&&cats[0]==='Vinos'?'vino':cats.length===1&&cats[0]==='Cocina'?'comida':cats.length===1&&cats[0]==='Experiencias'?'experiencias':'tendencia');
+  dialogo.tema=tema||(cats.length===1&&['Vinos','Destilados'].includes(cats[0])?'vino':cats.length===1&&['Cocina','Postres'].includes(cats[0])?'comida':cats.length===1&&cats[0]==='Experiencias'?'experiencias':cats.length===1?'bebida':'tendencia');
   dialogo.candidatos=items.map(i=>i.id);
   dialogo.sugerido=sug?sug.id:null;
   dialogo.vistos=sug?[sug.id]:[];
@@ -1886,7 +2038,92 @@ function addDesdeChat(id){
   scrollChatAbajo(true);
   vozHumana('agregado');
 }
+
+function textoItem(it){return normalizeQ(it.n+' '+it.brand+' '+it.cat+' '+(it.tags||'')+' '+it.d)}
+function buscarCatalogo(filtro,limite=6,orden){
+  let list=ITEMS.filter(filtro);
+  if(orden==='barato')list.sort((a,b)=>precioFinal(a)-precioFinal(b));
+  else if(orden==='caro')list.sort((a,b)=>precioFinal(b)-precioFinal(a));
+  else list=ordenarOpciones(list);
+  return list.slice(0,limite);
+}
+function respuestaCatalogoMundial(q){
+  const pide=/opcion|disponible|cuales|muestrame|ensename|recomienda|sugiere|que puedo|que hay|que tienes|que tienen|quiero|antojo|busco|dame|sin alcohol|para (cenar|brindar|celebrar)|barato|economico|celebracion|celebrar|aniversario/.test(q);
+  if(!pide&&!/^(vinos?|coctel|cocteles|mariscos|cena|postre|tequila|mezcal|whisky|champagne|prosecco)\b/.test(q))return null;
+  const barato=/barato|economico|no tan caro|presupuesto bajo/.test(q);
+  const especial=/especial|premium|mejor|celebracion|celebrar|aniversario|cumpleanos/.test(q);
+  const orden=barato?'barato':especial&&/vino|champagne|botella/.test(q)?'caro':null;
+  const paises=[[/frances|francia/,'francia','vinos franceses'],[/italiano|italia/,'italia','vinos italianos'],[/espanol|espana/,'espana','vinos españoles'],[/argentino|argentina/,'argentina','vinos argentinos'],[/chileno|chile/,'chile','vinos chilenos'],[/mexicano|mexico/,'mexico','vinos mexicanos'],[/americano|eeuu|estados unidos|napa/,'eeuu','vinos de EEUU']];
+  for(const[re,pais,label]of paises){
+    if(re.test(q)&&/vino|tinto|blanco|rosado|espumoso|champagne|botella|opcion/.test(q)){
+      const list=buscarCatalogo(i=>i.cat==='Vinos'&&textoItem(i).includes(pais),6,orden);
+      if(list.length)return respuestaOpciones('Claro. Estos son los <b>'+label+'</b> de la cava, primero lo que más se pide aquí. Precio final con servicio TROBBU incluido y desglose en cada botella:',list,
+        dlgTu('¿Cuál le agrego, o lo busca para cenar, brindar o algo más económico?','¿Cuál te agrego, o lo buscas para cenar, brindar o algo más económico?'),
+        [['Sí, agrégalo','sí, agrégalo'],['Para cenar'],['Para brindar'],['Más barato'],['Mejor otro']],'vino');
+    }
+  }
+  if(/champagne|champana|prosecco|espumoso|brindar|celebracion|celebrar|aniversario/.test(q)){
+    const list=buscarCatalogo(i=>i.cat==='Vinos'&&/champagne|prosecco|espumoso|\bcava\b/.test(normalizeQ(i.n+' '+(i.tags||''))),6,orden);
+    return respuestaOpciones('Para brindar, empiece por estos <b>espumosos y champagnes</b>, primero lo favorito de '+hotel().name+'. Precio final y desglose en cada opción:',list,
+      dlgTu('¿Cuál le agrego para celebrar, o prefiere algo más económico?','¿Cuál te agrego para celebrar, o prefieres algo más económico?'),
+      [['Sí, agrégalo','sí, agrégalo'],['Más barato'],['Mejor otro'],['Algo de comer']],'vino');
+  }
+  const destilados=[[/tequila/,'tequila'],[/mezcal/,'mezcal'],[/whisky|whiskey|bourbon/,'whisky'],[/\bron\b/,'ron'],[/vodka/,'vodka'],[/\bgin\b|ginebra/,'gin']];
+  for(const[re,tipo]of destilados){
+    if(re.test(q)){
+      const list=buscarCatalogo(i=>i.cat==='Destilados'&&textoItem(i).includes(tipo),6,orden);
+      if(list.length)return respuestaOpciones('De <b>'+tipo+'</b> tengo estas botellas, primero lo que más se pide aquí. Precio final con servicio TROBBU incluido:',list,null,null,'vino');
+    }
+  }
+  if(/coctel|cocktail|trago|margarita|negroni|mojito|paloma|carajillo|aperol|martini/.test(q)){
+    const list=buscarCatalogo(i=>i.cat==='Coctelería',6,orden);
+    return respuestaOpciones('De <b>coctelería</b>, estos clásicos salen primero en '+hotel().name+', con precio final:',list,
+      dlgTu('¿Cuál le agrego, o lo quiere fresco, fuerte o sin alcohol?','¿Cuál te agrego, o lo quieres fresco, fuerte o sin alcohol?'),
+      [['Sí, agrégalo','sí, agrégalo'],['Algo fresco','opciones de cocteles frescos'],['Sin alcohol'],['Más barato'],['Mejor otro']],'bebida');
+  }
+  if(/marisco|camaron|pulpo|langosta|ostion|pescado|ceviche|aguachile|paella|sushi/.test(q)){
+    const list=buscarCatalogo(i=>i.cat==='Cocina'&&/mariscos|camaron|pulpo|langosta|ostiones|pescado|ceviche|aguachile|paella|sushi/.test(textoItem(i)),6,orden);
+    return respuestaOpciones('De <b>mariscos</b>, esto es lo que más se pide aquí, con precio final:',list,
+      dlgTu('¿Cuál le agrego, o lo quiere fresco y ligero o fuerte para cenar?','¿Cuál te agrego, o lo quieres fresco y ligero o fuerte para cenar?'),
+      [['Sí, agrégalo','sí, agrégalo'],['Un vino blanco','opciones de vinos blancos'],['Más barato'],['Mejor otro']],'comida');
+  }
+  if(/corte|carne|ribeye|arrachera|tomahawk|filete|cordero/.test(q)){
+    const list=buscarCatalogo(i=>i.cat==='Cocina'&&/cortes|carne|ribeye|arrachera|tomahawk|filete|cordero/.test(textoItem(i)),6,orden);
+    return respuestaOpciones('De <b>cortes</b>, mire estos primero, con precio final:',list,null,null,'comida');
+  }
+  if(/postre|dulce|tiramisu|cheesecake|marquesita|churro|flan|brownie|pastel/.test(q)){
+    const list=buscarCatalogo(i=>i.cat==='Postres',6,orden);
+    return respuestaOpciones('De <b>postres</b> tengo estos, con precio final:',list,null,null,'comida');
+  }
+  if(/sin alcohol|mocktail|agua fresca|no tomo|no quiero alcohol|cafe|capuchino/.test(q)){
+    const list=buscarCatalogo(i=>i.cat==='Sin alcohol',6,orden);
+    return respuestaOpciones('Sin alcohol, perfecto. Esto tengo listo en <b>'+hotel().name+'</b>, con precio final:',list,null,null,'bebida');
+  }
+  if(/vino|vinos|botella|cava|tinto|blanco|rosado/.test(q)){
+    const tipo=/tinto/.test(q)?'tinto':/blanco/.test(q)?'blanco':/rosado|rose/.test(q)?'rosado':null;
+    const list=buscarCatalogo(i=>i.cat==='Vinos'&&(!tipo||textoItem(i).includes(tipo)),6,orden);
+    return respuestaOpciones('Claro. Estos son los <b>vinos del mundo</b> en la cava de '+hotel().name+', primero lo que más se pide aquí. Precio final con servicio TROBBU incluido:',list,
+      dlgTu('¿Cuál le agrego, o lo quiere mexicano, francés, italiano o para brindar?','¿Cuál te agrego, o lo quieres mexicano, francés, italiano o para brindar?'),
+      [['Sí, agrégalo','sí, agrégalo'],['Vinos franceses'],['Vinos mexicanos'],['Para brindar'],['Más barato']],'vino');
+  }
+  if(/cena|cenar|comida|comer|hambre|cocina|mexicana|internacional|taco/.test(q)){
+    const filtro=/mexicana|taco/.test(q)?i=>i.cat==='Cocina'&&textoItem(i).includes('mexican')
+      :/internacional/.test(q)?i=>i.cat==='Cocina'&&textoItem(i).includes('internacional')
+      :i=>i.cat==='Cocina'&&!/desayuno/.test(textoItem(i));
+    const list=buscarCatalogo(filtro,6,orden);
+    return respuestaOpciones('Para <b>cenar en su villa</b>, primero lo que más se pide en '+hotel().name+', con precio final:',list,
+      dlgTu('¿Cuál le agrego, o prefiere mariscos, cortes, cocina mexicana o algo ligero?','¿Cuál te agrego, o prefieres mariscos, cortes, cocina mexicana o algo ligero?'),
+      [['Sí, agrégalo','sí, agrégalo'],['Mariscos'],['Cortes de carne'],['Cocina mexicana'],['Más barato']],'comida');
+  }
+  if(barato){
+    const tema=dialogo.tema;
+    const list=buscarCatalogo(i=>i.ok&&(tema==='vino'?esBotella(i):tema==='comida'?['Cocina','Postres'].includes(i.cat):['Coctelería','Sin alcohol','Cocina'].includes(i.cat)),6,'barato');
+    return respuestaOpciones('Lo más <b>económico</b> y rico que tengo listo, con precio final:',list,null,null,tema||'tendencia');
+  }
+  return null;
+}
 function detectarOpciones(q){
+  const mundial=respuestaCatalogoMundial(q);if(mundial)return mundial;
   const pideOpciones=/opcion|disponible|cuales|muestrame|ensename|ver (la |el |los |las )?(carta|menu|opciones)|^(carta|menu|opciones)\b|recomienda|sugiere|que puedo (pedir|comer|tomar|beber)|\bque\b[^.]*\b(hay|tienes|tienen|me recomiendas|recomiendas)\b|\b(hay|tienes|tienen|disponibles?)\b/.test(q);
   const porId=id=>ITEMS.find(i=>i.id===id);
   const vinos=ITEMS.filter(i=>['tinto-madero','tinto-xanic','blanco-madero','espumoso','gran-reserva'].includes(i.id));
@@ -1999,8 +2236,8 @@ function otroDlg(){
   let next=pool.find(i=>!dialogo.vistos.includes(i.id));
   if(!next){ /* se acabaron los mostrados: ampliar al resto del tema */
     const extra=ITEMS.filter(i=>i.ok&&!dialogo.vistos.includes(i.id)&&
-      (dialogo.tema==='vino'||dialogo.tema==='bebida'?i.cat==='Vinos'
-      :dialogo.tema==='comida'?i.cat==='Cocina'
+      (dialogo.tema==='vino'?esBotella(i):dialogo.tema==='bebida'?['Vinos','Destilados','Coctelería','Sin alcohol'].includes(i.cat)
+      :dialogo.tema==='comida'?['Cocina','Postres'].includes(i.cat)
       :dialogo.tema==='experiencias'?i.cat==='Experiencias':true));
     next=ordenarOpciones(extra)[0];
     if(next&&!dialogo.candidatos.includes(next.id))dialogo.candidatos.push(next.id);
@@ -2021,9 +2258,9 @@ function otroDlg(){
     String(intro).replace(/<[^>]+>/g,' ')+' '+String(pregunta).replace(/<[^>]+>/g,' '));
 }
 function masBaratoDlg(){
-  const delTema=ITEMS.filter(i=>dialogo.tema==='vino'?['tinto-madero','tinto-xanic','blanco-madero','espumoso','gran-reserva','mezcal'].includes(i.id)&&(dialogo.datos.tipo==='mezcal'||i.id!=='mezcal')
-    :dialogo.tema==='bebida'||dialogo.tema==='tendencia'?i.cat==='Vinos'
-    :dialogo.tema==='comida'?i.cat==='Cocina'
+  const delTema=ITEMS.filter(i=>dialogo.tema==='vino'?esBotella(i)
+    :dialogo.tema==='bebida'||dialogo.tema==='tendencia'?['Vinos','Destilados','Coctelería','Sin alcohol'].includes(i.cat)
+    :dialogo.tema==='comida'?['Cocina','Postres'].includes(i.cat)
     :dialogo.tema==='experiencias'?i.cat==='Experiencias':i.ok);
   const pool=[...new Set([...dialogo.candidatos.map(itemDlg).filter(Boolean),...delTema])];
   const actual=itemDlg(dialogo.sugerido);
@@ -2047,26 +2284,18 @@ function masBaratoDlg(){
 }
 function recomendarVinoDlg(){
   const d=dialogo.datos,tipo=d.tipo||'tinto';
-  let list,orden;
-  if(tipo==='blanco')list=[itemDlg('blanco-madero'),itemDlg('espumoso'),itemDlg('sin-alcohol')];
-  else if(tipo==='espumoso'||d.ocasion==='brindar')list=[itemDlg('espumoso'),itemDlg('blanco-madero'),itemDlg('tinto-madero')];
-  else if(tipo==='mezcal')list=[itemDlg('mezcal'),itemDlg('tinto-madero'),itemDlg('espumoso')];
-  else if(tipo==='tequila')list=[itemDlg('mezcal'),itemDlg('tinto-madero'),itemDlg('espumoso')];
-  else list=[itemDlg('tinto-madero'),itemDlg('tinto-xanic'),itemDlg('gran-reserva')];
-  if(d.presupuesto==='barato')orden='barato';
-  else if(d.presupuesto==='especial')orden='caro';
-  const intro=tipo==='tequila'
-    ?dlgTu('Hoy no tengo tequila en la carta, así que no le invento precio: el equipo lo localiza y le confirma antes de cargar. Mientras, de botella esto sí está listo, primero lo que más se pide aquí:',
-           'Hoy no tengo tequila en la carta y no te invento precio: el equipo lo localiza y te confirma antes de cargar. Mientras, esto sí está listo:')
-    :d.ocasion==='brindar'
-      ?dlgTu('Para brindar, le recomiendo empezar por el espumoso. Mire estas opciones, precio final con servicio TROBBU incluido:',
-             'Para brindar, te recomiendo empezar por el espumoso. Mira estas opciones, precio final incluido:')
-      :d.ocasion==='cenar'
-        ?dlgTu('Para cenar en la villa, estos van muy bien. Primero lo que más se pide en '+hotel().name+', precio final con servicio TROBBU incluido:',
-               'Para cenar en la villa, estos van muy bien. Primero lo que más se pide aquí, precio final incluido:')
-        :dlgTu('Perfecto. Mire, primero lo que más se pide en '+hotel().name+', precio final con servicio TROBBU incluido:',
-               'Perfecto. Mira, primero lo que más se pide aquí, precio final incluido:');
-  return recomendarDlg(intro,list,{orden,ordenFijo:d.ocasion==='brindar'||tipo==='blanco'||tipo==='espumoso'});
+  let list;
+  if(tipo==='blanco')list=buscarCatalogo(i=>i.cat==='Vinos'&&textoItem(i).includes('blanco'),3);
+  else if(tipo==='espumoso'||d.ocasion==='brindar')list=buscarCatalogo(i=>i.cat==='Vinos'&&/champagne|prosecco|espumoso|\bcava\b/.test(normalizeQ(i.n+' '+(i.tags||''))),3);
+  else if(['mezcal','tequila'].includes(tipo))list=buscarCatalogo(i=>i.cat==='Destilados'&&textoItem(i).includes(tipo),3);
+  else list=buscarCatalogo(i=>i.cat==='Vinos'&&textoItem(i).includes('tinto'),3);
+  const orden=d.presupuesto==='barato'?'barato':d.presupuesto==='especial'?'caro':null;
+  const intro=d.ocasion==='brindar'
+    ?dlgTu('Para brindar, le recomiendo empezar por el espumoso. Mire estas opciones, precio final con servicio TROBBU incluido:','Para brindar, te recomiendo empezar por el espumoso. Mira estas opciones, precio final incluido:')
+    :d.ocasion==='cenar'
+      ?dlgTu('Para cenar en la villa, estos van muy bien. Primero lo que más se pide en '+hotel().name+', precio final con servicio TROBBU incluido:','Para cenar en la villa, estos van muy bien. Primero lo que más se pide aquí, precio final incluido:')
+      :dlgTu('Perfecto. Mire, primero lo que más se pide en '+hotel().name+', precio final con servicio TROBBU incluido:','Perfecto. Mira, primero lo que más se pide aquí, precio final incluido:');
+  return recomendarDlg(intro,list,{orden});
 }
 function preguntarVinoOcasionDlg(){
   dialogo.paso='vino_ocasion';dlgSave();
@@ -2077,22 +2306,16 @@ function preguntarVinoOcasionDlg(){
     [['Para cenar'],['Para brindar'],['Algo especial'],['Lo más pedido'],['Más económico']]);
 }
 function recomendarComidaDlg(){
-  const d=dialogo.datos;
-  let list;
-  if(d.antojo==='ligero')list=[itemDlg('ceviche'),itemDlg('sin-alcohol'),itemDlg('desayuno')];
-  else if(d.antojo==='desayuno')list=[itemDlg('desayuno'),itemDlg('sin-alcohol'),itemDlg('ceviche')];
-  else if(d.antojo==='rapido')list=[itemDlg('pizza'),itemDlg('ceviche'),itemDlg('sin-alcohol')];
-  else list=[itemDlg('chef'),itemDlg('pizza'),itemDlg('ceviche')];
-  const nota=d.picante===true?' Se lo pido a cocina con picante, como le gusta.'
-    :d.picante===false?' Se lo pido a cocina sin picante.':'';
-  const intro=(d.antojo==='ligero'
-    ?dlgTu('Algo ligero y fresco, entonces. Primero lo que más se pide en '+hotel().name+':',
-           'Algo ligero y fresco, entonces. Primero lo que más se pide aquí:')
-    :d.antojo==='desayuno'
-      ?dlgTu('Para desayunar sin salir de la villa, mire esto:','Para desayunar sin salir de la villa, mira esto:')
-      :dlgTu('Para cenar bien en la villa, mire estas opciones, primero lo favorito de '+hotel().name+':',
-             'Para cenar bien en la villa, mira estas opciones, primero lo favorito de aquí:'))+nota;
-  return recomendarDlg(intro,list,{ordenFijo:true});
+  const d=dialogo.datos;let list;
+  if(d.antojo==='ligero')list=buscarCatalogo(i=>i.cat==='Cocina'&&/ligero|fresco|mariscos|ensalada/.test(textoItem(i)),3);
+  else if(d.antojo==='desayuno')list=buscarCatalogo(i=>/desayuno/.test(textoItem(i)),3);
+  else if(d.antojo==='rapido')list=buscarCatalogo(i=>['pizza','com-tacos-pastor','com-hamburguesa'].includes(i.id),3);
+  else list=buscarCatalogo(i=>i.cat==='Cocina'&&/cena/.test(textoItem(i)),3);
+  const nota=d.picante===true?' Se lo pido a cocina con picante, como le gusta.':d.picante===false?' Se lo pido a cocina sin picante.':'';
+  const intro=(d.antojo==='ligero'?dlgTu('Algo ligero y fresco, entonces. Primero lo que más se pide en '+hotel().name+':','Algo ligero y fresco, entonces. Primero lo que más se pide aquí:')
+    :d.antojo==='desayuno'?dlgTu('Para desayunar sin salir de la villa, mire esto:','Para desayunar sin salir de la villa, mira esto:')
+    :dlgTu('Para cenar bien en la villa, mire estas opciones, primero lo favorito de '+hotel().name+':','Para cenar bien en la villa, mira estas opciones, primero lo favorito de aquí:'))+nota;
+  return recomendarDlg(intro,list,{});
 }
 function recomendarExperienciaDlg(){
   const d=dialogo.datos;
@@ -2272,6 +2495,7 @@ function seguirDialogo(q){
   return null;
 }
 function iniciarDialogo(q){
+  const mundial=respuestaCatalogoMundial(q);if(mundial)return mundial;
   const pide=/opcion|cuales|muestrame|ensename|recomienda|sugiere|que puedo|que hay|que tienes|que tienen|sorprendeme/.test(q);
   /* Tendencia: conversando, con confirmación, no lista suelta */
   if(/tendencia|trending|\btop\b|mas pedido|lo favorito/.test(q)){
@@ -2360,7 +2584,7 @@ function iniciarDialogo(q){
   }
   return null;
 }
-const IA_VERSION='ia-guia-completa-una-voz-2026-12-24';
+const IA_VERSION='ia-catalogo-mundial-2026-12-25';
 function saludoProactivoIA(){
   try{
     if(sessionStorage.getItem('trobbu_ia_version')!==IA_VERSION){
@@ -2719,11 +2943,11 @@ function listenAura(){
 
 /* ---------- trending first (client view: recommendations only, no statistics) ---------- */
 const TREND_ITEMS={
-  tulum:['tinto-madero','mezcal','ceviche','chef'],
-  sanmiguel:['tinto-xanic','chef',null,'cata'],
-  merida:['blanco-madero',null,null,'sin-alcohol'],
-  mahahual:['espumoso',null,'mezcal','sin-alcohol'],
-  cabos:[null,'gran-reserva','chef','cata']
+  tulum:['tinto-madero','coc-mezcalita','ceviche','com-aguachile'],
+  sanmiguel:['tinto-xanic','chef','teq-don-julio-reposado','cata'],
+  merida:['blanco-madero','com-cochinita','pos-marquesitas','sin-alcohol'],
+  mahahual:['espumoso','com-pulpo','mezcal','sa-coco'],
+  cabos:['teq-clase-azul','gran-reserva','com-ribeye','cata']
 };
 const TREND_GRADIENTS=['linear-gradient(150deg,#5e2432,#2a0f16)','linear-gradient(150deg,#17402e,#0b241a)','linear-gradient(150deg,#b96a44,#5e2f1a)','linear-gradient(150deg,#c69a4b,#6e4f16)'];
 function renderTrending(){
@@ -2751,7 +2975,7 @@ function renderTrending(){
 }
 
 /* ---------- catalog + cart ---------- */
-const CATS=['Todo','Vinos','Cocina','Experiencias','Amenidades'];
+const CATS=['Todo','Vinos','Destilados','Coctelería','Cocina','Postres','Sin alcohol','Experiencias','Amenidades'];
 function renderFilters(){
   $('#filters').innerHTML=CATS.map(c=>`<button class="${state.filter===c?'on':''}" onclick="setFilter('${c}')">${c}</button>`).join('');
 }
@@ -2761,7 +2985,7 @@ function clearCatalogSearch(){state.search='';const el=$('#catalogSearch');if(el
 function sadFace(size){return `<span class="sad-face" aria-hidden="true"><svg width="${size}" height="${size}" viewBox="0 0 64 64" fill="none"><circle cx="22" cy="25" r="3.6" fill="#5e4310"/><circle cx="42" cy="25" r="3.6" fill="#5e4310"/><path d="M20 46c4-6 8-9 12-9s8 3 12 9" stroke="#5e4310" stroke-width="4" stroke-linecap="round"/></svg></span>`}
 function renderCatalog(){
   const q=state.search||'';
-  const list=ITEMS.filter(i=>(state.filter==='Todo'||i.cat===state.filter)&&(!q||(i.n+' '+i.brand+' '+i.cat+' '+i.d).toLowerCase().includes(q)));
+  const nq=normalizeQ(q);const list=ITEMS.filter(i=>(state.filter==='Todo'||i.cat===state.filter)&&(!nq||textoItem(i).includes(nq)));
   if(!list.length){
     if(q&&renderCatalog._vacio!==q){renderCatalog._vacio=q;vozHumana('no_disponible')}
     $('#catalog').innerHTML=`<article class="catalog-empty glass">${sadFace(54)}<h3>Este artículo no está disponible</h3><p>Este artículo no está disponible o no se encuentra por el momento. Pruebe con otra marca o pídaselo a la IA y se lo localiza.</p><button class="btn btn-dark" onclick="clearCatalogSearch()">Ver todo el catálogo</button></article>`;
