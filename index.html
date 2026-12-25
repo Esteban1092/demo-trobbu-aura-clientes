@@ -492,6 +492,12 @@ body.sin-sesion nav.bottom{display:none}body.sin-sesion .head .pill{display:none
 .pay-apple{background:#000;color:#fff;box-shadow:0 14px 30px rgba(0,0,0,.3)}
 .pay-state{margin-top:14px;padding:14px 16px;border-radius:18px;background:rgba(46,158,98,.12);border:1px solid rgba(46,158,98,.35);line-height:1.55;font-size:14.5px}
 @media(max-width:640px){.perfil-form{grid-template-columns:1fr}.wallet-tres{grid-template-columns:1fr}.pay-connect{grid-template-columns:1fr}}
+
+.trobbu-pay-box{margin-top:16px;padding:16px;border:1px solid rgba(23,35,29,.14);border-radius:20px;background:rgba(255,255,255,.72)}
+.trobbu-pay-box b{display:block;font-size:15px}
+.trobbu-pay-box .note{margin-top:6px}
+#trobbuPaymentRequestButton{margin-top:12px;min-height:48px}
+#trobbuPayEstado{margin-top:10px;font-size:13px;color:var(--muted,#5c6a61)}
 </style>
 </head>
 <body>
@@ -963,6 +969,12 @@ body.sin-sesion nav.bottom{display:none}body.sin-sesion .head .pill{display:none
         <div><span>Venta</span><b id="splitSale">$0</b></div>
         <div><span>Propina</span><b id="splitTip">$0</b></div>
       </div>
+      <div class="trobbu-pay-box" id="trobbuPayBox">
+        <b>Pago en línea con Google Pay y Apple Pay</b>
+        <p class="note">Google Pay y Apple Pay son solo para pagar con su tarjeta con fondos. El registro es aparte, con el NFC de su villa.</p>
+        <div id="trobbuPaymentRequestButton"></div>
+        <div id="trobbuPayEstado">Firme su pedido y pague desde su billetera.</div>
+      </div>
       <div class="cta">
         <button class="btn btn-gold" onclick="openSign()">Firmar y enviar pedido</button>
         <button class="btn btn-soft" onclick="clearCart()">Vaciar</button>
@@ -1060,6 +1072,8 @@ body.sin-sesion nav.bottom{display:none}body.sin-sesion .head .pill{display:none
     <h3 id="signTitle">Confirmar pedido</h3>
     <p id="signText">Firme con el dedo para cargar el pedido a su villa.</p>
     <canvas id="sign" width="900" height="380"></canvas>
+    <div id="signPaySlot"></div>
+    <p class="note" style="margin-top:8px">Pago en línea con Google Pay y Apple Pay, después de firmar.</p>
     <div class="actions">
       <button class="btn btn-gold" onclick="confirmOrder()">Confirmar y enviar</button>
       <button class="btn btn-soft" onclick="clearSign()">Borrar firma</button>
@@ -1180,8 +1194,11 @@ function trobbuQueueWrite(q){try{localStorage.setItem('trobbu_sync_queue_v1',JSO
 function trobbuOrdersSave(){try{localStorage.setItem('trobbu_clientes_pedidos_v1',JSON.stringify(orders.slice(0,40)))}catch(e){}}
 function trobbuPedidoPayload(order){
   return{hotel:order.hotelId,villa:order.villa,guest:order.guest,person:order.person,
-    items:order.items.map(i=>({nombre:i.n,marca:i.brand,cantidad:i.qty,precio:i.p})),
-    total:order.total,propina:order.tip,firma:true,metodo:'wallet'};
+    items:order.items.map(i=>({id:i.id||'',nombre:i.n,marca:i.brand,cantidad:i.qty,precio:i.p})),
+    total:order.total,propina:order.tip,tip_pct:order.tipPct,firma:true,
+    metodo:order.metodoPago||'wallet',
+    pago_estado:order.pago_estado||'por_pagar',
+    pago_intent_id:order.pago_intent_id||undefined};
 }
 function trobbuShowFolio(order){
   if(!order||!order.folio)return;
@@ -1773,6 +1790,7 @@ function renderCart(){
   $('#splitSale').textContent=mxn(t.sale);
   $('#splitTip').textContent=mxn(t.tip);
   syncIdentity(false);
+  if(typeof trobbuPagoActualizarMonto==='function')trobbuPagoActualizarMonto();
 }
 function clearCart(){cart.clear();renderCart();toast('Pedido vaciado. La IA sigue despierta en su villa.')}
 $('#tipSeg').addEventListener('click',e=>{
@@ -1795,24 +1813,30 @@ function openSign(){
   const t=cartTotals();
   $('#signTitle').textContent='Pedido para '+villa().split('·')[0].trim()+' · '+mxn(t.total);
   $('#signText').textContent='Firme con el dedo para cargar '+mxn(t.total)+' a '+villa()+' ('+hotel().name+'), a nombre de '+person().toLowerCase()+'. Se paga con '+(typeof metodoPagoNombre==='function'?metodoPagoNombre():'su Wallet TROBBU')+': venta '+mxn(t.sale)+' a TROBBU y propina '+mxn(t.tip)+' al equipo.';
-  clearSign();$('#signModal').classList.add('open');
+  clearSign();const prb=$('#trobbuPaymentRequestButton'),slot=$('#signPaySlot');if(prb&&slot)slot.appendChild(prb);$('#signModal').classList.add('open');
 }
-function closeSign(){$('#signModal').classList.remove('open')}
+function closeSign(){$('#signModal').classList.remove('open');const prb=$('#trobbuPaymentRequestButton'),box=$('#trobbuPayBox');if(prb&&box)box.appendChild(prb)}
 function setTimeline(step){
   $$('#timeline .step').forEach((s,i)=>s.classList.toggle('on',i<step));
 }
 function confirmOrder(){
   if(!hasSign){toast('Firme en el recuadro para confirmar el pedido.');vozHumana('firma_falta');return}
+  finalizarPedido(null);
+}
+function finalizarPedido(pago){
   const t=cartTotals(),items=cartItems();
   const order={
     id:'TR-'+Date.now().toString(36).toUpperCase(),
     when:new Date().toLocaleString('es-MX'),
     hotel:hotel().name,hotelId:state.hotel,villa:villa(),guest:guest(),person:person(),
     accessMethod:state.accessMethod||'NFC',
-    items:items.map(i=>({n:i.n,brand:i.brand,cat:i.cat,qty:i.qty,p:i.p})),
-    sale:t.sale,tip:t.tip,total:t.total
+    items:items.map(i=>({id:i.id,n:i.n,brand:i.brand,cat:i.cat,qty:i.qty,p:i.p})),
+    sale:t.sale,tip:t.tip,tipPct:state.tip,total:t.total,
+    pago_estado:pago?'pagado':'por_pagar',
+    pago_intent_id:pago?pago.payment_intent_id:undefined,
+    metodoPago:pago?pago.metodo:undefined
   };
-  order.paidWallet=chargeBankWallet(t.total,t.sale,t.tip,order.id);
+  order.paidWallet=pago?true:chargeBankWallet(t.total,t.sale,t.tip,order.id);
   orders.unshift(order);
   try{localStorage.setItem('trobbu_clientes_pedidos_v1',JSON.stringify(orders.slice(0,40)))}catch(e){}
   trobbuSyncPedido(order);
@@ -1828,7 +1852,7 @@ function confirmOrder(){
   setTimeline(1);
   [2,3,4].forEach((s,i)=>setTimeout(()=>{setTimeline(s);
     if(s===4){toast('Su pedido ya está en '+order.villa+'. Buen provecho.');vozHumana('entregado')}},1400*(i+1)));
-  toast(order.paidWallet?'Pedido firmado y pagado con su Wallet TROBBU: '+mxn(order.total)+'.':'Pedido firmado: '+mxn(order.total)+' a '+order.villa+'. Páguela en su Wallet.');
+  toast(order.pago_estado==='pagado'?'Pedido firmado y pagado en línea: '+mxn(order.total)+'.':order.paidWallet?'Pedido firmado y pagado con su Wallet TROBBU: '+mxn(order.total)+'.':'Pedido firmado: '+mxn(order.total)+' a '+order.villa+'. Páguela en su Wallet.');
   order.items.forEach(i=>{if(iaProfile.learn&&!iaProfile.likes.includes(i.n.toLowerCase()))iaProfile.likes.unshift(i.n.toLowerCase())});iaProfile.likes=iaProfile.likes.slice(0,4);saveIaProfile();renderIaProfile();
   auraSay('Pedido firmado'+(order.paidWallet?' y <b>pagado con su Wallet del banco asociado</b>':'')+', <b>'+mxn(order.total)+'</b> a '+order.villa+'. Va en camino y ya quedó registrado: '+order.items.map(i=>i.qty+' × '+i.n).join(', ')+', para <b>'+order.person.toLowerCase()+'</b>.');
 }
@@ -1933,7 +1957,102 @@ function aplicarWalletPrefs(){
    (Stripe o procesador del banco asociado), Google Pay merchant ID, Apple Pay
    merchant ID + archivo de verificación de dominio, y PaymentIntent en
    servidor. Nunca usar la cuenta/llave de Camino Real para cobros TROBBU. */
-const TROBBU_MERCHANT_CONFIG=null;
+/* Pago real listo para activar: el servidor dice si la cuenta de comercio
+   TROBBU ya esta configurada (trobbu_pago_estado). Solo entonces se carga
+   Stripe.js con la llave publicable de TROBBU y aparece el boton nativo
+   Google Pay / Apple Pay. Apple Pay exige ademas verificar el dominio en
+   Stripe (archivo apple-developer-merchantid-domain-association en
+   /.well-known/ del dominio de clientes) o el boton no aparece en Safari.
+   Nunca llaves de Camino Real, nunca cuenta personal, nunca clave/NIP/CVV. */
+const trobbuPago={configurado:false,stripe:null,pr:null,disponible:false,pagando:false};
+function trobbuPagoSetEstado(txt){const el=$('#trobbuPayEstado');if(el)el.textContent=txt}
+function trobbuPagoActualizarMonto(){
+  if(!trobbuPago.pr)return;
+  try{const t=cartTotals();
+    const btn=$('#trobbuPaymentRequestButton');if(btn)btn.style.display=t.total>0?'':'none';
+    trobbuPago.pr.update({total:{label:'TROBBU · '+villa(),amount:Math.max(1,Math.round(t.total*100))}});
+  }catch(e){}
+}
+function trobbuCargarStripeJs(){
+  return new Promise((resolve,reject)=>{
+    if(window.Stripe)return resolve();
+    const sc=document.createElement('script');
+    sc.src='https://js.stripe.com/v3';sc.async=true;
+    sc.onload=()=>resolve();sc.onerror=()=>reject(new Error('stripe.js'));
+    document.head.appendChild(sc);
+  });
+}
+async function trobbuPagoInit(){
+  try{
+    const d=await trobbuPost('trobbu_pago_estado',{});
+    if(!d.configurado||!d.publishable_key){
+      trobbuPagoSetEstado('Pago en línea con Google Pay y Apple Pay: elija su billetera en Wallet y firme su pedido.');
+      return;
+    }
+    await trobbuCargarStripeJs();
+    trobbuPago.stripe=Stripe(d.publishable_key);
+    trobbuPago.configurado=true;
+    const t=cartTotals();
+    trobbuPago.pr=trobbuPago.stripe.paymentRequest({
+      country:'MX',currency:'mxn',
+      total:{label:'TROBBU · '+villa(),amount:Math.max(1,Math.round(t.total*100))},
+      requestPayerName:true,requestPayerEmail:true
+    });
+    const elements=trobbuPago.stripe.elements();
+    const prButton=elements.create('paymentRequestButton',{
+      paymentRequest:trobbuPago.pr,
+      style:{paymentRequestButton:{type:'pay',theme:'dark',height:'52px'}}
+    });
+    const can=await trobbuPago.pr.canMakePayment();
+    if(can){
+      trobbuPago.disponible=true;
+      prButton.mount('#trobbuPaymentRequestButton');
+      trobbuPagoSetEstado('Su billetera está lista en este teléfono. Firme y pague con Google Pay o Apple Pay.');
+    }else{
+      trobbuPagoSetEstado('Pago en línea con Google Pay y Apple Pay: agregue su tarjeta con fondos en su billetera y verifique con su banco.');
+    }
+    trobbuPago.pr.on('paymentmethod',trobbuPagoConfirmar);
+  }catch(e){
+    trobbuPagoSetEstado('Pago en línea con Google Pay y Apple Pay: elija su billetera en Wallet y firme su pedido.');
+  }
+}
+async function trobbuPagoConfirmar(ev){
+  if(trobbuPago.pagando){ev.complete('fail');return}
+  if(!cart.size){ev.complete('fail');toast('Agregue algo a su pedido antes de pagar.');go('carta');return}
+  if(!state.identified){ev.complete('fail');toast('Primero acerque su teléfono al NFC para identificar su villa.');vozHumana('firmar_sin_nfc');tapNFC(true);return}
+  if(!hasSign){ev.complete('fail');toast('Firme primero en «Firmar y enviar pedido» y luego pague con su billetera.');openSign();return}
+  trobbuPago.pagando=true;
+  trobbuPagoSetEstado('Confirmando su pago con su banco…');
+  try{
+    const items=cartItems();
+    const idem='pedido-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);
+    const intent=await trobbuPost('trobbu_pago_intent',{
+      ...trobbuIdentity(),
+      items:items.map(i=>({id:i.id,cantidad:i.qty})),
+      tip_pct:state.tip,idempotency_key:idem
+    });
+    if(!intent.client_secret)throw new Error('sin intent');
+    let res=await trobbuPago.stripe.confirmCardPayment(
+      intent.client_secret,{payment_method:ev.paymentMethod.id},{handleActions:false});
+    if(res.error){ev.complete('fail');throw new Error(res.error.message||'pago rechazado')}
+    ev.complete('success');
+    if(res.paymentIntent&&res.paymentIntent.status==='requires_action'){
+      res=await trobbuPago.stripe.confirmCardPayment(intent.client_secret);
+      if(res.error)throw new Error(res.error.message||'pago no completado');
+    }
+    if(!res.paymentIntent||res.paymentIntent.status!=='succeeded')
+      throw new Error('pago no completado');
+    const metodo=(ev.walletName||'').toLowerCase().includes('apple')?'apple_pay':'google_pay';
+    guardarMetodoPago(metodo,'disponible');
+    trobbuPagoSetEstado('Pago confirmado. Enviando su pedido a su villa…');
+    finalizarPedido({payment_intent_id:res.paymentIntent.id,metodo});
+  }catch(e){
+    try{ev.complete('fail')}catch(_){}
+    trobbuPagoSetEstado('No se completó el pago. No se hizo ningún cargo; inténtelo de nuevo.');
+    toast('No se completó el pago. No se hizo ningún cargo; inténtelo de nuevo.');
+  }finally{trobbuPago.pagando=false}
+}
+document.addEventListener('DOMContentLoaded',()=>{setTimeout(trobbuPagoInit,400)});
 function metodoPagoNombre(){
   return walletPrefs.metodo_pago==='google_pay'?'Google Pay'
     :walletPrefs.metodo_pago==='apple_pay'?'Apple Pay':'su Wallet TROBBU';
