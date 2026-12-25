@@ -552,6 +552,30 @@ nav.bottom .nav-indicator{height:56px;border-radius:999px}
  #toast{bottom:calc(106px + env(safe-area-inset-bottom))}
 }
 @media(max-width:380px){nav.bottom a{font-size:15px;padding:0 18px}}
+
+/* ===== IA opciones reales + sin encimados (2026-12-24 noche) ===== */
+.head{background:#fffaf0;backdrop-filter:none;-webkit-backdrop-filter:none}
+#aura{padding-bottom:calc(128px + env(safe-area-inset-bottom))}
+#aura .chat{margin-bottom:calc(24px + env(safe-area-inset-bottom))}
+#aura .ask{scroll-margin-bottom:calc(150px + env(safe-area-inset-bottom))}
+#aura .typed-fallback{margin-bottom:6px}
+.msg:has(.chat-options){max-width:97%;width:97%}
+.chat-options{display:grid;gap:10px;margin-top:12px}
+.chat-option{display:grid;gap:6px;padding:14px;border-radius:18px;background:#fffdf7;border:1px solid var(--line);box-shadow:0 10px 24px rgba(11,36,26,.08)}
+.chat-option .opt-top{display:flex;justify-content:space-between;gap:10px;align-items:start}
+.chat-option .opt-name{font-weight:900;line-height:1.35}
+.chat-option .opt-brand{color:var(--muted);font-size:12.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.chat-option .opt-desc{color:var(--muted);line-height:1.5;font-size:13.5px}
+.chat-option .opt-stock{font-weight:900;font-size:13px;color:#17613c}
+.chat-option .opt-stock.out{color:#9a4a2f}
+.chat-option .opt-trend{flex:0 0 auto;padding:5px 9px;border-radius:999px;background:rgba(46,158,98,.14);color:#17613c;font-size:11px;font-weight:900;letter-spacing:.06em;text-transform:uppercase}
+.chat-option .opt-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.chat-option .opt-price{font-weight:950;font-size:19px;color:var(--ink)}
+.chat-option .opt-price small{display:block;margin-top:3px;color:var(--muted);font-size:12px;font-weight:750;line-height:1.4}
+.chat-option .opt-add{min-height:46px;padding:11px 18px;border-radius:999px;background:linear-gradient(150deg,#2e9e62,#17613c);color:#fff;font-weight:950;box-shadow:0 12px 26px rgba(23,97,60,.3)}
+.chat-option .opt-add.locate{background:linear-gradient(160deg,#efd29a,var(--gold));color:#2c1f08;box-shadow:0 12px 26px rgba(198,154,75,.32)}
+@media(max-width:620px){#aura{padding-bottom:calc(142px + env(safe-area-inset-bottom))}.msg:has(.chat-options){max-width:100%;width:100%}.chat-option{padding:13px}}
+.chat-chips{margin:12px 0 2px}.chat-chips button{min-height:44px;padding:10px 16px;background:rgba(46,158,98,.12);border:1px solid rgba(23,97,60,.35);color:#0b241a;font-weight:850}.chat-chips button:active{background:linear-gradient(150deg,#2e9e62,#17613c);color:#fff}
 </style>
 </head>
 <body>
@@ -1743,16 +1767,564 @@ if('speechSynthesis' in window){
   speechSynthesis.onvoiceschanged=()=>{loadVoiceOptions();renderVoiceUI()};
 }
 
+
+/* ---------- IA: opciones reales del catálogo, tendencia primero ---------- */
+function trendRank(it){
+  const ids=(typeof TREND_ITEMS!=='undefined'&&TREND_ITEMS[state.hotel])||[];
+  const i=ids.indexOf(it.id);
+  return i<0?99:i;
+}
+function ordenarOpciones(list){
+  return [...list].sort((a,b)=>trendRank(a)-trendRank(b)||(b.ok-a.ok));
+}
+function opcionHtml(it){
+  const pct=servicioPct(it);
+  const stock=it.ok
+    ?(it.cat==='Vinos'?'En cava, listo para su villa':'Disponible, listo para su villa')
+    :'No está en cava hoy · se localiza urgente';
+  const btn=it.ok
+    ?`<button type="button" class="opt-add" onclick="addDesdeChat('${it.id}')">Agregar</button>`
+    :`<button type="button" class="opt-add locate" onclick="locateItem('${it.id}')">Localizarlo rápido</button>`;
+  return `<div class="chat-option">
+    <div class="opt-top"><div><div class="opt-name">${it.n}</div><div class="opt-brand">${it.brand} · ${it.cat}</div></div>${trendRank(it)<99?'<span class="opt-trend">Tendencia</span>':''}</div>
+    <div class="opt-desc">${it.d}</div>
+    <div class="opt-stock${it.ok?'':' out'}">${stock}</div>
+    <div class="opt-meta"><span class="opt-price">${mxn(precioFinal(it))} final<small>${pct?('Botella '+mxn(it.p)+' + servicio TROBBU '+pct+'% '+mxn(servicioMonto(it))+' = final '+mxn(precioFinal(it))):'Precio final, sin servicio de botella'}</small></span>${btn}</div>
+  </div>`;
+}
+function respuestaOpciones(intro,list){
+  const items=ordenarOpciones(list);
+  return {html:intro+'<div class="chat-options">'+items.map(opcionHtml).join('')+'</div>Toque <b>Agregar</b> y se lo dejo en su pedido para firmar en Cuenta.',voz:'carta'};
+}
+function addDesdeChat(id){
+  const it=ITEMS.find(i=>i.id===id);if(!it||!it.ok)return;
+  addToCart(id,false);
+  toast(it.n+' agregado a su pedido.');
+  dialogo.sugerido=id;dialogo.paso='post_agregado';dialogo.tema=it.cat==='Cocina'?'comida':it.cat==='Experiencias'?'experiencias':'vino';dlgSave();
+  addMsg(dlgTu('Listo, le agregué el <b>'+nombreCorto(it)+'</b> ('+mxn(precioFinal(it))+' final) a su pedido. ¿Quiere algo para acompañar o así está bien?','Listo, te agregué el <b>'+nombreCorto(it)+'</b> ('+mxn(precioFinal(it))+' final). ¿Quieres algo para acompañar o así está bien?')+chipsDlg([['Algo de comer'],['Algo de beber'],['Así está bien']]));
+  msgs.scrollTop=msgs.scrollHeight;
+  vozHumana('agregado');
+}
+function detectarOpciones(q){
+  const pideOpciones=/opcion|cuales|muestrame|ensename|ver (la |el |los |las )?(carta|menu|opciones)|^(carta|menu|opciones)\b|recomienda|sugiere|que puedo (pedir|comer|tomar|beber)|\bque\b[^.]*\b(hay|tienes|tienen|me recomiendas|recomiendas)\b|\b(hay|tienes|tienen)\b/.test(q);
+  const porId=id=>ITEMS.find(i=>i.id===id);
+  const vinos=ITEMS.filter(i=>['tinto-madero','tinto-xanic','blanco-madero','espumoso','gran-reserva'].includes(i.id));
+  if(/sin alcohol|mocktail|agua fresca|no tomo|no quiero alcohol/.test(q))
+    return respuestaOpciones('Sin alcohol, esto tengo en la carta de <b>'+hotel().name+'</b>:',[porId('sin-alcohol')]);
+  if(/mezcal/.test(q)&&(pideOpciones||/^mezcal/.test(q)))
+    return respuestaOpciones('De mezcal, esta es la opción de la carta:',[porId('mezcal')]);
+  if(/tequila/.test(q)&&(pideOpciones||/^tequila/.test(q)))
+    return respuestaOpciones('Hoy no tengo <b>tequila</b> en la carta, así que no le invento precio: el equipo lo localiza y le confirma antes de cargar. De botella, esto sí está listo:',[porId('mezcal'),...vinos.filter(i=>i.ok)]);
+  if(/espumoso|champagne|champana|prosecco/.test(q)&&(pideOpciones||/^(espumoso|champagne|prosecco)/.test(q)))
+    return respuestaOpciones('De espumoso, esta es la opción de la carta:',[porId('espumoso')]);
+  if(/postre|dulce|marquesita/.test(q))
+    return respuestaOpciones('Postre como tal no está en la carta de hoy, así que el equipo le confirma qué hay y el precio antes de cargar. De la carta, lo más cercano es:',[porId('desayuno'),porId('sin-alcohol')]);
+  if(/(vino|vinos|botella|botellas|cava)/.test(q)&&(pideOpciones||/^(vino|vinos|botellas?|cava)\b/.test(q))){
+    const list=/botella/.test(q)?[...vinos,porId('mezcal')]:vinos;
+    return respuestaOpciones('Claro. Estas son las opciones de <b>'+(/botella/.test(q)?'botella':'vino')+'</b> en '+hotel().name+', primero lo que más se pide aquí. Precio final con servicio TROBBU incluido:',list);
+  }
+  if(/(comida|comer|cocina|cenar|cena|desayuno|hambre)/.test(q)&&(pideOpciones||/^(comida|que hay de comer)/.test(q)))
+    return respuestaOpciones('Para comer, esto hay en la carta de <b>'+hotel().name+'</b>, primero lo que más se pide aquí:',ITEMS.filter(i=>i.cat==='Cocina'&&i.id!=='sin-alcohol'));
+  if(/(bebida|bebidas|beber|tomar|tragos?)/.test(q)&&(pideOpciones||/^(bebidas?|tragos?)\b/.test(q)))
+    return respuestaOpciones('Para beber, estas son las opciones en <b>'+hotel().name+'</b>, primero lo que más se pide aquí. Botellas con precio final y servicio TROBBU incluido:',[...ITEMS.filter(i=>i.cat==='Vinos'),porId('sin-alcohol')]);
+  if(/experiencia|masaje|cata|spa/.test(q)&&pideOpciones)
+    return respuestaOpciones('De experiencias, esto tengo para su villa:',ITEMS.filter(i=>i.cat==='Experiencias'));
+  if(pideOpciones){
+    const trendIds=((typeof TREND_ITEMS!=='undefined'&&TREND_ITEMS[state.hotel])||[]).filter(Boolean);
+    const list=trendIds.map(porId).filter(Boolean);
+    return respuestaOpciones('Claro. En <b>'+hotel().name+'</b> le muestro primero lo que más se pide aquí:',list.length?list:ITEMS.filter(i=>i.ok).slice(0,4));
+  }
+  return null;
+}
+
+/* ===== DIALOGO CONVERSACIONAL =====
+   La IA conversa como persona: pregunta, escucha la respuesta, recuerda
+   el hilo (tema, gustos, candidatos y sugerido) y recién entonces
+   recomienda 2-3 opciones reales y pide confirmación. Nada de mandar
+   al cliente a elegir solo en la carta. */
+let dialogo={tema:null,paso:null,datos:{},candidatos:[],sugerido:null,vistos:[]};
+try{const d=JSON.parse(sessionStorage.getItem('trobbu_dialogo_v1')||'null');
+  if(d&&typeof d==='object')dialogo={...dialogo,...d,datos:d.datos||{},candidatos:d.candidatos||[],vistos:d.vistos||[]}}catch(e){}
+function dlgSave(){try{sessionStorage.setItem('trobbu_dialogo_v1',JSON.stringify(dialogo))}catch(e){}}
+function dlgReset(){dialogo={tema:null,paso:null,datos:{},candidatos:[],sugerido:null,vistos:[]};dlgSave()}
+function dlgCasual(){try{return effectiveStyle()==='casual'}catch(e){return false}}
+function dlgTu(formal,casual){return dlgCasual()?casual:formal}
+function chipsDlg(list){
+  return '<div class="chips chat-chips">'+list.map(([label,value])=>
+    `<button type="button" onclick="responderDialogo('${String(value||label).replace(/'/g,"\\'")}')">${label}</button>`).join('')+'</div>';
+}
+function respDlg(html,chips,decir,voz){
+  dlgSave();
+  return {html:html+(chips?chipsDlg(chips):''),voz:voz||null,
+    decir:decir||String(html).replace(/<[^>]+>/g,' ')};
+}
+function preguntaDlg(texto,chips){return respDlg(texto,chips,String(texto).replace(/<[^>]+>/g,' '))}
+function responderDialogo(v){askAura(v)}
+const NOMBRE_CORTO={'tinto-madero':'Casa Madero 3V','tinto-xanic':'Monte Xanic Calixa',
+  'blanco-madero':'Casa Madero 2V','espumoso':'Freixenet','gran-reserva':'Gran Reserva',
+  'mezcal':'Mezcal 400 Conejos','ceviche':'ceviche de la Riviera','pizza':'pizza napolitana',
+  'chef':'cena de chef privado','desayuno':'desayuno flotante','sin-alcohol':'mocktail de la casa',
+  'cata':'cata privada al atardecer','masaje':'masaje en villa','amenidades':'kit de amenidades'};
+function nombreCorto(it){return NOMBRE_CORTO[it.id]||it.n}
+function itemDlg(id){return ITEMS.find(i=>i.id===id)}
+function vozAgregadoDlg(){const st=typeof effectiveStyle==='function'?effectiveStyle():'cercano';
+  return st==='casual'?'agregado_casual':st==='formal'?'agregado_formal':st==='directo'?'agregado_directo':'agregado'}
+function recomendarDlg(intro,list,opts={}){
+  let items=[...new Set(list.filter(Boolean))];
+  if(opts.orden==='barato')items.sort((a,b)=>precioFinal(a)-precioFinal(b));
+  else if(opts.orden==='caro')items.sort((a,b)=>precioFinal(b)-precioFinal(a));
+  else if(!opts.ordenFijo)items=ordenarOpciones(items);
+  items=items.slice(0,3);
+  dialogo.candidatos=items.map(i=>i.id);
+  const sug=items.find(i=>i.ok)||items[0];
+  dialogo.sugerido=sug?sug.id:null;
+  dialogo.vistos=sug?[sug.id]:[];
+  dialogo.paso='confirmar';
+  if(!sug)return preguntaDlg(dlgTu('Cuénteme un poquito más, ¿qué se le antoja?','Cuéntame un poquito más, ¿qué se te antoja?'),
+    [['Algo de beber'],['Algo de comer'],['Una experiencia']]);
+  const pregunta=sug.ok
+    ?dlgTu(`¿Le agrego el <b>${nombreCorto(sug)}</b> o prefiere ver otro?`,
+           `¿Te agrego el <b>${nombreCorto(sug)}</b> o prefieres ver otro?`)
+    :dlgTu(`El <b>${nombreCorto(sug)}</b> no está en cava hoy. ¿Se lo localizo rápido o prefiere otro?`,
+           `El <b>${nombreCorto(sug)}</b> no está en cava hoy. ¿Te lo localizo rápido o prefieres otro?`);
+  const html=intro+'<div class="chat-options">'+items.map(opcionHtml).join('')+'</div>'+pregunta;
+  const decir=String(intro).replace(/<[^>]+>/g,' ')+' Le recomiendo el '+nombreCorto(sug)+', '+mxn(precioFinal(sug))+' final. '
+    +String(pregunta).replace(/<[^>]+>/g,' ');
+  return respDlg(html,[[sug.ok?'Sí, agrégalo':'Sí, localízalo','sí, agrégalo'],['Mejor otro'],['Más barato']],decir);
+}
+function confirmarAgregarDlg(it){
+  if(!it)return null;
+  dialogo.sugerido=it.id;dialogo.paso='post_agregado';dlgSave();
+  if(!it.ok){
+    toast('La IA localizó «'+it.n+'» con el proveedor más rápido. Sin cargo hasta que firme.');
+    const texto=dlgTu(`Listo, le localizo el <b>${nombreCorto(it)}</b> (${mxn(precioFinal(it))} final con servicio TROBBU ${servicioPct(it)}%). Cuando llegue a cava le aviso para que lo firme; mientras no se le cobra nada. ¿Algo más mientras tanto?`,
+      `Listo, te localizo el <b>${nombreCorto(it)}</b> (${mxn(precioFinal(it))} final). Cuando llegue te aviso y no se te cobra nada hasta que firmes. ¿Algo más mientras tanto?`);
+    return respDlg(texto,[['Algo de comer'],['Algo de beber'],['Así está bien']],null,'localizado');
+  }
+  addToCart(it.id,false);
+  toast(it.n+' agregado a su pedido.');
+  const acompanar=dialogo.tema==='comida'
+    ?[['Algo de beber'],['Un vino'],['Así está bien']]
+    :dialogo.tema==='experiencias'
+      ?[['Algo de beber'],['Algo de comer'],['Así está bien']]
+      :[['Algo de comer'],['Otra botella'],['Así está bien']];
+  const texto=dlgTu(`Listo, le agregué el <b>${nombreCorto(it)}</b> (${mxn(precioFinal(it))} final) a su pedido. ¿Quiere algo para acompañar o así está bien?`,
+    `Listo, te agregué el <b>${nombreCorto(it)}</b> (${mxn(precioFinal(it))} final). ¿Quieres algo para acompañar o así está bien?`);
+  return respDlg(texto,acompanar,null,vozAgregadoDlg());
+}
+function otroDlg(){
+  const pool=(dialogo.candidatos.length?dialogo.candidatos:ITEMS.filter(i=>i.ok).map(i=>i.id))
+    .map(itemDlg).filter(Boolean);
+  let next=pool.find(i=>!dialogo.vistos.includes(i.id));
+  if(!next){ /* se acabaron los mostrados: ampliar al resto del tema */
+    const extra=ITEMS.filter(i=>i.ok&&!dialogo.vistos.includes(i.id)&&
+      (dialogo.tema==='vino'||dialogo.tema==='bebida'?i.cat==='Vinos'
+      :dialogo.tema==='comida'?i.cat==='Cocina'
+      :dialogo.tema==='experiencias'?i.cat==='Experiencias':true));
+    next=ordenarOpciones(extra)[0];
+    if(next&&!dialogo.candidatos.includes(next.id))dialogo.candidatos.push(next.id);
+  }
+  if(!next){
+    dialogo.paso='no_gusto';dlgSave();
+    return preguntaDlg(dlgTu('Esas eran las opciones de este estilo. ¿Cambiamos de tipo, buscamos algo más económico o mejor otra cosa?',
+      'Esas eran las de este estilo. ¿Cambiamos de tipo, algo más barato o mejor otra cosa?'),
+      [['Otro tipo'],['Más barato'],['Algo de comer'],['Algo de beber']]);
+  }
+  dialogo.sugerido=next.id;dialogo.vistos.push(next.id);dialogo.paso='confirmar';dlgSave();
+  const intro=dlgTu(`Claro, mire este otro: <b>${nombreCorto(next)}</b>, ${mxn(precioFinal(next))} final${servicioPct(next)?' con servicio TROBBU '+servicioPct(next)+'%':''}.`,
+    `Claro, mira este otro: <b>${nombreCorto(next)}</b>, ${mxn(precioFinal(next))} final.`);
+  const pregunta=next.ok?dlgTu('¿Este sí se lo agrego?','¿Este sí te lo agrego?')
+    :dlgTu('No está en cava hoy, ¿se lo localizo?','No está en cava hoy, ¿te lo localizo?');
+  return respDlg(intro+'<div class="chat-options">'+opcionHtml(next)+'</div>'+pregunta,
+    [[next.ok?'Sí, agrégalo':'Sí, localízalo','sí, agrégalo'],['Mejor otro'],['Más barato']],
+    String(intro).replace(/<[^>]+>/g,' ')+' '+String(pregunta).replace(/<[^>]+>/g,' '));
+}
+function masBaratoDlg(){
+  const delTema=ITEMS.filter(i=>dialogo.tema==='vino'?['tinto-madero','tinto-xanic','blanco-madero','espumoso','gran-reserva','mezcal'].includes(i.id)&&(dialogo.datos.tipo==='mezcal'||i.id!=='mezcal')
+    :dialogo.tema==='bebida'||dialogo.tema==='tendencia'?i.cat==='Vinos'
+    :dialogo.tema==='comida'?i.cat==='Cocina'
+    :dialogo.tema==='experiencias'?i.cat==='Experiencias':i.ok);
+  const pool=[...new Set([...dialogo.candidatos.map(itemDlg).filter(Boolean),...delTema])];
+  const actual=itemDlg(dialogo.sugerido);
+  const baratos=pool.filter(i=>i.ok&&(!actual||precioFinal(i)<precioFinal(actual)))
+    .sort((a,b)=>precioFinal(a)-precioFinal(b));
+  if(baratos.length){
+    const it=baratos[0];
+    dialogo.sugerido=it.id;if(!dialogo.candidatos.includes(it.id))dialogo.candidatos.push(it.id);if(!dialogo.vistos.includes(it.id))dialogo.vistos.push(it.id);
+    dialogo.paso='confirmar';dlgSave();
+    const texto=dlgTu(`Más económico tengo el <b>${nombreCorto(it)}</b>, ${mxn(precioFinal(it))} final. ¿Se lo agrego?`,
+      `Más barato tengo el <b>${nombreCorto(it)}</b>, ${mxn(precioFinal(it))} final. ¿Te lo agrego?`);
+    return respDlg(texto+'<div class="chat-options">'+opcionHtml(it)+'</div>',
+      [['Sí, agrégalo','sí, agrégalo'],['Mejor otro']],String(texto).replace(/<[^>]+>/g,' '));
+  }
+  dialogo.paso='confirmar';dlgSave();
+  return preguntaDlg(actual
+    ?dlgTu(`El <b>${nombreCorto(actual)}</b> ya es lo más económico de lo que le mostré (${mxn(precioFinal(actual))} final). ¿Se lo agrego o cambiamos de antojo?`,
+           `El <b>${nombreCorto(actual)}</b> ya es lo más barato de lo que te mostré (${mxn(precioFinal(actual))} final). ¿Te lo agrego o cambiamos de antojo?`)
+    :dlgTu('¿Qué presupuesto trae en mente y le busco algo a su medida?','¿Qué presupuesto traes en mente y te busco algo a tu medida?'),
+    [['Sí, agrégalo','sí, agrégalo'],['Otro antojo','algo de comer']]);
+}
+function recomendarVinoDlg(){
+  const d=dialogo.datos,tipo=d.tipo||'tinto';
+  let list,orden;
+  if(tipo==='blanco')list=[itemDlg('blanco-madero'),itemDlg('espumoso'),itemDlg('sin-alcohol')];
+  else if(tipo==='espumoso'||d.ocasion==='brindar')list=[itemDlg('espumoso'),itemDlg('blanco-madero'),itemDlg('tinto-madero')];
+  else if(tipo==='mezcal')list=[itemDlg('mezcal'),itemDlg('tinto-madero'),itemDlg('espumoso')];
+  else if(tipo==='tequila')list=[itemDlg('mezcal'),itemDlg('tinto-madero'),itemDlg('espumoso')];
+  else list=[itemDlg('tinto-madero'),itemDlg('tinto-xanic'),itemDlg('gran-reserva')];
+  if(d.presupuesto==='barato')orden='barato';
+  else if(d.presupuesto==='especial')orden='caro';
+  const intro=tipo==='tequila'
+    ?dlgTu('Hoy no tengo tequila en la carta, así que no le invento precio: el equipo lo localiza y le confirma antes de cargar. Mientras, de botella esto sí está listo, primero lo que más se pide aquí:',
+           'Hoy no tengo tequila en la carta y no te invento precio: el equipo lo localiza y te confirma antes de cargar. Mientras, esto sí está listo:')
+    :d.ocasion==='brindar'
+      ?dlgTu('Para brindar, le recomiendo empezar por el espumoso. Mire estas opciones, precio final con servicio TROBBU incluido:',
+             'Para brindar, te recomiendo empezar por el espumoso. Mira estas opciones, precio final incluido:')
+      :d.ocasion==='cenar'
+        ?dlgTu('Para cenar en la villa, estos van muy bien. Primero lo que más se pide en '+hotel().name+', precio final con servicio TROBBU incluido:',
+               'Para cenar en la villa, estos van muy bien. Primero lo que más se pide aquí, precio final incluido:')
+        :dlgTu('Perfecto. Mire, primero lo que más se pide en '+hotel().name+', precio final con servicio TROBBU incluido:',
+               'Perfecto. Mira, primero lo que más se pide aquí, precio final incluido:');
+  return recomendarDlg(intro,list,{orden,ordenFijo:d.ocasion==='brindar'||tipo==='blanco'||tipo==='espumoso'});
+}
+function preguntarVinoOcasionDlg(){
+  dialogo.paso='vino_ocasion';dlgSave();
+  const tipo=dialogo.datos.tipo;
+  const nombre=tipo==='mezcal'?'mezcal':tipo==='tequila'?'tequila':tipo==='blanco'?'blanco':tipo==='espumoso'?'espumoso':'tinto';
+  return preguntaDlg(dlgTu(`Perfecto, ${nombre}. ¿Es para cenar tranquilo, para brindar o busca algo especial?`,
+    `Perfecto, ${nombre}. ¿Es para cenar tranquilo, para brindar o buscas algo especial?`),
+    [['Para cenar'],['Para brindar'],['Algo especial'],['Lo más pedido'],['Más económico']]);
+}
+function recomendarComidaDlg(){
+  const d=dialogo.datos;
+  let list;
+  if(d.antojo==='ligero')list=[itemDlg('ceviche'),itemDlg('sin-alcohol'),itemDlg('desayuno')];
+  else if(d.antojo==='desayuno')list=[itemDlg('desayuno'),itemDlg('sin-alcohol'),itemDlg('ceviche')];
+  else if(d.antojo==='rapido')list=[itemDlg('pizza'),itemDlg('ceviche'),itemDlg('sin-alcohol')];
+  else list=[itemDlg('chef'),itemDlg('pizza'),itemDlg('ceviche')];
+  const nota=d.picante===true?' Se lo pido a cocina con picante, como le gusta.'
+    :d.picante===false?' Se lo pido a cocina sin picante.':'';
+  const intro=(d.antojo==='ligero'
+    ?dlgTu('Algo ligero y fresco, entonces. Primero lo que más se pide en '+hotel().name+':',
+           'Algo ligero y fresco, entonces. Primero lo que más se pide aquí:')
+    :d.antojo==='desayuno'
+      ?dlgTu('Para desayunar sin salir de la villa, mire esto:','Para desayunar sin salir de la villa, mira esto:')
+      :dlgTu('Para cenar bien en la villa, mire estas opciones, primero lo favorito de '+hotel().name+':',
+             'Para cenar bien en la villa, mira estas opciones, primero lo favorito de aquí:'))+nota;
+  return recomendarDlg(intro,list,{ordenFijo:true});
+}
+function recomendarExperienciaDlg(){
+  const d=dialogo.datos;
+  const list=d.tipo==='relajar'?[itemDlg('masaje'),itemDlg('cata'),itemDlg('chef')]
+    :d.tipo==='cata'?[itemDlg('cata'),itemDlg('tinto-madero'),itemDlg('chef')]
+    :[itemDlg('cata'),itemDlg('masaje'),itemDlg('chef')];
+  const cuando=d.hora==='manana'?' para mañana':d.hora==='atardecer'?' hoy al atardecer':'';
+  const intro=dlgTu('Qué buena idea. Para su villa'+cuando+', primero lo que más se pide en '+hotel().name+':',
+    'Qué buena idea. Para tu villa'+cuando+', primero lo que más se pide aquí:');
+  return recomendarDlg(intro,list,{ordenFijo:d.tipo==='relajar'||d.tipo==='cata'});
+}
+function seguirDialogo(q){
+  const d=dialogo.datos,paso=dialogo.paso;
+  if(paso==='vino_tipo'){
+    if(/sorprendeme|lo que (tu|usted) quieras|elige tu|recomienda tu/.test(q))return recomendarVinoDlg();
+    if(/blanco/.test(q))d.tipo='blanco';
+    else if(/espumoso|champagne|champana|prosecco|brindar/.test(q)){d.tipo='espumoso';d.ocasion='brindar'}
+    else if(/mezcal/.test(q))d.tipo='mezcal';
+    else if(/tequila/.test(q))d.tipo='tequila';
+    else if(/tinto|rojo/.test(q))d.tipo='tinto';
+    else if(/cenar|cena/.test(q)){d.ocasion='cenar'}
+    else return preguntaDlg(dlgTu('¿Tinto, blanco o espumoso? Dígame y le recomiendo el mejor para su villa.',
+      '¿Tinto, blanco o espumoso? Dime y te recomiendo el mejor para tu villa.'),
+      [['Tinto para cenar'],['Blanco fresco'],['Espumoso para brindar'],['Sorpréndeme']]);
+    if(/cenar|cena/.test(q))d.ocasion='cenar';
+    if(d.ocasion||/para cenar|para brindar/.test(q))return recomendarVinoDlg();
+    return preguntarVinoOcasionDlg();
+  }
+  if(paso==='vino_ocasion'){
+    if(/brindar|celebrar|festejar/.test(q))d.ocasion='brindar';
+    else if(/especial|premium|mejor|bueno/.test(q))d.presupuesto='especial';
+    else if(/economic|barato|no tan caro/.test(q))d.presupuesto='barato';
+    else if(/mas pedido|favorito|tendencia/.test(q))d.ocasion='favorito';
+    else if(/cenar|cena|tranquilo/.test(q))d.ocasion='cenar';
+    else return preguntarVinoOcasionDlg();
+    return recomendarVinoDlg();
+  }
+  if(paso==='comida_tipo'){
+    if(/ligero|fresco|suave/.test(q))d.antojo='ligero';
+    else if(/desayuno|manana/.test(q))d.antojo='desayuno';
+    else if(/rapido|pronto|ya/.test(q))d.antojo='rapido';
+    else if(/fuerte|cenar|cena|hambre/.test(q))d.antojo='fuerte';
+    else if(/taco/.test(q)){dialogo.tema='comida';dialogo.paso='tacos_tipo';dlgSave();
+      return preguntaDlg(dlgTu('¡Tacos, qué rico! ¿De qué los quiere: pastor, asada o pollo?','¡Tacos, qué rico! ¿De qué los quieres: pastor, asada o pollo?'),
+        [['Pastor'],['Asada'],['Pollo']]);}
+    else return preguntaDlg(dlgTu('¿Algo ligero y fresco, o fuerte para cenar en la villa?','¿Algo ligero y fresco, o fuerte para cenar en la villa?'),
+      [['Ligero y fresco'],['Fuerte para cenar'],['Algo rápido'],['Desayuno']]);
+    if(/picante/.test(q))d.picante=!/sin picante|no picante/.test(q);
+    if(/ahorita|ahora|ya/.test(q))d.hora='ahorita';
+    if(d.picante!==undefined||d.antojo==='desayuno')return recomendarComidaDlg();
+    dialogo.paso='comida_detalle';dlgSave();
+    return preguntaDlg(dlgTu('¿Y cómo lo quiere: con picante o sin picante? ¿Para ahorita o para más tarde?',
+      '¿Y cómo lo quieres: con picante o sin picante? ¿Para ahorita o para más tarde?'),
+      [['Ahorita, sin picante'],['Ahorita, con picante'],['Para más tarde, sin picante']]);
+  }
+  if(paso==='comida_detalle'){
+    if(/con picante|picante/.test(q)&&!/sin picante/.test(q))d.picante=true;
+    else if(/sin picante|no picante/.test(q))d.picante=false;
+    if(/mas tarde|luego|noche/.test(q))d.hora='mas_tarde';
+    else if(/ahorita|ahora|ya/.test(q))d.hora='ahorita';
+    return recomendarComidaDlg();
+  }
+  if(paso==='tacos_tipo'){
+    d.tacos=/asada|bistec/.test(q)?'asada':/pollo/.test(q)?'pollo':'pastor';
+    dialogo.paso='tacos_detalle';dlgSave();
+    return preguntaDlg(dlgTu(`De ${d.tacos}, perfecto. ¿Con picante o sin picante? ¿Y cuántos le pido?`,
+      `De ${d.tacos}, perfecto. ¿Con picante o sin picante? ¿Y cuántos te pido?`),
+      [['Cuatro, con picante'],['Cuatro, sin picante'],['Seis, con picante']]);
+  }
+  if(paso==='tacos_detalle'){
+    d.picante=/con picante/.test(q);
+    const n=q.match(/\b(dos|tres|cuatro|cinco|seis|2|3|4|5|6)\b/);
+    d.cantidad=n?n[1]:'cuatro';
+    dialogo.paso='tacos_confirmar';dlgSave();
+    return preguntaDlg(dlgTu(`Le pido <b>${d.cantidad} tacos de ${d.tacos}, ${d.picante?'con':'sin'} picante</b>, a cocina para ${villa()}. No están en la carta de hoy, así que el equipo le confirma el precio antes de cargar. ¿Se los pido así?`,
+      `Te pido <b>${d.cantidad} tacos de ${d.tacos}, ${d.picante?'con':'sin'} picante</b>. No están en la carta de hoy, el equipo te confirma el precio antes de cargar. ¿Te los pido así?`),
+      [['Sí, pídelos así','sí, pídelos'],['Mejor otra cosa','algo de comer']]);
+  }
+  if(paso==='tacos_confirmar'){
+    if(/^(si|va|dale|ok|claro|pidelos|adelante)\b/.test(q)){
+      const texto=dlgTu(`Listo, ya pedí sus <b>${d.cantidad} tacos de ${d.tacos}, ${d.picante?'con':'sin'} picante</b>, a cocina. El equipo le confirma el precio antes de cargar. ¿Algo de beber para acompañar?`,
+        `Listo, ya pedí tus <b>${d.cantidad} tacos de ${d.tacos}, ${d.picante?'con':'sin'} picante</b>, a cocina. El equipo te confirma el precio antes de cargar. ¿Algo de beber para acompañar?`);
+      dialogo.paso='post_agregado';dlgSave();
+      return respDlg(texto,[['Algo de beber'],['Sin alcohol'],['Así está bien']]);
+    }
+    dialogo.paso='comida_tipo';dlgSave();
+    return preguntaDlg(dlgTu('Claro, cambiamos. ¿Algo ligero o fuerte para cenar?','Claro, cambiamos. ¿Algo ligero o fuerte para cenar?'),
+      [['Ligero y fresco'],['Fuerte para cenar']]);
+  }
+  if(paso==='bebida_tipo'){
+    if(/sin alcohol|mocktail|agua fresca|no tomo/.test(q)){dialogo.tema='bebida';dialogo.paso='sinalcohol_gusto';dlgSave();
+      return preguntaDlg(dlgTu('Sin alcohol, perfecto. ¿Lo quiere dulce y frutal, o fresco y acidito?',
+        'Sin alcohol, perfecto. ¿Lo quieres dulce y frutal, o fresco y acidito?'),
+        [['Dulce y frutal'],['Fresco y acidito'],['Sorpréndeme']]);}
+    if(/botella|compartir|vino|con alcohol/.test(q)){dialogo.tema='vino';dialogo.paso='vino_tipo';dlgSave();
+      return preguntaDlg(dlgTu('Claro. ¿Lo quiere tinto, blanco o espumoso? ¿Es para cenar o para brindar?',
+        'Claro. ¿Lo quieres tinto, blanco o espumoso? ¿Es para cenar o para brindar?'),
+        [['Tinto para cenar'],['Blanco fresco'],['Espumoso para brindar'],['Sorpréndeme']]);}
+    if(/fresco|frio/.test(q))return recomendarDlg(
+      dlgTu('Algo fresco para la villa, mire estas opciones:','Algo fresco para la villa, mira estas opciones:'),
+      [itemDlg('blanco-madero'),itemDlg('espumoso'),itemDlg('sin-alcohol')],{ordenFijo:true});
+    return preguntaDlg(dlgTu('¿Con alcohol o sin alcohol? ¿Y es para usted solo o botella para compartir?',
+      '¿Con alcohol o sin alcohol? ¿Y es para ti solo o botella para compartir?'),
+      [['Con alcohol'],['Sin alcohol'],['Botella para compartir'],['Algo fresco']]);
+  }
+  if(paso==='sinalcohol_gusto'){
+    const gusto=/dulce|frutal/.test(q)?'de maracuyá, dulce y frutal'
+      :/fresco|acid/.test(q)?'de chaya o jamaica, fresco y acidito':'de la casa, muy frío';
+    return recomendarDlg(dlgTu(`Le recomiendo el <b>mocktail ${gusto}</b>, sin alcohol. Mire:`,
+      `Te recomiendo el <b>mocktail ${gusto}</b>, sin alcohol. Mira:`),
+      [itemDlg('sin-alcohol'),itemDlg('blanco-madero'),itemDlg('espumoso')],{ordenFijo:true});
+  }
+  if(paso==='postre_gusto'){
+    return recomendarDlg(dlgTu('Postre como tal no está en la carta de hoy, así que el equipo le confirma qué hay y el precio antes de cargar, sin inventarle nada. De la carta, lo más cercano y rico es esto:',
+      'Postre como tal no está en la carta de hoy, el equipo te confirma qué hay y el precio antes de cargar. De la carta, lo más cercano es esto:'),
+      [itemDlg('desayuno'),itemDlg('sin-alcohol')],{ordenFijo:true});
+  }
+  if(paso==='experiencia_tipo'){
+    if(/relaj|masaje|spa|descans/.test(q))d.tipo='relajar';
+    else if(/cata|vino/.test(q))d.tipo='cata';
+    else if(/celebr|atardecer|romant|pareja/.test(q))d.tipo='celebrar';
+    else return preguntaDlg(dlgTu('¿Quiere relajarse en la villa o celebrar algo al atardecer?',
+      '¿Quieres relajarte en la villa o celebrar algo al atardecer?'),
+      [['Relajarme en la villa'],['Celebrar al atardecer'],['Cata de vinos'],['Masaje']]);
+    dialogo.paso='experiencia_hora';dlgSave();
+    return preguntaDlg(dlgTu('¿Y cuándo lo quiere: hoy al atardecer o mañana con calma?',
+      '¿Y cuándo lo quieres: hoy al atardecer o mañana con calma?'),
+      [['Hoy al atardecer'],['Mañana con calma'],['Ahorita']]);
+  }
+  if(paso==='experiencia_hora'){
+    d.hora=/manana/.test(q)?'manana':/ahorita|ahora|ya/.test(q)?'ahorita':'atardecer';
+    return recomendarExperienciaDlg();
+  }
+  if(paso==='hogar_ambiente'){
+    const modo=/cine|pelicula/.test(q)?'cine':/dormir|descans|noche/.test(q)?'noche'
+      :/manana|despertar|luz natural/.test(q)?'manana':'relax';
+    setRoomMode(modo);
+    dialogo.paso='hogar_ajuste';dlgSave();
+    const nombre={cine:'modo cine',noche:'modo noche',manana:'modo mañana',relax:'modo relax'}[modo];
+    return preguntaDlg(dlgTu(`Listo, dejé su villa en <b>${nombre}</b>. ¿Así le gusta o le ajusto el clima o las luces?`,
+      `Listo, dejé tu villa en <b>${nombre}</b>. ¿Así te gusta o te ajusto el clima o las luces?`),
+      [['Así está bien'],['Más frío','tengo calor, baja el clima'],['Más luz','sube las luces']]);
+  }
+  if(paso==='hogar_ajuste'||paso==='post_agregado'){
+    if(/asi esta bien|asi esta perfecto|nada mas|eso es todo|gracias/.test(q)){
+      dialogo.paso=null;dlgSave();
+      const hayPedido=typeof cart!=='undefined'&&((cart.size||0)>0||(cart.length||0)>0);
+      return preguntaDlg(hayPedido?dlgTu('Perfecto. Cuando quiera, revise su pedido en «Cuenta», firme y se lo mando a su villa. ¿Le ayudo con algo más?',
+        'Perfecto. Cuando quieras, revisa tu pedido en «Cuenta», firma y te lo mando. ¿Te ayudo con algo más?')
+        :dlgTu('Perfecto, así queda su villa. ¿Le ayudo con algo más?','Perfecto, así queda tu villa. ¿Te ayudo con algo más?'),
+        [['Ver mi cuenta','cuánto llevo'],['Algo de beber'],['Algo de comer']]);
+    }
+    if(/otra botella|otro vino/.test(q)){dialogo.tema='vino';dialogo.paso='vino_tipo';dialogo.datos={};dlgSave();
+      return preguntaDlg(dlgTu('Claro, otra botella. ¿Tinto, blanco o espumoso esta vez?','Claro, otra botella. ¿Tinto, blanco o espumoso esta vez?'),
+        [['Tinto para cenar'],['Blanco fresco'],['Espumoso para brindar']]);}
+    return null; /* otro tema: lo maneja iniciarDialogo */
+  }
+  if(paso==='no_gusto'){
+    if(/barato|economic/.test(q))return masBaratoDlg();
+    if(/otro tipo|cambiar/.test(q)){dialogo.datos={};dialogo.paso=dialogo.tema==='comida'?'comida_tipo':'vino_tipo';dlgSave();
+      return seguirDialogo(dialogo.tema==='comida'?'':'');}
+    return null;
+  }
+  if(paso==='general'){
+    if(/beber|tomar|vino|botella/.test(q))return iniciarDialogo('dame opciones de bebidas');
+    if(/comer|comida|hambre|cena/.test(q))return iniciarDialogo('dame opciones de comida');
+    if(/experiencia|masaje|cata|relaj/.test(q))return iniciarDialogo('dame opciones de experiencias');
+    if(/villa|cuarto|hogar|ambiente|luz|clima/.test(q))return iniciarDialogo('opciones para el hogar');
+    return preguntaDlg(dlgTu('Cuénteme, ¿es antojo de comer, de beber, o quiere que le acomode la villa?',
+      'Cuéntame, ¿es antojo de comer, de beber, o quieres que te acomode la villa?'),
+      [['Algo de beber'],['Algo de comer'],['Una experiencia'],['Acomodar mi villa','opciones para el hogar']]);
+  }
+  return null;
+}
+function iniciarDialogo(q){
+  const pide=/opcion|cuales|muestrame|ensename|recomienda|sugiere|que puedo|que hay|que tienes|que tienen|sorprendeme/.test(q);
+  /* Tendencia: conversando, con confirmación, no lista suelta */
+  if(/tendencia|trending|\btop\b|mas pedido|lo favorito/.test(q)){
+    dialogo.tema='tendencia';dialogo.datos={};dlgSave();
+    const ids=((typeof TREND_ITEMS!=='undefined'&&TREND_ITEMS[state.hotel])||[]).filter(Boolean);
+    const list=ids.map(itemDlg).filter(Boolean);
+    return recomendarDlg(dlgTu('En '+hotel().name+' esto es lo que más se pide, primero el favorito de aquí. Mire:',
+      'En '+hotel().name+' esto es lo que más se pide, primero el favorito de aquí. Mira:'),
+      list.length?list:ITEMS.filter(i=>i.ok).slice(0,3),{ordenFijo:true});
+  }
+  if(/taco/.test(q)){
+    dialogo.tema='comida';dialogo.datos={};dialogo.paso='tacos_tipo';dlgSave();
+    return preguntaDlg(dlgTu('¡Tacos, qué rico! ¿De qué los quiere: pastor, asada o pollo?',
+      '¡Tacos, qué rico! ¿De qué los quieres: pastor, asada o pollo?'),
+      [['Pastor'],['Asada'],['Pollo']]);
+  }
+  if(/postre|dulce|marquesita/.test(q)&&(pide||/quiero|antojo/.test(q))){
+    dialogo.tema='comida';dialogo.datos={};dialogo.paso='postre_gusto';dlgSave();
+    return preguntaDlg(dlgTu('Un postrecito, claro. ¿Lo quiere dulce y frutal o algo fresco?',
+      'Un postrecito, claro. ¿Lo quieres dulce y frutal o algo fresco?'),
+      [['Dulce y frutal'],['Algo fresco']]);
+  }
+  if(/sin alcohol|mocktail|agua fresca|no tomo|no quiero alcohol/.test(q)&&!/agrega|agregalo|ponme uno/.test(q)){
+    dialogo.tema='bebida';dialogo.datos={};dialogo.paso='sinalcohol_gusto';dlgSave();
+    return preguntaDlg(dlgTu('Sin alcohol, perfecto. ¿Lo quiere dulce y frutal, o fresco y acidito?',
+      'Sin alcohol, perfecto. ¿Lo quieres dulce y frutal, o fresco y acidito?'),
+      [['Dulce y frutal'],['Fresco y acidito'],['Sorpréndeme']]);
+  }
+  if(/(vino|vinos|botella|botellas|cava|mezcal|tequila|espumoso|champagne|prosecco)/.test(q)&&
+     (pide||/^(vino|vinos|botellas?|cava|mezcal|tequila|espumoso)\b/.test(q)||/quiero (un )?vino$|algo de vino|^un vino$/.test(q))){
+    dialogo.tema='vino';dialogo.datos={};dlgSave();
+    if(/mezcal/.test(q))dialogo.datos.tipo='mezcal';
+    else if(/tequila/.test(q))dialogo.datos.tipo='tequila';
+    else if(/espumoso|champagne|champana|prosecco/.test(q))dialogo.datos.tipo='espumoso';
+    else if(/vino tinto|tinto/.test(q))dialogo.datos.tipo='tinto';
+    else if(/vino blanco|blanco/.test(q))dialogo.datos.tipo='blanco';
+    if(dialogo.datos.tipo)return preguntarVinoOcasionDlg();
+    dialogo.paso='vino_tipo';dlgSave();
+    return preguntaDlg(dlgTu('Claro. ¿Lo quiere tinto, blanco o espumoso? ¿Es para cenar o para brindar?',
+      'Claro. ¿Lo quieres tinto, blanco o espumoso? ¿Es para cenar o para brindar?'),
+      [['Tinto para cenar'],['Blanco fresco'],['Espumoso para brindar'],['Sorpréndeme']]);
+  }
+  if(/(comida|comer|cocina|hambre)/.test(q)&&(pide||/tengo hambre|quiero comer|algo de comer/.test(q))){
+    dialogo.tema='comida';dialogo.datos={};dialogo.paso='comida_tipo';dlgSave();
+    return preguntaDlg(dlgTu('Claro, a comer rico. ¿Algo ligero y fresco, o fuerte para cenar en la villa?',
+      'Claro, a comer rico. ¿Algo ligero y fresco, o fuerte para cenar en la villa?'),
+      [['Ligero y fresco'],['Fuerte para cenar'],['Algo rápido'],['Desayuno']]);
+  }
+  if(/(bebida|bebidas|beber|tomar|tragos?|sed)/.test(q)&&(pide||/quiero algo de (tomar|beber)|algo de (beber|tomar)|tengo sed/.test(q))){
+    dialogo.tema='bebida';dialogo.datos={};dialogo.paso='bebida_tipo';dlgSave();
+    return preguntaDlg(dlgTu('Claro. ¿Con alcohol o sin alcohol? ¿Y es para usted solo o botella para compartir?',
+      'Claro. ¿Con alcohol o sin alcohol? ¿Y es para ti solo o botella para compartir?'),
+      [['Con alcohol'],['Sin alcohol'],['Botella para compartir'],['Algo fresco']]);
+  }
+  if(/(experiencia|experiencias|masaje|cata|spa|relajarme|que puedo hacer)/.test(q)&&(pide||/quiero relajarme|celebrar|^una experiencia$/.test(q))){
+    dialogo.tema='experiencias';dialogo.datos={};dialogo.paso='experiencia_tipo';dlgSave();
+    return preguntaDlg(dlgTu('Con gusto. ¿Quiere relajarse en la villa o celebrar algo al atardecer?',
+      'Con gusto. ¿Quieres relajarte en la villa o celebrar algo al atardecer?'),
+      [['Relajarme en la villa'],['Celebrar al atardecer'],['Cata de vinos'],['Masaje']]);
+  }
+  if(/(hogar|ambiente|acomoda.*villa|como dejo la villa|escena)/.test(q)&&(pide||/acomoda/.test(q))){
+    dialogo.tema='hogar';dialogo.datos={};dialogo.paso='hogar_ambiente';dlgSave();
+    return preguntaDlg(dlgTu('Claro, le acomodo la villa. ¿La quiere para descansar, para ver una película o con luz natural?',
+      'Claro, te acomodo la villa. ¿La quieres para descansar, para ver una película o con luz natural?'),
+      [['Para descansar','modo noche'],['Para una película','modo cine'],['Luz natural','modo mañana'],['Relax','modo relax']]);
+  }
+  if(pide&&!/carta|menu/.test(q)){
+    dialogo.tema='general';dialogo.datos={};dialogo.paso='general';dlgSave();
+    return preguntaDlg(dlgTu('Claro, con gusto le recomiendo. ¿Es antojo de beber, de comer, o una experiencia en su villa?',
+      'Claro, con gusto te recomiendo. ¿Es antojo de beber, de comer, o una experiencia en tu villa?'),
+      [['Algo de beber'],['Algo de comer'],['Una experiencia'],['Lo más pedido']]);
+  }
+  return null;
+}
+function conversacional(q){
+  /* Cancelar el hilo */
+  if(dialogo.paso&&/^(olvida|cancela|ya no|mejor nada|dejalo|dejalo asi)\b/.test(q)){
+    dlgReset();
+    return preguntaDlg(dlgTu('Claro, lo dejamos. ¿En qué más le ayudo?','Claro, lo dejamos. ¿En qué más te ayudo?'),
+      [['Algo de beber'],['Algo de comer'],['Acomodar mi villa','opciones para el hogar']]);
+  }
+  /* Seguimientos sobre lo recomendado: ese, el primero, otro, más barato… */
+  if(dialogo.sugerido||dialogo.candidatos.length){
+    const ordinal=/\b(primer[oa]|1)\b/.test(q)?0:/\b(segund[oa]|2)\b/.test(q)?1:/\b(tercer[oa]|3)\b/.test(q)?2:-1;
+    if(ordinal>=0&&dialogo.candidatos[ordinal]){
+      const it=itemDlg(dialogo.candidatos[ordinal]);
+      dialogo.sugerido=it.id;dialogo.paso='confirmar';dlgSave();
+      return preguntaDlg(dlgTu(`El <b>${nombreCorto(it)}</b>, ${mxn(precioFinal(it))} final. ¿Se lo agrego?`,
+        `El <b>${nombreCorto(it)}</b>, ${mxn(precioFinal(it))} final. ¿Te lo agrego?`),
+        [[it.ok?'Sí, agrégalo':'Sí, localízalo','sí, agrégalo'],['Mejor otro'],['Más barato']]);
+    }
+    if(/\b(ese|esa|este|esta)\b/.test(q)&&dialogo.paso==='confirmar')
+      return confirmarAgregarDlg(itemDlg(dialogo.sugerido));
+    if(/mas barato|mas economico|algo mas barato|bajale/.test(q))return masBaratoDlg();
+    if(/mas caro|algo mejor|mas especial|premium/.test(q)){
+      const pool=dialogo.candidatos.map(itemDlg).filter(Boolean);
+      const actual=itemDlg(dialogo.sugerido);
+      const caros=pool.filter(i=>!actual||precioFinal(i)>precioFinal(actual))
+        .sort((a,b)=>precioFinal(b)-precioFinal(a));
+      if(caros.length){dialogo.sugerido=caros[0].id;dialogo.paso='confirmar';dlgSave();
+        return preguntaDlg(dlgTu(`Algo más especial: el <b>${nombreCorto(caros[0])}</b>, ${mxn(precioFinal(caros[0]))} final. ¿Se lo agrego?`,
+          `Algo más especial: el <b>${nombreCorto(caros[0])}</b>, ${mxn(precioFinal(caros[0]))} final. ¿Te lo agrego?`),
+          [[caros[0].ok?'Sí, agrégalo':'Sí, localízalo','sí, agrégalo'],['Mejor otro'],['Más barato']]);}
+      return otroDlg();
+    }
+    if(/mejor otro|otro\b|otra\b|no me gusta|ese no|cambia/.test(q)&&dialogo.paso==='confirmar')
+      return otroDlg();
+    if(/^(si|va|dale|ok|claro|agregalo|agrega|ponlo|adelante|localizalo)\b/.test(q)&&dialogo.paso==='confirmar')
+      return confirmarAgregarDlg(itemDlg(dialogo.sugerido));
+    if(/^no\b/.test(q)&&dialogo.paso==='confirmar'){
+      dialogo.paso='no_gusto';dlgSave();
+      return preguntaDlg(dlgTu('Claro, sin problema. ¿Qué no le convenció: el tipo, el precio, o mejor cambiamos de antojo?',
+        'Claro, sin problema. ¿Qué no te convenció: el tipo, el precio, o mejor cambiamos de antojo?'),
+        [['Mejor otro'],['Más barato'],['Otro tipo'],['Algo de comer']]);
+    }
+  }
+  /* Respuesta al paso actual de la plática */
+  if(dialogo.paso){
+    const r=seguirDialogo(q);
+    if(r)return r;
+  }
+  /* Nuevo tema conversacional */
+  return iniciarDialogo(q);
+}
+/* ===== FIN DIALOGO CONVERSACIONAL ===== */
+
 function auraReply(raw){
   const roomReply=roomCommand(raw);if(roomReply)return{html:roomReply,voz:null,yaHablo:true};
   const q=normalizeQ(raw),h=hotel(),st=typeof effectiveStyle==='function'?effectiveStyle():'cercano';
   const tono=base=>st==='casual'&&VOZ_HUMANA[base+'_casual']?base+'_casual'
     :st==='formal'&&VOZ_HUMANA[base+'_formal']?base+'_formal'
     :st==='directo'&&VOZ_HUMANA[base+'_directo']?base+'_directo':base;
+  const platica=conversacional(q);if(platica)return platica;
+  const opciones=detectarOpciones(q);if(opciones)return opciones;
   if(/mi cuenta|cuanto llevo|cuanto va|total de mi pedido/.test(q)){const t=cartTotals();setTimeout(()=>go('cuenta'),900);return{html:t.total>0?('Lleva <b>'+mxn(t.total)+'</b> en su pedido: productos '+mxn(t.subtotal)+', servicio TROBBU '+mxn(t.servicio)+' y propina '+mxn(t.tip)+'. Le abro <b>su cuenta</b> para firmar.'):'Todavía no lleva nada en su pedido. Pídame algo y se lo agrego.',voz:null}}
-  if(/tendencia|trending|\btop\b/.test(q))return{html:'En <b>'+h.name+'</b> lo primero que le recomiendo es: <b>'+h.top.map(t=>t[0]+' '+t[1]).join('</b>, <b>')+'</b>. Están en «Top», para pedirlos con un toque.',voz:'tendencia'};
+  if(/tendencia|trending|\btop\b/.test(q)){const ids=((typeof TREND_ITEMS!=='undefined'&&TREND_ITEMS[state.hotel])||[]).filter(Boolean);const list=ids.map(id=>ITEMS.find(i=>i.id===id)).filter(Boolean);if(list.length)return respuestaOpciones('En <b>'+h.name+'</b> esto es lo que más se pide, primero lo favorito de aquí:',list);}
   if(/taco/.test(q))return{html:'Claro, le pido <b>tacos</b> a cocina para '+villa()+'. No están en la carta de hoy, así que el equipo le confirma el precio antes de cargarlo. ¿De qué los quiere?',voz:null};
-  if(/mas pedido|recomienda/.test(q))return{html:'Le recomiendo empezar con un <b>vino tinto Casa Madero 3V</b> o cenar en la villa con chef privado. Dígame qué se le antoja y se lo agrego.',voz:'recomienda'};
+  if(/mas pedido/.test(q)){const ids=((typeof TREND_ITEMS!=='undefined'&&TREND_ITEMS[state.hotel])||[]).filter(Boolean);const list=ids.map(id=>ITEMS.find(i=>i.id===id)).filter(Boolean);if(list.length)return respuestaOpciones('Lo más pedido en <b>'+h.name+'</b>, primero lo favorito de aquí:',list);}
   if(/cambiar.*voz|otra voz|tu voz|como hablas/.test(q)){
     setTimeout(openVoiceSelector,900);
     return{html:'Claro. Le abro el <b>selector de voz</b>: puede elegirme <b>cálida</b>, <b>serena</b> o <b>grave</b>. Queda guardado para su próxima visita.',voz:'voz_selector'};
@@ -1766,8 +2338,9 @@ function auraReply(raw){
     const it=addByKeyword(q);
     if(it)return{html:'Listo, agregué <b>'+it.qty+' × '+it.n+'</b> ('+mxn(precioFinal(it)*it.qty)+' final'+(servicioPct(it)?', con servicio TROBBU '+servicioPct(it)+'%':'')+') a su pedido para <b>'+person().toLowerCase()+'</b> en '+villa()+'. Revíselo en «Cuenta», firme y se lo mando.',voz:tono('agregado')};
   }
-  if(/^(hola|buenas|buenos dias|buenas tardes)\b/.test(q))return{html:'Hola. Estoy en su villa de <b>'+h.name+'</b>. ¿Le traigo algo de beber, cenamos aquí o le recomiendo lo más pedido en este destino?',voz:tono('hola')};
-  return{html:'Claro. Dígame qué se le antoja o elija en la carta.',voz:tono('claro')};
+  if(/^(hola|buenas|buenos dias|buenas tardes)\b/.test(q)){dialogo.paso='general';dlgSave();return{html:'Hola. Estoy en su villa de <b>'+h.name+'</b>. ¿Le traigo algo de beber, cenamos aquí o le recomiendo lo más pedido en este destino?'+chipsDlg([['Algo de beber'],['Algo de comer'],['Lo más pedido'],['Acomodar mi villa','opciones para el hogar']]),voz:tono('hola'),decir:'Hola. Estoy en su villa de '+h.name+'. ¿Le traigo algo de beber, cenamos aquí o le recomiendo lo más pedido en este destino?'}}
+  dialogo.paso='general';dlgSave();
+  return{html:dlgTu('Claro, cuénteme un poquito más: ¿es antojo de comer, de beber, o quiere que le acomode la villa?','Claro, cuéntame un poquito más: ¿es antojo de comer, de beber, o quieres que te acomode la villa?')+chipsDlg([['Algo de beber'],['Algo de comer'],['Una experiencia'],['Acomodar mi villa','opciones para el hogar']]),voz:null,decir:dlgTu('Claro, cuénteme un poquito más: ¿es antojo de comer, de beber, o quiere que le acomode la villa?','Claro, cuéntame un poquito más: ¿es antojo de comer, de beber, o quieres que te acomode la villa?')};
 }
 function think(q){
   const card=$('#auraCard');card.classList.add('thinking');
@@ -1775,7 +2348,7 @@ function think(q){
   learnFrom(q);
   const r=auraReply(q);
   const html=adaptReply(r.html);
-  if(!r.yaHablo){if(r.voz)vozHumana(r.voz);else speakText(html)}
+  if(!r.yaHablo){if(r.voz)vozHumana(r.voz);else speakText(r.decir||html)}
   const d=addMsg(html);
   msgs.scrollTop=msgs.scrollHeight;
   card.classList.remove('thinking');
